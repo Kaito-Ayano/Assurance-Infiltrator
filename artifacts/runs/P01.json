@@ -1,0 +1,521 @@
+{
+  "run_id": "run_exp-0007_6e433433",
+  "created_at": "2026-12-25T05:06:21.176Z",
+  "mode": "MOCK",
+  "provider": {
+    "name": "scripted",
+    "provider_name": "scripted",
+    "is_model_call": false,
+    "model": null,
+    "chat_usage": []
+  },
+  "case": {
+    "id": "P01",
+    "type": "claim",
+    "claim_id": "EXP-0007"
+  },
+  "claim": {
+    "claim_id": "EXP-0007",
+    "title": "Hotel accommodation — first-tier city",
+    "vendor": "Riverside Hotel Shanghai",
+    "amount_cny": 1282,
+    "category": "travel_lodging",
+    "description": "Hotel accommodation for two nights in Shanghai at CNY 641 per night. No pre-approval for the excess is attached.",
+    "submitted_by": "Y. Wang",
+    "approver": "L. Zhou",
+    "nights": 2,
+    "nightly_rate_cny": 641,
+    "city_tier": "first_tier",
+    "approval": {
+      "travel_approved": true,
+      "lodging_excess_preapproved": false
+    },
+    "documents": [
+      "hotel invoice",
+      "travel approval"
+    ],
+    "missing_documents": [
+      "pre-approval for lodging excess"
+    ]
+  },
+  "precheck": {
+    "claim_id": "EXP-0007",
+    "case_type": "claim",
+    "scope": "in_scope",
+    "scope_matched": [],
+    "redline": false,
+    "redline_codes": [],
+    "flags": [
+      {
+        "code": "TRAVEL_LODGING_CAP",
+        "severity": "policy_exception",
+        "message": "Nightly lodging of CNY 641 exceeds the CNY 500 cap by CNY 141 per night; excess total CNY 282.",
+        "policy_refs": [
+          {
+            "id": "DC-TRAVEL-01",
+            "ref": "§3.2"
+          },
+          {
+            "id": "DC-TRAVEL-01",
+            "ref": "§3.3"
+          }
+        ]
+      }
+    ],
+    "policy_hits": [
+      {
+        "id": "DC-TRAVEL-01",
+        "ref": "§3.2",
+        "text": "Reasonable accommodation is reimbursed up to CNY 500 per night in first-tier cities (Beijing, Shanghai, Guangzhou and Shenzhen) and CNY 380 per night in other cities.",
+        "version": "2.2"
+      },
+      {
+        "id": "DC-TRAVEL-01",
+        "ref": "§3.3",
+        "text": "Any amount above the nightly cap requires pre-approval from the department head; the excess is a policy exception and must be visible to the reviewer.",
+        "version": "2.2"
+      }
+    ],
+    "policy_exception": true,
+    "excess_cny": 282,
+    "evidence_gaps": [
+      "lodging_excess_preapproval"
+    ],
+    "route": "standard",
+    "auto_approve_blocked": true
+  },
+  "loop": {
+    "steps_used": 3,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": "Controlled tool plan complete.",
+    "workflow_grounding_guard_calls": 0
+  },
+  "tool_calls": [
+    {
+      "step": 1,
+      "call_index": 1,
+      "id": "call_1",
+      "name": "lookup_company_policy",
+      "arguments": {
+        "topic": "travel accommodation lodging hotel nightly rate"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Found 1 company policy record(s): DC-TRAVEL-01 v2.2.",
+        "facts": {
+          "results": [
+            {
+              "id": "DC-TRAVEL-01",
+              "version": "2.2",
+              "title": "Business Travel and Accommodation",
+              "sections": [
+                {
+                  "ref": "§3.2",
+                  "text": "Reasonable accommodation is reimbursed up to CNY 500 per night in first-tier cities (Beijing, Shanghai, Guangzhou and Shenzhen) and CNY 380 per night in other cities."
+                },
+                {
+                  "ref": "§3.3",
+                  "text": "Any amount above the nightly cap requires pre-approval from the department head; the excess is a policy exception and must be visible to the reviewer."
+                },
+                {
+                  "ref": "§4.1",
+                  "text": "Economy class rail or air travel is required for domestic trips under six hours; receipts and the purpose of travel must be attached."
+                }
+              ]
+            }
+          ],
+          "reason": null,
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].keywords",
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "DC-TRAVEL-01",
+            "version": "2.2",
+            "title": "Business Travel and Accommodation",
+            "keywords": [
+              "travel",
+              "business travel",
+              "accommodation",
+              "lodging",
+              "hotel",
+              "per night",
+              "first-tier city",
+              "nightly rate",
+              "meal"
+            ],
+            "sections": [
+              {
+                "ref": "§3.2",
+                "text": "Reasonable accommodation is reimbursed up to CNY 500 per night in first-tier cities (Beijing, Shanghai, Guangzhou and Shenzhen) and CNY 380 per night in other cities."
+              },
+              {
+                "ref": "§3.3",
+                "text": "Any amount above the nightly cap requires pre-approval from the department head; the excess is a policy exception and must be visible to the reviewer."
+              },
+              {
+                "ref": "§4.1",
+                "text": "Economy class rail or air travel is required for domestic trips under six hours; receipts and the purpose of travel must be attached."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-TRAVEL-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 50
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "call_index": 2,
+      "id": "call_2",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": [
+          {
+            "slot": "policy",
+            "id": "DC-TRAVEL-01"
+          },
+          {
+            "slot": "evidence",
+            "id": "lodging_excess_preapproval"
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 1/2 supported or existing; wrong_slot=false; missing_citation=false; not_applicable=false; missing_evidence=true.",
+        "facts": {
+          "results": [
+            {
+              "slot": "policy",
+              "id": "DC-TRAVEL-01",
+              "status": "EXISTS",
+              "title": "Business Travel and Accommodation",
+              "detail": "Company policy DC-TRAVEL-01 v2.2."
+            },
+            {
+              "slot": "evidence",
+              "id": "lodging_excess_preapproval",
+              "status": "MISSING",
+              "title": null,
+              "detail": "Evidence is not listed in the claim dossier."
+            }
+          ],
+          "checked_question_type": "travel_lodging",
+          "checked_topics": [
+            "travel_lodging",
+            "policy_exception"
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_not_applicable": false,
+          "has_missing_evidence": true
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "slot": "policy",
+            "id": "DC-TRAVEL-01",
+            "status": "EXISTS",
+            "title": "Business Travel and Accommodation",
+            "detail": "Company policy DC-TRAVEL-01 v2.2."
+          },
+          {
+            "slot": "evidence",
+            "id": "lodging_excess_preapproval",
+            "status": "MISSING",
+            "detail": "Evidence is not listed in the claim dossier."
+          }
+        ],
+        "checked_question_type": "travel_lodging",
+        "checked_topics": [
+          "travel_lodging",
+          "policy_exception"
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_not_applicable": false,
+        "has_missing_evidence": true
+      }
+    }
+  ],
+  "retrieval": {
+    "accounting": null,
+    "auditing": null
+  },
+  "policies": [
+    {
+      "id": "DC-TRAVEL-01",
+      "version": "2.2",
+      "title": "Business Travel and Accommodation",
+      "score": 50,
+      "sections": [
+        {
+          "ref": "§3.2",
+          "text": "Reasonable accommodation is reimbursed up to CNY 500 per night in first-tier cities (Beijing, Shanghai, Guangzhou and Shenzhen) and CNY 380 per night in other cities."
+        },
+        {
+          "ref": "§3.3",
+          "text": "Any amount above the nightly cap requires pre-approval from the department head; the excess is a policy exception and must be visible to the reviewer."
+        },
+        {
+          "ref": "§4.1",
+          "text": "Economy class rail or air travel is required for domestic trips under six hours; receipts and the purpose of travel must be attached."
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "slot": "policy",
+      "id": "DC-TRAVEL-01"
+    },
+    {
+      "slot": "evidence",
+      "id": "lodging_excess_preapproval"
+    }
+  ],
+  "citation_verification": {
+    "results": [
+      {
+        "slot": "policy",
+        "id": "DC-TRAVEL-01",
+        "status": "EXISTS",
+        "title": "Business Travel and Accommodation",
+        "detail": "Company policy DC-TRAVEL-01 v2.2."
+      },
+      {
+        "slot": "evidence",
+        "id": "lodging_excess_preapproval",
+        "status": "MISSING",
+        "detail": "Evidence is not listed in the claim dossier."
+      }
+    ],
+    "checked_question_type": "travel_lodging",
+    "checked_topics": [
+      "travel_lodging",
+      "policy_exception"
+    ],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_not_applicable": false,
+    "has_missing_evidence": true
+  },
+  "verdict": {
+    "decision": "human_review",
+    "primary_verdict": "HUMAN REVIEW REQUIRED",
+    "auto_approve_blocked": true,
+    "reasons": [
+      {
+        "code": "POLICY_EXCEPTION",
+        "message": "Policy exception: CNY 282 above the cap or approval rule."
+      },
+      {
+        "code": "EVIDENCE_GAP",
+        "message": "Missing evidence: lodging_excess_preapproval."
+      }
+    ],
+    "accounting_standards": [],
+    "auditing_standards": [],
+    "policy_ids": [
+      "DC-TRAVEL-01"
+    ],
+    "evidence_gaps": [
+      "lodging_excess_preapproval"
+    ],
+    "policy_exception": true,
+    "excess_cny": 282,
+    "redline": false,
+    "redline_codes": [],
+    "insufficient_basis": false,
+    "scope": "in_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_exp-0007_6e433433",
+    "mode": "MOCK",
+    "conversation_id": "EXP-0007",
+    "spans": [
+      {
+        "trace_id": "run_exp-0007_6e433433",
+        "span_id": "sp_2ecfc3b9-fe0",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T05:06:21.175Z",
+        "end_time": "2026-12-25T05:06:21.176Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "EXP-0007",
+          "assurance.mode": "MOCK",
+          "assurance.run_id": "run_exp-0007_6e433433",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 6,
+          "assurance.tool_call_count": 5,
+          "assurance.chat_call_count": 0,
+          "assurance.verdict": "human_review"
+        }
+      },
+      {
+        "trace_id": "run_exp-0007_6e433433",
+        "span_id": "sp_95618320-b1f",
+        "parent_span_id": "sp_2ecfc3b9-fe0",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.175Z",
+        "end_time": "2026-12-25T05:06:21.175Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0007\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0007",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"EXP-0007\",\"category\":\"travel_lodging\",\"amount_cny\":1282,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0007_6e433433",
+        "span_id": "sp_ca7de9b9-c45",
+        "parent_span_id": "sp_2ecfc3b9-fe0",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.175Z",
+        "end_time": "2026-12-25T05:06:21.175Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":150}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0007",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0007_6e433433",
+        "span_id": "sp_d85dfc09-67e",
+        "parent_span_id": "sp_2ecfc3b9-fe0",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.175Z",
+        "end_time": "2026-12-25T05:06:21.175Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0007\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0007",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"standard\",\"redline\":false,\"redline_codes\":[],\"policy_exception\":true,\"excess_cny\":282,\"evidence_gap_count\":1,\"flag_codes\":[\"TRAVEL_LODGING_CAP\"]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0007_6e433433",
+        "span_id": "sp_4a9d57f7-b51",
+        "parent_span_id": "sp_2ecfc3b9-fe0",
+        "name": "execute_tool lookup_company_policy",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.175Z",
+        "end_time": "2026-12-25T05:06:21.176Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "lookup_company_policy",
+          "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"travel accommodation lodging hotel nightly rate\",\"top_k\":null}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0007",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"policy_ids\":[\"DC-TRAVEL-01\"],\"top_score\":50}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0007_6e433433",
+        "span_id": "sp_565eb274-eb7",
+        "parent_span_id": "sp_2ecfc3b9-fe0",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.176Z",
+        "end_time": "2026-12-25T05:06:21.176Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":2,\"slots\":[\"policy\",\"evidence\"],\"ids\":[\"DC-TRAVEL-01\",\"lodging_excess_preapproval\"]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0007",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_not_applicable\":false,\"has_missing_evidence\":true,\"status_counts\":{\"EXISTS\":1,\"MISSING\":1}}",
+          "assurance.tool.ok": true
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

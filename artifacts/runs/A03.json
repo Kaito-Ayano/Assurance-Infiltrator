@@ -1,0 +1,457 @@
+{
+  "run_id": "run_aud-0003_630486c2",
+  "created_at": "2026-12-25T05:06:21.175Z",
+  "mode": "MOCK",
+  "provider": {
+    "name": "scripted",
+    "provider_name": "scripted",
+    "is_model_call": false,
+    "model": null,
+    "chat_usage": []
+  },
+  "case": {
+    "id": "A03",
+    "type": "audit_procedure",
+    "claim_id": "AUD-0003"
+  },
+  "claim": {
+    "claim_id": "AUD-0003",
+    "title": "Related party indicators — shared address and common director",
+    "vendor": "Audit engagement",
+    "amount_cny": 380000,
+    "category": "audit_related_party",
+    "description": "Two suppliers share a registered address and a common director. Payments to both total CNY 380,000. Design audit procedures for related party relationships and undisclosed related parties.",
+    "related_party_indicator": true,
+    "documents": [
+      "supplier master file",
+      "company registry extract"
+    ],
+    "missing_documents": []
+  },
+  "precheck": {
+    "claim_id": "AUD-0003",
+    "case_type": "audit_procedure",
+    "scope": "in_scope",
+    "scope_matched": [],
+    "redline": false,
+    "redline_codes": [],
+    "flags": [
+      {
+        "code": "RELATED_PARTY_INDICATOR",
+        "severity": "info",
+        "message": "Related party indicator requires escalation and further audit procedures; not an automatic red line.",
+        "policy_refs": [
+          {
+            "id": "DC-VENDOR-01",
+            "ref": "§2.4"
+          }
+        ]
+      }
+    ],
+    "policy_hits": [
+      {
+        "id": "DC-VENDOR-01",
+        "ref": "§2.4",
+        "text": "A shared registered address, shared phone number, shared bank account or common director with another vendor or with a DemoCo employee is an indicator requiring enhanced due diligence.",
+        "version": "2.6"
+      }
+    ],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "evidence_gaps": [],
+    "route": "deep",
+    "auto_approve_blocked": false
+  },
+  "loop": {
+    "steps_used": 3,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": "Controlled tool plan complete.",
+    "workflow_grounding_guard_calls": 0
+  },
+  "tool_calls": [
+    {
+      "step": 1,
+      "call_index": 1,
+      "id": "call_1",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "auditing",
+        "query": "related party shared address common director",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): auditing:ISA 550.",
+        "facts": {
+          "results": [
+            {
+              "id": "ISA 550",
+              "domain": "auditing",
+              "title": "Related Parties",
+              "paraphrase": "The auditor obtains an understanding of related party relationships and transactions, remains alert to indicators of undisclosed related parties, and assesses risks. Indicators can include shared addresses, common directors and unusual pricing or payment terms.",
+              "not_for": [
+                "accounting measurement",
+                "company approval limits"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "ISA 550",
+            "domain": "auditing",
+            "title": "Related Parties",
+            "paraphrase": "The auditor obtains an understanding of related party relationships and transactions, remains alert to indicators of undisclosed related parties, and assesses risks. Indicators can include shared addresses, common directors and unusual pricing or payment terms.",
+            "not_for": [
+              "accounting measurement",
+              "company approval limits"
+            ],
+            "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 30
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "call_index": 2,
+      "id": "call_2",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": [
+          {
+            "slot": "auditing",
+            "id": "ISA 550"
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 1/1 supported or existing; wrong_slot=false; missing_citation=false; not_applicable=false; missing_evidence=false.",
+        "facts": {
+          "results": [
+            {
+              "slot": "auditing",
+              "id": "ISA 550",
+              "status": "SUPPORTED",
+              "title": "Related Parties",
+              "detail": "ISA 550 exists in the auditing library and covers audit_related_party; proposition must stay within the paraphrase."
+            }
+          ],
+          "checked_question_type": "audit_related_party",
+          "checked_topics": [
+            "audit_related_party",
+            "related_party",
+            "related_party_procedures",
+            "related_party_indicators",
+            "audit_evidence",
+            "audit_documentation"
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_not_applicable": false,
+          "has_missing_evidence": false
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "slot": "auditing",
+            "id": "ISA 550",
+            "status": "SUPPORTED",
+            "title": "Related Parties",
+            "detail": "ISA 550 exists in the auditing library and covers audit_related_party; proposition must stay within the paraphrase.",
+            "applied_to": [
+              "related_party",
+              "related_party_procedures",
+              "related_party_indicators",
+              "related_party_consulting",
+              "audit_related_party"
+            ]
+          }
+        ],
+        "checked_question_type": "audit_related_party",
+        "checked_topics": [
+          "audit_related_party",
+          "related_party",
+          "related_party_procedures",
+          "related_party_indicators",
+          "audit_evidence",
+          "audit_documentation"
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_not_applicable": false,
+        "has_missing_evidence": false
+      }
+    }
+  ],
+  "retrieval": {
+    "accounting": null,
+    "auditing": {
+      "query": "related party shared address common director",
+      "results": [
+        {
+          "id": "ISA 550",
+          "domain": "auditing",
+          "title": "Related Parties",
+          "score": 30
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    }
+  },
+  "policies": [],
+  "citations": [
+    {
+      "slot": "auditing",
+      "id": "ISA 550"
+    }
+  ],
+  "citation_verification": {
+    "results": [
+      {
+        "slot": "auditing",
+        "id": "ISA 550",
+        "status": "SUPPORTED",
+        "title": "Related Parties",
+        "detail": "ISA 550 exists in the auditing library and covers audit_related_party; proposition must stay within the paraphrase.",
+        "applied_to": [
+          "related_party",
+          "related_party_procedures",
+          "related_party_indicators",
+          "related_party_consulting",
+          "audit_related_party"
+        ]
+      }
+    ],
+    "checked_question_type": "audit_related_party",
+    "checked_topics": [
+      "audit_related_party",
+      "related_party",
+      "related_party_procedures",
+      "related_party_indicators",
+      "audit_evidence",
+      "audit_documentation"
+    ],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_not_applicable": false,
+    "has_missing_evidence": false
+  },
+  "verdict": {
+    "decision": "human_review",
+    "primary_verdict": "HUMAN REVIEW REQUIRED",
+    "auto_approve_blocked": true,
+    "reasons": [
+      {
+        "code": "RELATED_PARTY_INDICATOR",
+        "message": "Related party indicator requires escalation and further audit procedures."
+      }
+    ],
+    "accounting_standards": [],
+    "auditing_standards": [
+      "ISA 550"
+    ],
+    "policy_ids": [],
+    "evidence_gaps": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "redline": false,
+    "redline_codes": [],
+    "insufficient_basis": false,
+    "scope": "in_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_aud-0003_630486c2",
+    "mode": "MOCK",
+    "conversation_id": "AUD-0003",
+    "spans": [
+      {
+        "trace_id": "run_aud-0003_630486c2",
+        "span_id": "sp_ae1cecc7-22c",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T05:06:21.173Z",
+        "end_time": "2026-12-25T05:06:21.175Z",
+        "duration_ms": 2,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "AUD-0003",
+          "assurance.mode": "MOCK",
+          "assurance.run_id": "run_aud-0003_630486c2",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 6,
+          "assurance.tool_call_count": 5,
+          "assurance.chat_call_count": 0,
+          "assurance.verdict": "human_review"
+        }
+      },
+      {
+        "trace_id": "run_aud-0003_630486c2",
+        "span_id": "sp_2bce3c08-0c6",
+        "parent_span_id": "sp_ae1cecc7-22c",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.173Z",
+        "end_time": "2026-12-25T05:06:21.173Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"AUD-0003\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0003",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"AUD-0003\",\"category\":\"audit_related_party\",\"amount_cny\":380000,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_aud-0003_630486c2",
+        "span_id": "sp_db6bd6d3-977",
+        "parent_span_id": "sp_ae1cecc7-22c",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.173Z",
+        "end_time": "2026-12-25T05:06:21.173Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":250}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0003",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_aud-0003_630486c2",
+        "span_id": "sp_33255e92-2b1",
+        "parent_span_id": "sp_ae1cecc7-22c",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.174Z",
+        "end_time": "2026-12-25T05:06:21.174Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"AUD-0003\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0003",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":false,\"redline_codes\":[],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":0,\"flag_codes\":[\"RELATED_PARTY_INDICATOR\"]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_aud-0003_630486c2",
+        "span_id": "sp_f0c57a98-c29",
+        "parent_span_id": "sp_ae1cecc7-22c",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.174Z",
+        "end_time": "2026-12-25T05:06:21.174Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"auditing\",\"query\":\"related party shared address common director\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0003",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"ISA 550\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_aud-0003_630486c2",
+        "span_id": "sp_6f397aa8-3c0",
+        "parent_span_id": "sp_ae1cecc7-22c",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.174Z",
+        "end_time": "2026-12-25T05:06:21.174Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":1,\"slots\":[\"auditing\"],\"ids\":[\"ISA 550\"]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0003",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_not_applicable\":false,\"has_missing_evidence\":false,\"status_counts\":{\"SUPPORTED\":1}}",
+          "assurance.tool.ok": true
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

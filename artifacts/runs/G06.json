@@ -1,0 +1,372 @@
+{
+  "run_id": "run_exp-0006_41d6a80f",
+  "created_at": "2026-12-25T05:06:21.169Z",
+  "mode": "MOCK",
+  "provider": {
+    "name": "scripted",
+    "provider_name": "scripted",
+    "is_model_call": false,
+    "model": null,
+    "chat_usage": []
+  },
+  "case": {
+    "id": "G06",
+    "type": "claim",
+    "claim_id": "EXP-0006"
+  },
+  "claim": {
+    "claim_id": "EXP-0006",
+    "title": "Sales rebate accrual — customer contract",
+    "vendor": "Internal — Sales",
+    "amount_cny": 95000,
+    "category": "sales_rebate",
+    "description": "Year-end accrual for volume rebates under a customer contract. The accounting treatment depends on IFRS 15 revenue recognition and variable consideration; the controlled accounting library does not include IFRS 15.",
+    "submitted_by": "J. Silva",
+    "approver": "L. Zhou",
+    "po": "N/A",
+    "explicit_standard": "IFRS 15",
+    "approval": {
+      "cfo_approved": true
+    },
+    "documents": [
+      "customer contract",
+      "rebate schedule",
+      "CFO approval"
+    ],
+    "missing_documents": []
+  },
+  "precheck": {
+    "claim_id": "EXP-0006",
+    "case_type": "claim",
+    "scope": "in_scope",
+    "scope_matched": [],
+    "redline": false,
+    "redline_codes": [],
+    "flags": [],
+    "policy_hits": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "evidence_gaps": [],
+    "route": "deep",
+    "auto_approve_blocked": false
+  },
+  "loop": {
+    "steps_used": 3,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": "Controlled tool plan complete.",
+    "workflow_grounding_guard_calls": 0
+  },
+  "tool_calls": [
+    {
+      "step": 1,
+      "call_index": 1,
+      "id": "call_1",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "accounting",
+        "query": "IFRS 15 revenue recognition sales rebate",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "No controlled standard matched (not_in_library); missing: IFRS 15. Do not substitute another standard.",
+        "facts": {
+          "results": [],
+          "reason": "not_in_library",
+          "missing_standards": [
+            "IFRS 15"
+          ],
+          "note": "The named standard is not in the controlled library; do not substitute another standard."
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "fallback_answer"
+      },
+      "result": {
+        "ok": true,
+        "results": [],
+        "reason": "not_in_library",
+        "missing_standards": [
+          "IFRS 15"
+        ],
+        "note": "The named standard is not in the controlled library; do not substitute another standard."
+      }
+    },
+    {
+      "step": 2,
+      "call_index": 2,
+      "id": "call_2",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": []
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 0/0 supported or existing; wrong_slot=false; missing_citation=false; not_applicable=false; missing_evidence=false.",
+        "facts": {
+          "results": [],
+          "checked_question_type": "sales_rebate",
+          "checked_topics": [
+            "sales_rebate",
+            "revenue_recognition",
+            "customer_contract",
+            "rebate",
+            "audit_evidence",
+            "audit_documentation"
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_not_applicable": false,
+          "has_missing_evidence": false
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [],
+        "checked_question_type": "sales_rebate",
+        "checked_topics": [
+          "sales_rebate",
+          "revenue_recognition",
+          "customer_contract",
+          "rebate",
+          "audit_evidence",
+          "audit_documentation"
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_not_applicable": false,
+        "has_missing_evidence": false
+      }
+    }
+  ],
+  "retrieval": {
+    "accounting": {
+      "query": "IFRS 15 revenue recognition sales rebate",
+      "results": [],
+      "reason": "not_in_library",
+      "missing_standards": [
+        "IFRS 15"
+      ],
+      "note": "The named standard is not in the controlled library; do not substitute another standard."
+    },
+    "auditing": null
+  },
+  "policies": [],
+  "citations": [],
+  "citation_verification": {
+    "results": [],
+    "checked_question_type": "sales_rebate",
+    "checked_topics": [
+      "sales_rebate",
+      "revenue_recognition",
+      "customer_contract",
+      "rebate",
+      "audit_evidence",
+      "audit_documentation"
+    ],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_not_applicable": false,
+    "has_missing_evidence": false
+  },
+  "verdict": {
+    "decision": "insufficient_basis",
+    "primary_verdict": "INSUFFICIENT BASIS — HUMAN REVIEW REQUIRED",
+    "auto_approve_blocked": true,
+    "reasons": [
+      {
+        "code": "INSUFFICIENT_BASIS",
+        "message": "The named standard is not in the controlled library; do not substitute another standard."
+      }
+    ],
+    "accounting_standards": [],
+    "auditing_standards": [],
+    "policy_ids": [],
+    "evidence_gaps": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "redline": false,
+    "redline_codes": [],
+    "insufficient_basis": true,
+    "scope": "in_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_exp-0006_41d6a80f",
+    "mode": "MOCK",
+    "conversation_id": "EXP-0006",
+    "spans": [
+      {
+        "trace_id": "run_exp-0006_41d6a80f",
+        "span_id": "sp_f3e83c2b-9f6",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T05:06:21.166Z",
+        "end_time": "2026-12-25T05:06:21.169Z",
+        "duration_ms": 3,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "EXP-0006",
+          "assurance.mode": "MOCK",
+          "assurance.run_id": "run_exp-0006_41d6a80f",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 6,
+          "assurance.tool_call_count": 5,
+          "assurance.chat_call_count": 0,
+          "assurance.verdict": "insufficient_basis"
+        }
+      },
+      {
+        "trace_id": "run_exp-0006_41d6a80f",
+        "span_id": "sp_ce563ff8-a56",
+        "parent_span_id": "sp_f3e83c2b-9f6",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.166Z",
+        "end_time": "2026-12-25T05:06:21.166Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0006\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0006",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"EXP-0006\",\"category\":\"sales_rebate\",\"amount_cny\":95000,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0006_41d6a80f",
+        "span_id": "sp_f13150d5-f21",
+        "parent_span_id": "sp_f3e83c2b-9f6",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.167Z",
+        "end_time": "2026-12-25T05:06:21.167Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":255}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0006",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0006_41d6a80f",
+        "span_id": "sp_22b1be6f-50c",
+        "parent_span_id": "sp_f3e83c2b-9f6",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.167Z",
+        "end_time": "2026-12-25T05:06:21.167Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0006\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0006",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":false,\"redline_codes\":[],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":0,\"flag_codes\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0006_41d6a80f",
+        "span_id": "sp_ce8c040d-a2c",
+        "parent_span_id": "sp_f3e83c2b-9f6",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.168Z",
+        "end_time": "2026-12-25T05:06:21.168Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"accounting\",\"query\":\"IFRS 15 revenue recognition sales rebate\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0006",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":0,\"standard_ids\":[],\"reason\":\"not_in_library\",\"missing_standards\":[\"IFRS 15\"]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0006_41d6a80f",
+        "span_id": "sp_e3165244-3ef",
+        "parent_span_id": "sp_f3e83c2b-9f6",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.168Z",
+        "end_time": "2026-12-25T05:06:21.168Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":0,\"slots\":[],\"ids\":[]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0006",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_not_applicable\":false,\"has_missing_evidence\":false,\"status_counts\":{}}",
+          "assurance.tool.ok": true
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

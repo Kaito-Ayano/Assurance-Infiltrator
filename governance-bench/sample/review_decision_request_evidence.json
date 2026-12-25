@@ -1,0 +1,22 @@
+{
+  "schema_version": "review_decision_v1",
+  "run_id": "run_aud-0003_630486c2",
+  "review_token": "rvw_171eb703668920a7",
+  "reviewer": {
+    "role": "audit_manager",
+    "display_name": "S. Audit Manager"
+  },
+  "decisions": [
+    {
+      "decision_id": "run_aud-0003_630486c2:A03",
+      "case_id": "A03",
+      "decision": "request_evidence",
+      "note": "Requesting the related-party register and signed conflict assessment before accepting the audit procedure recommendation.",
+      "evidence_requested": [
+        "related-party register",
+        "signed conflict assessment"
+      ],
+      "decided_at": "2026-12-25T02:10:00.000Z"
+    }
+  ]
+}

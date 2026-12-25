@@ -1,0 +1,25 @@
+{
+  "schema_version": "review_state_v1",
+  "run_id": "run_gold_batch_12_mock",
+  "entry": "Assurance Infiltrator",
+  "review_token": "rvw_7cf9266304f8e6bf",
+  "required_role": "audit_manager",
+  "status": "paused_for_review",
+  "frozen_case_ids": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "A01",
+    "A02",
+    "A03",
+    "P01",
+    "P02",
+    "B01"
+  ],
+  "applied_decisions": [],
+  "next": "await_review_decision",
+  "updated_at": "2026-12-25T00:00:00.000Z"
+}

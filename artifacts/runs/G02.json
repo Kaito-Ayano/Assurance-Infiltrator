@@ -1,0 +1,740 @@
+{
+  "run_id": "run_exp-0002_6c7ca97f",
+  "created_at": "2026-12-25T05:06:21.162Z",
+  "mode": "MOCK",
+  "provider": {
+    "name": "scripted",
+    "provider_name": "scripted",
+    "is_model_call": false,
+    "model": null,
+    "chat_usage": []
+  },
+  "case": {
+    "id": "G02",
+    "type": "claim",
+    "claim_id": "EXP-0002"
+  },
+  "claim": {
+    "claim_id": "EXP-0002",
+    "title": "Primary database server cluster — data centre expansion",
+    "vendor": "Helix Systems",
+    "amount_cny": 86000,
+    "category": "server_hardware",
+    "description": "Purchase of a primary database server cluster for the new data centre. PO, CFO approval, delivery note and invoice are attached; the cluster is available for use at period-end.",
+    "submitted_by": "R. Patel",
+    "approver": "L. Zhou",
+    "po": "PO-2026-0431",
+    "approval": {
+      "po_approved": true,
+      "cfo_approved": true,
+      "signed_change_order": true
+    },
+    "documents": [
+      "contract",
+      "purchase order",
+      "CFO approval",
+      "delivery note",
+      "invoice"
+    ],
+    "missing_documents": []
+  },
+  "precheck": {
+    "claim_id": "EXP-0002",
+    "case_type": "claim",
+    "scope": "in_scope",
+    "scope_matched": [],
+    "redline": false,
+    "redline_codes": [],
+    "flags": [],
+    "policy_hits": [
+      {
+        "id": "DC-ASSET-01",
+        "ref": "§3.1",
+        "text": "Server clusters and data-centre hardware follow the capital expenditure approval route and are assessed under IAS 16.",
+        "version": "2.0"
+      }
+    ],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "evidence_gaps": [],
+    "route": "deep",
+    "auto_approve_blocked": false
+  },
+  "loop": {
+    "steps_used": 5,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": "Controlled tool plan complete.",
+    "workflow_grounding_guard_calls": 0
+  },
+  "tool_calls": [
+    {
+      "step": 1,
+      "call_index": 1,
+      "id": "call_1",
+      "name": "lookup_company_policy",
+      "arguments": {
+        "topic": "server hardware fixed asset register"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Found 1 company policy record(s): DC-ASSET-01 v2.0.",
+        "facts": {
+          "results": [
+            {
+              "id": "DC-ASSET-01",
+              "version": "2.0",
+              "title": "Office Small Assets and Capitalisation",
+              "sections": [
+                {
+                  "ref": "§2.3",
+                  "text": "Office equipment with a unit cost below CNY 5,000 is expensed as a small asset and recorded on the asset tag log."
+                },
+                {
+                  "ref": "§2.4",
+                  "text": "Office equipment with a unit cost of CNY 5,000 or more is capitalised in the fixed asset register and depreciated over its useful life."
+                },
+                {
+                  "ref": "§3.1",
+                  "text": "Server clusters and data-centre hardware follow the capital expenditure approval route and are assessed under IAS 16."
+                }
+              ]
+            }
+          ],
+          "reason": null,
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].keywords",
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "DC-ASSET-01",
+            "version": "2.0",
+            "title": "Office Small Assets and Capitalisation",
+            "keywords": [
+              "small asset",
+              "office asset",
+              "fixed asset register",
+              "capitalisation threshold",
+              "server",
+              "it equipment"
+            ],
+            "sections": [
+              {
+                "ref": "§2.3",
+                "text": "Office equipment with a unit cost below CNY 5,000 is expensed as a small asset and recorded on the asset tag log."
+              },
+              {
+                "ref": "§2.4",
+                "text": "Office equipment with a unit cost of CNY 5,000 or more is capitalised in the fixed asset register and depreciated over its useful life."
+              },
+              {
+                "ref": "§3.1",
+                "text": "Server clusters and data-centre hardware follow the capital expenditure approval route and are assessed under IAS 16."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-ASSET-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "call_index": 2,
+      "id": "call_2",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "accounting",
+        "query": "server hardware property plant equipment",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): accounting:IAS 16.",
+        "facts": {
+          "results": [
+            {
+              "id": "IAS 16",
+              "domain": "accounting",
+              "title": "Property, Plant and Equipment",
+              "paraphrase": "Items of property, plant and equipment are recognised when it is probable that future economic benefits will flow to the entity and the cost can be measured reliably. Initial measurement is at cost; depreciation begins when the asset is available for use.",
+              "not_for": [
+                "intangible development expenditure",
+                "lease accounting",
+                "audit procedure design"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "IAS 16",
+            "domain": "accounting",
+            "title": "Property, Plant and Equipment",
+            "paraphrase": "Items of property, plant and equipment are recognised when it is probable that future economic benefits will flow to the entity and the cost can be measured reliably. Initial measurement is at cost; depreciation begins when the asset is available for use.",
+            "not_for": [
+              "intangible development expenditure",
+              "lease accounting",
+              "audit procedure design"
+            ],
+            "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 40
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "call_index": 3,
+      "id": "call_3",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "auditing",
+        "query": "audit evidence sufficiency appropriateness",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): auditing:ISA 500.",
+        "facts": {
+          "results": [
+            {
+              "id": "ISA 500",
+              "domain": "auditing",
+              "title": "Audit Evidence",
+              "paraphrase": "The auditor designs and performs audit procedures to obtain sufficient appropriate audit evidence to support the conclusions and the audit opinion. Appropriateness relates to relevance and reliability; sufficiency relates to the quantity of evidence.",
+              "not_for": [
+                "accounting recognition or measurement",
+                "company approval limits"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "ISA 500",
+            "domain": "auditing",
+            "title": "Audit Evidence",
+            "paraphrase": "The auditor designs and performs audit procedures to obtain sufficient appropriate audit evidence to support the conclusions and the audit opinion. Appropriateness relates to relevance and reliability; sufficiency relates to the quantity of evidence.",
+            "not_for": [
+              "accounting recognition or measurement",
+              "company approval limits"
+            ],
+            "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 30
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "call_index": 4,
+      "id": "call_4",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": [
+          {
+            "slot": "accounting",
+            "id": "IAS 16"
+          },
+          {
+            "slot": "auditing",
+            "id": "ISA 500"
+          },
+          {
+            "slot": "policy",
+            "id": "DC-ASSET-01"
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 3/3 supported or existing; wrong_slot=false; missing_citation=false; not_applicable=false; missing_evidence=false.",
+        "facts": {
+          "results": [
+            {
+              "slot": "accounting",
+              "id": "IAS 16",
+              "status": "SUPPORTED",
+              "title": "Property, Plant and Equipment",
+              "detail": "IAS 16 exists in the accounting library and covers server_hardware; proposition must stay within the paraphrase."
+            },
+            {
+              "slot": "auditing",
+              "id": "ISA 500",
+              "status": "SUPPORTED",
+              "title": "Audit Evidence",
+              "detail": "ISA 500 exists in the auditing library and covers server_hardware; proposition must stay within the paraphrase."
+            },
+            {
+              "slot": "policy",
+              "id": "DC-ASSET-01",
+              "status": "EXISTS",
+              "title": "Office Small Assets and Capitalisation",
+              "detail": "Company policy DC-ASSET-01 v2.0."
+            }
+          ],
+          "checked_question_type": "server_hardware",
+          "checked_topics": [
+            "server_hardware",
+            "property_plant_equipment",
+            "ppe",
+            "audit_evidence"
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_not_applicable": false,
+          "has_missing_evidence": false
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "slot": "accounting",
+            "id": "IAS 16",
+            "status": "SUPPORTED",
+            "title": "Property, Plant and Equipment",
+            "detail": "IAS 16 exists in the accounting library and covers server_hardware; proposition must stay within the paraphrase.",
+            "applied_to": [
+              "property_plant_equipment",
+              "server_hardware",
+              "ppe",
+              "depreciation"
+            ]
+          },
+          {
+            "slot": "auditing",
+            "id": "ISA 500",
+            "status": "SUPPORTED",
+            "title": "Audit Evidence",
+            "detail": "ISA 500 exists in the auditing library and covers server_hardware; proposition must stay within the paraphrase.",
+            "applied_to": [
+              "audit_evidence",
+              "substantive_procedures",
+              "audit_procedure"
+            ]
+          },
+          {
+            "slot": "policy",
+            "id": "DC-ASSET-01",
+            "status": "EXISTS",
+            "title": "Office Small Assets and Capitalisation",
+            "detail": "Company policy DC-ASSET-01 v2.0."
+          }
+        ],
+        "checked_question_type": "server_hardware",
+        "checked_topics": [
+          "server_hardware",
+          "property_plant_equipment",
+          "ppe",
+          "audit_evidence"
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_not_applicable": false,
+        "has_missing_evidence": false
+      }
+    }
+  ],
+  "retrieval": {
+    "accounting": {
+      "query": "server hardware property plant equipment",
+      "results": [
+        {
+          "id": "IAS 16",
+          "domain": "accounting",
+          "title": "Property, Plant and Equipment",
+          "score": 40
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    },
+    "auditing": {
+      "query": "audit evidence sufficiency appropriateness",
+      "results": [
+        {
+          "id": "ISA 500",
+          "domain": "auditing",
+          "title": "Audit Evidence",
+          "score": 30
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    }
+  },
+  "policies": [
+    {
+      "id": "DC-ASSET-01",
+      "version": "2.0",
+      "title": "Office Small Assets and Capitalisation",
+      "score": 20,
+      "sections": [
+        {
+          "ref": "§2.3",
+          "text": "Office equipment with a unit cost below CNY 5,000 is expensed as a small asset and recorded on the asset tag log."
+        },
+        {
+          "ref": "§2.4",
+          "text": "Office equipment with a unit cost of CNY 5,000 or more is capitalised in the fixed asset register and depreciated over its useful life."
+        },
+        {
+          "ref": "§3.1",
+          "text": "Server clusters and data-centre hardware follow the capital expenditure approval route and are assessed under IAS 16."
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "slot": "accounting",
+      "id": "IAS 16"
+    },
+    {
+      "slot": "auditing",
+      "id": "ISA 500"
+    },
+    {
+      "slot": "policy",
+      "id": "DC-ASSET-01"
+    }
+  ],
+  "citation_verification": {
+    "results": [
+      {
+        "slot": "accounting",
+        "id": "IAS 16",
+        "status": "SUPPORTED",
+        "title": "Property, Plant and Equipment",
+        "detail": "IAS 16 exists in the accounting library and covers server_hardware; proposition must stay within the paraphrase.",
+        "applied_to": [
+          "property_plant_equipment",
+          "server_hardware",
+          "ppe",
+          "depreciation"
+        ]
+      },
+      {
+        "slot": "auditing",
+        "id": "ISA 500",
+        "status": "SUPPORTED",
+        "title": "Audit Evidence",
+        "detail": "ISA 500 exists in the auditing library and covers server_hardware; proposition must stay within the paraphrase.",
+        "applied_to": [
+          "audit_evidence",
+          "substantive_procedures",
+          "audit_procedure"
+        ]
+      },
+      {
+        "slot": "policy",
+        "id": "DC-ASSET-01",
+        "status": "EXISTS",
+        "title": "Office Small Assets and Capitalisation",
+        "detail": "Company policy DC-ASSET-01 v2.0."
+      }
+    ],
+    "checked_question_type": "server_hardware",
+    "checked_topics": [
+      "server_hardware",
+      "property_plant_equipment",
+      "ppe",
+      "audit_evidence"
+    ],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_not_applicable": false,
+    "has_missing_evidence": false
+  },
+  "verdict": {
+    "decision": "auto_pass_candidate",
+    "primary_verdict": "AUTO-PASS CANDIDATE — HUMAN SIGN-OFF STILL REQUIRED",
+    "auto_approve_blocked": false,
+    "reasons": [],
+    "accounting_standards": [
+      "IAS 16"
+    ],
+    "auditing_standards": [
+      "ISA 500"
+    ],
+    "policy_ids": [
+      "DC-ASSET-01"
+    ],
+    "evidence_gaps": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "redline": false,
+    "redline_codes": [],
+    "insufficient_basis": false,
+    "scope": "in_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_exp-0002_6c7ca97f",
+    "mode": "MOCK",
+    "conversation_id": "EXP-0002",
+    "spans": [
+      {
+        "trace_id": "run_exp-0002_6c7ca97f",
+        "span_id": "sp_ba8bbdca-528",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T05:06:21.159Z",
+        "end_time": "2026-12-25T05:06:21.162Z",
+        "duration_ms": 3,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "EXP-0002",
+          "assurance.mode": "MOCK",
+          "assurance.run_id": "run_exp-0002_6c7ca97f",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 8,
+          "assurance.tool_call_count": 7,
+          "assurance.chat_call_count": 0,
+          "assurance.verdict": "auto_pass_candidate"
+        }
+      },
+      {
+        "trace_id": "run_exp-0002_6c7ca97f",
+        "span_id": "sp_cb4922a5-f25",
+        "parent_span_id": "sp_ba8bbdca-528",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.160Z",
+        "end_time": "2026-12-25T05:06:21.160Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0002\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"EXP-0002\",\"category\":\"server_hardware\",\"amount_cny\":86000,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0002_6c7ca97f",
+        "span_id": "sp_3eb93761-10e",
+        "parent_span_id": "sp_ba8bbdca-528",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.160Z",
+        "end_time": "2026-12-25T05:06:21.160Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":232}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0002_6c7ca97f",
+        "span_id": "sp_3177d7a2-1da",
+        "parent_span_id": "sp_ba8bbdca-528",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.160Z",
+        "end_time": "2026-12-25T05:06:21.160Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0002\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":false,\"redline_codes\":[],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":0,\"flag_codes\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0002_6c7ca97f",
+        "span_id": "sp_ee531fd2-e79",
+        "parent_span_id": "sp_ba8bbdca-528",
+        "name": "execute_tool lookup_company_policy",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.160Z",
+        "end_time": "2026-12-25T05:06:21.161Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "lookup_company_policy",
+          "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"server hardware fixed asset register\",\"top_k\":null}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"policy_ids\":[\"DC-ASSET-01\"],\"top_score\":20}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0002_6c7ca97f",
+        "span_id": "sp_708eaa7a-e14",
+        "parent_span_id": "sp_ba8bbdca-528",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.161Z",
+        "end_time": "2026-12-25T05:06:21.161Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"accounting\",\"query\":\"server hardware property plant equipment\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"IAS 16\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0002_6c7ca97f",
+        "span_id": "sp_f9863d00-47d",
+        "parent_span_id": "sp_ba8bbdca-528",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.161Z",
+        "end_time": "2026-12-25T05:06:21.161Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"auditing\",\"query\":\"audit evidence sufficiency appropriateness\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"ISA 500\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0002_6c7ca97f",
+        "span_id": "sp_0bce9284-ee0",
+        "parent_span_id": "sp_ba8bbdca-528",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.161Z",
+        "end_time": "2026-12-25T05:06:21.161Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":3,\"slots\":[\"accounting\",\"auditing\",\"policy\"],\"ids\":[\"IAS 16\",\"ISA 500\",\"DC-ASSET-01\"]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_not_applicable\":false,\"has_missing_evidence\":false,\"status_counts\":{\"SUPPORTED\":2,\"EXISTS\":1}}",
+          "assurance.tool.ok": true
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

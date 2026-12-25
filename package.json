@@ -1,0 +1,39 @@
+{
+  "name": "assurance-infiltrator",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Assurance Infiltrator — an evidence-first audit agent with controlled tool calls, citation verification and a human decision boundary. Built for the Sentry Agent Tracing Challenge.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demo.js",
+    "trace:before": "node scripts/trace_compare.js before",
+    "trace:after": "node scripts/trace_compare.js after",
+    "validate:schemas": "node scripts/validate_schemas.js",
+    "package:release": "node scripts/build_release_package.js",
+    "gold": "node src/cli.js gold",
+    "eval:pass3": "node scripts/run_pass3_live.js",
+    "eval": "node scripts/build_eval_report.js",
+    "run": "node src/cli.js run",
+    "sentry:check": "node src/cli.js sentry-check",
+    "review:handoff": "node scripts/build_review_handoff.js --run artifacts/runs/G01_live_current.json --out artifacts/review_handoff/G01 --sample audit_run.json",
+    "review:handoff:a03": "node scripts/build_review_handoff.js --run artifacts/runs/A03.json --out artifacts/review_handoff/A03 --sample audit_run_related_party.json",
+    "review:apply": "node scripts/apply_review_decision.js",
+    "review:embed": "node scripts/embed_review_samples.js",
+    "review:bundle": "node scripts/bundle_review_desk.js",
+    "review:smoke": "node scripts/ui_smoke_review_desk.js",
+    "review:shots": "node scripts/capture_review_desk_shots.js",
+    "gov:embed": "node scripts/embed_governance_samples.js",
+    "gov:bundle": "node scripts/bundle_governance_bench.js",
+    "gov:evidence": "node scripts/build_governance_evidence.js",
+    "gov:feedback": "node scripts/promote_feedback.js --run governance-bench/sample/audit_run_related_party.json --decision governance-bench/sample/review_decision_request_evidence.json --out artifacts/feedback/regression_candidates.jsonl",
+    "gov:smoke": "node scripts/ui_smoke_governance_bench.js",
+    "gov:shots": "node scripts/capture_governance_bench_shots.js"
+  },
+  "dependencies": {
+    "@sentry/node": "^11.29.0"
+  }
+}

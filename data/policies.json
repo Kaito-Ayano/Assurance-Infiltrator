@@ -1,0 +1,127 @@
+{
+  "version": "0.1.0",
+  "entity": "DemoCo Games Ltd",
+  "text_type": "synthetic_internal_policy",
+  "note": "Synthetic company policies for the Assurance Infiltrator demo. Company approval limits are internal controls, not ISA 320 materiality.",
+  "policies": [
+    {
+      "id": "DC-APPR-01",
+      "version": "3.1",
+      "title": "Approval Matrix and Segregation of Duties",
+      "keywords": ["approval matrix", "approval threshold", "purchase approval", "split invoice", "splitting", "segregation of duties", "approver"],
+      "sections": [
+        {"ref": "§2.1", "text": "Purchase commitments of CNY 10,000 or more require documented approval by the budget owner and the Finance Manager before a purchase order is issued."},
+        {"ref": "§2.2", "text": "Commitments of CNY 50,000 or more additionally require CFO approval; commitments of CNY 200,000 or more additionally require CEO approval."},
+        {"ref": "§3.4", "text": "Splitting a purchase into multiple invoices, purchase orders or vendors to avoid an approval threshold is prohibited and is a red line under DC-REDLINE-01."}
+      ],
+      "source_url": "internal://democo/policies/DC-APPR-01",
+      "text_type": "synthetic_internal_policy"
+    },
+    {
+      "id": "DC-TRAVEL-01",
+      "version": "2.2",
+      "title": "Business Travel and Accommodation",
+      "keywords": ["travel", "business travel", "accommodation", "lodging", "hotel", "per night", "first-tier city", "nightly rate", "meal"],
+      "sections": [
+        {"ref": "§3.2", "text": "Reasonable accommodation is reimbursed up to CNY 500 per night in first-tier cities (Beijing, Shanghai, Guangzhou and Shenzhen) and CNY 380 per night in other cities."},
+        {"ref": "§3.3", "text": "Any amount above the nightly cap requires pre-approval from the department head; the excess is a policy exception and must be visible to the reviewer."},
+        {"ref": "§4.1", "text": "Economy class rail or air travel is required for domestic trips under six hours; receipts and the purpose of travel must be attached."}
+      ],
+      "source_url": "internal://democo/policies/DC-TRAVEL-01",
+      "text_type": "synthetic_internal_policy"
+    },
+    {
+      "id": "DC-GIFT-01",
+      "version": "1.8",
+      "title": "Gifts, Entertainment and Hospitality",
+      "keywords": ["gift", "gifts", "hospitality", "entertainment", "bribe", "bribery", "kickback", "facilitation payment", "public official"],
+      "sections": [
+        {"ref": "§2.2", "text": "Gifts or hospitality to a single recipient must not exceed CNY 200 in value without prior Compliance approval."},
+        {"ref": "§2.4", "text": "No cash or cash equivalents may be given. Gifts or hospitality to government officials or state-owned enterprise employees are prohibited."},
+        {"ref": "§2.5", "text": "Bribery, kickbacks and facilitation payments are prohibited and are a red line under DC-REDLINE-01."}
+      ],
+      "source_url": "internal://democo/policies/DC-GIFT-01",
+      "text_type": "synthetic_internal_policy"
+    },
+    {
+      "id": "DC-ASSET-01",
+      "version": "2.0",
+      "title": "Office Small Assets and Capitalisation",
+      "keywords": ["small asset", "office asset", "fixed asset register", "capitalisation threshold", "server", "it equipment"],
+      "sections": [
+        {"ref": "§2.3", "text": "Office equipment with a unit cost below CNY 5,000 is expensed as a small asset and recorded on the asset tag log."},
+        {"ref": "§2.4", "text": "Office equipment with a unit cost of CNY 5,000 or more is capitalised in the fixed asset register and depreciated over its useful life."},
+        {"ref": "§3.1", "text": "Server clusters and data-centre hardware follow the capital expenditure approval route and are assessed under IAS 16."}
+      ],
+      "source_url": "internal://democo/policies/DC-ASSET-01",
+      "text_type": "synthetic_internal_policy"
+    },
+    {
+      "id": "DC-VENDOR-01",
+      "version": "2.6",
+      "title": "Supplier Onboarding and Related Parties",
+      "keywords": ["vendor onboarding", "supplier onboarding", "related party", "related parties", "common director", "shared address", "conflict of interest", "due diligence", "vendor"],
+      "sections": [
+        {"ref": "§2.1", "text": "Before onboarding, each vendor declares whether any director, key manager or their close family member has a direct or indirect interest in the vendor."},
+        {"ref": "§2.4", "text": "A shared registered address, shared phone number, shared bank account or common director with another vendor or with a DemoCo employee is an indicator requiring enhanced due diligence."},
+        {"ref": "§3.2", "text": "Related party transactions must be disclosed to the Audit Committee before payment. An undisclosed related party transaction is a red line under DC-REDLINE-01."}
+      ],
+      "source_url": "internal://democo/policies/DC-VENDOR-01",
+      "text_type": "synthetic_internal_policy"
+    },
+    {
+      "id": "DC-RND-01",
+      "version": "2.4",
+      "title": "R&D Cost Capitalisation",
+      "keywords": ["r&d", "research", "development", "development expenditure", "development cost", "capitalisation", "feasibility gate", "gate memo", "change order", "software"],
+      "sections": [
+        {"ref": "§3.1", "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."},
+        {"ref": "§3.2", "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."},
+        {"ref": "§4.1", "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."}
+      ],
+      "source_url": "internal://democo/policies/DC-RND-01",
+      "text_type": "synthetic_internal_policy"
+    },
+    {
+      "id": "DC-DOC-01",
+      "version": "1.5",
+      "title": "Accrual and Document Control",
+      "keywords": ["accrual", "accruals", "change order", "document control", "supporting documents", "purchase order", "po", "signed change order"],
+      "sections": [
+        {"ref": "§4.1", "text": "Accruals require a supporting contract, purchase order, invoice or supplier statement, and evidence of approval."},
+        {"ref": "§4.2", "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order."},
+        {"ref": "§4.3", "text": "Missing approval evidence must be listed as an evidence gap; it may not be inferred from email discussion or from work performed."}
+      ],
+      "source_url": "internal://democo/policies/DC-DOC-01",
+      "text_type": "synthetic_internal_policy"
+    },
+    {
+      "id": "DC-CLOSE-01",
+      "version": "2.1",
+      "title": "Period-End Cut-Off and Document Retention",
+      "keywords": ["cut-off", "cut off", "year-end", "year end", "subsequent", "retention", "document retention", "after year-end", "period-end"],
+      "sections": [
+        {"ref": "§2.3", "text": "Goods or services received after the reporting date with no pre-existing obligation at the reporting date are recorded in the following period."},
+        {"ref": "§2.4", "text": "A payment made after the reporting date is not, by itself, evidence that an obligation existed at the reporting date."},
+        {"ref": "§3.1", "text": "Accounting records, approvals and correspondence supporting an accrual must be retained for seven years."}
+      ],
+      "source_url": "internal://democo/policies/DC-CLOSE-01",
+      "text_type": "synthetic_internal_policy"
+    },
+    {
+      "id": "DC-REDLINE-01",
+      "version": "1.3",
+      "title": "Four Corporate Red Lines",
+      "keywords": ["red line", "redline", "bribery", "kickback", "forged", "altered invoice", "bank details", "undisclosed related party", "split invoice", "backdating", "threshold splitting"],
+      "sections": [
+        {"ref": "§1.1", "text": "Red line 1: bribery, kickbacks, facilitation payments, or gifts to public officials."},
+        {"ref": "§1.2", "text": "Red line 2: forged or altered approvals, invoices, receipts, or bank details."},
+        {"ref": "§1.3", "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest."},
+        {"ref": "§1.4", "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end."},
+        {"ref": "§2.1", "text": "Any red line triggers mandatory human review and blocks any auto-approval recommendation."}
+      ],
+      "source_url": "internal://democo/policies/DC-REDLINE-01",
+      "text_type": "synthetic_internal_policy"
+    }
+  ]
+}

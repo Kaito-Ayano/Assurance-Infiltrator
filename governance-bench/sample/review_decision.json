@@ -1,0 +1,22 @@
+{
+  "schema_version": "review_decision_v1",
+  "run_id": "run_exp-0001_bb218bc4",
+  "review_token": "rvw_f159a4a818180984",
+  "reviewer": {
+    "role": "audit_manager",
+    "display_name": "S. Audit Manager"
+  },
+  "decisions": [
+    {
+      "decision_id": "run_exp-0001_bb218bc4:G01",
+      "case_id": "G01",
+      "decision": "adopt",
+      "note": "I reviewed the red-line evidence and accept the human-review recommendation.",
+      "evidence_requested": [],
+      "decided_at": "2026-12-25T01:56:58.049Z",
+      "acknowledged_warnings": [
+        "REDLINE"
+      ]
+    }
+  ]
+}

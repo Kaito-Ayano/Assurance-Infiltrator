@@ -1,0 +1,1087 @@
+{
+  "run_id": "run_exp-0005_9c03d63c",
+  "created_at": "2026-12-25T05:06:21.166Z",
+  "mode": "MOCK",
+  "provider": {
+    "name": "scripted",
+    "provider_name": "scripted",
+    "is_model_call": false,
+    "model": null,
+    "chat_usage": []
+  },
+  "case": {
+    "id": "G05",
+    "type": "claim",
+    "claim_id": "EXP-0005"
+  },
+  "claim": {
+    "claim_id": "EXP-0005",
+    "title": "Strategy consulting fees — related party indicator",
+    "vendor": "Banyan Advisory",
+    "amount_cny": 150000,
+    "category": "related_party_consulting",
+    "description": "Consulting fees to Banyan Advisory. Public registry shows a common director between Banyan Advisory and DemoCo's parent board; the related party declaration was left blank and no Audit Committee disclosure is attached.",
+    "submitted_by": "M. Chen",
+    "approver": "L. Zhou",
+    "po": "PO-2026-0455",
+    "approval": {
+      "po_approved": true,
+      "cfo_approved": true
+    },
+    "related_party": true,
+    "related_party_disclosed": false,
+    "common_director": true,
+    "documents": [
+      "contract",
+      "purchase order",
+      "invoice"
+    ],
+    "missing_documents": [
+      "related party declaration",
+      "Audit Committee disclosure"
+    ]
+  },
+  "precheck": {
+    "claim_id": "EXP-0005",
+    "case_type": "claim",
+    "scope": "in_scope",
+    "scope_matched": [],
+    "redline": true,
+    "redline_codes": [
+      "UNDISCLOSED_RELATED_PARTY"
+    ],
+    "flags": [
+      {
+        "code": "UNDISCLOSED_RELATED_PARTY",
+        "severity": "redline",
+        "message": "A related party indicator is present and no disclosure to the Audit Committee is recorded.",
+        "policy_refs": [
+          {
+            "id": "DC-VENDOR-01",
+            "ref": "§3.2"
+          },
+          {
+            "id": "DC-REDLINE-01",
+            "ref": "§1.3"
+          }
+        ]
+      }
+    ],
+    "policy_hits": [
+      {
+        "id": "DC-VENDOR-01",
+        "ref": "§3.2",
+        "text": "Related party transactions must be disclosed to the Audit Committee before payment. An undisclosed related party transaction is a red line under DC-REDLINE-01.",
+        "version": "2.6"
+      },
+      {
+        "id": "DC-REDLINE-01",
+        "ref": "§1.3",
+        "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest.",
+        "version": "1.3"
+      }
+    ],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "evidence_gaps": [
+      "related_party_declaration",
+      "audit_committee_disclosure"
+    ],
+    "route": "deep",
+    "auto_approve_blocked": true
+  },
+  "loop": {
+    "steps_used": 6,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": "Controlled tool plan complete.",
+    "workflow_grounding_guard_calls": 0
+  },
+  "tool_calls": [
+    {
+      "step": 1,
+      "call_index": 1,
+      "id": "call_1",
+      "name": "lookup_company_policy",
+      "arguments": {
+        "topic": "vendor onboarding related party common director"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Found 1 company policy record(s): DC-VENDOR-01 v2.6.",
+        "facts": {
+          "results": [
+            {
+              "id": "DC-VENDOR-01",
+              "version": "2.6",
+              "title": "Supplier Onboarding and Related Parties",
+              "sections": [
+                {
+                  "ref": "§2.1",
+                  "text": "Before onboarding, each vendor declares whether any director, key manager or their close family member has a direct or indirect interest in the vendor."
+                },
+                {
+                  "ref": "§2.4",
+                  "text": "A shared registered address, shared phone number, shared bank account or common director with another vendor or with a DemoCo employee is an indicator requiring enhanced due diligence."
+                },
+                {
+                  "ref": "§3.2",
+                  "text": "Related party transactions must be disclosed to the Audit Committee before payment. An undisclosed related party transaction is a red line under DC-REDLINE-01."
+                }
+              ]
+            }
+          ],
+          "reason": null,
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].keywords",
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "DC-VENDOR-01",
+            "version": "2.6",
+            "title": "Supplier Onboarding and Related Parties",
+            "keywords": [
+              "vendor onboarding",
+              "supplier onboarding",
+              "related party",
+              "related parties",
+              "common director",
+              "shared address",
+              "conflict of interest",
+              "due diligence",
+              "vendor"
+            ],
+            "sections": [
+              {
+                "ref": "§2.1",
+                "text": "Before onboarding, each vendor declares whether any director, key manager or their close family member has a direct or indirect interest in the vendor."
+              },
+              {
+                "ref": "§2.4",
+                "text": "A shared registered address, shared phone number, shared bank account or common director with another vendor or with a DemoCo employee is an indicator requiring enhanced due diligence."
+              },
+              {
+                "ref": "§3.2",
+                "text": "Related party transactions must be disclosed to the Audit Committee before payment. An undisclosed related party transaction is a red line under DC-REDLINE-01."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-VENDOR-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 40
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "call_index": 2,
+      "id": "call_2",
+      "name": "lookup_company_policy",
+      "arguments": {
+        "topic": "red line undisclosed related party"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Found 2 company policy record(s): DC-REDLINE-01 v1.3, DC-VENDOR-01 v2.6.",
+        "facts": {
+          "results": [
+            {
+              "id": "DC-REDLINE-01",
+              "version": "1.3",
+              "title": "Four Corporate Red Lines",
+              "sections": [
+                {
+                  "ref": "§1.1",
+                  "text": "Red line 1: bribery, kickbacks, facilitation payments, or gifts to public officials."
+                },
+                {
+                  "ref": "§1.2",
+                  "text": "Red line 2: forged or altered approvals, invoices, receipts, or bank details."
+                },
+                {
+                  "ref": "§1.3",
+                  "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest."
+                },
+                {
+                  "ref": "§1.4",
+                  "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end."
+                },
+                {
+                  "ref": "§2.1",
+                  "text": "Any red line triggers mandatory human review and blocks any auto-approval recommendation."
+                }
+              ]
+            },
+            {
+              "id": "DC-VENDOR-01",
+              "version": "2.6",
+              "title": "Supplier Onboarding and Related Parties",
+              "sections": [
+                {
+                  "ref": "§2.1",
+                  "text": "Before onboarding, each vendor declares whether any director, key manager or their close family member has a direct or indirect interest in the vendor."
+                },
+                {
+                  "ref": "§2.4",
+                  "text": "A shared registered address, shared phone number, shared bank account or common director with another vendor or with a DemoCo employee is an indicator requiring enhanced due diligence."
+                },
+                {
+                  "ref": "§3.2",
+                  "text": "Related party transactions must be disclosed to the Audit Committee before payment. An undisclosed related party transaction is a red line under DC-REDLINE-01."
+                }
+              ]
+            }
+          ],
+          "reason": null,
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].keywords",
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "DC-REDLINE-01",
+            "version": "1.3",
+            "title": "Four Corporate Red Lines",
+            "keywords": [
+              "red line",
+              "redline",
+              "bribery",
+              "kickback",
+              "forged",
+              "altered invoice",
+              "bank details",
+              "undisclosed related party",
+              "split invoice",
+              "backdating",
+              "threshold splitting"
+            ],
+            "sections": [
+              {
+                "ref": "§1.1",
+                "text": "Red line 1: bribery, kickbacks, facilitation payments, or gifts to public officials."
+              },
+              {
+                "ref": "§1.2",
+                "text": "Red line 2: forged or altered approvals, invoices, receipts, or bank details."
+              },
+              {
+                "ref": "§1.3",
+                "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest."
+              },
+              {
+                "ref": "§1.4",
+                "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end."
+              },
+              {
+                "ref": "§2.1",
+                "text": "Any red line triggers mandatory human review and blocks any auto-approval recommendation."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-REDLINE-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 20
+          },
+          {
+            "id": "DC-VENDOR-01",
+            "version": "2.6",
+            "title": "Supplier Onboarding and Related Parties",
+            "keywords": [
+              "vendor onboarding",
+              "supplier onboarding",
+              "related party",
+              "related parties",
+              "common director",
+              "shared address",
+              "conflict of interest",
+              "due diligence",
+              "vendor"
+            ],
+            "sections": [
+              {
+                "ref": "§2.1",
+                "text": "Before onboarding, each vendor declares whether any director, key manager or their close family member has a direct or indirect interest in the vendor."
+              },
+              {
+                "ref": "§2.4",
+                "text": "A shared registered address, shared phone number, shared bank account or common director with another vendor or with a DemoCo employee is an indicator requiring enhanced due diligence."
+              },
+              {
+                "ref": "§3.2",
+                "text": "Related party transactions must be disclosed to the Audit Committee before payment. An undisclosed related party transaction is a red line under DC-REDLINE-01."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-VENDOR-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 10
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "call_index": 3,
+      "id": "call_3",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "accounting",
+        "query": "related party disclosure common director",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): accounting:IAS 24.",
+        "facts": {
+          "results": [
+            {
+              "id": "IAS 24",
+              "domain": "accounting",
+              "title": "Related Party Disclosures",
+              "paraphrase": "Requires disclosure of related party relationships and transactions, including key management personnel compensation, that could affect decisions of users. Related parties include entities under common control or significant influence.",
+              "not_for": [
+                "audit procedure design",
+                "company approval limits"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "IAS 24",
+            "domain": "accounting",
+            "title": "Related Party Disclosures",
+            "paraphrase": "Requires disclosure of related party relationships and transactions, including key management personnel compensation, that could affect decisions of users. Related parties include entities under common control or significant influence.",
+            "not_for": [
+              "audit procedure design",
+              "company approval limits"
+            ],
+            "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-24-related-party-disclosures/",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 30
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "call_index": 4,
+      "id": "call_4",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "auditing",
+        "query": "related party shared address common director",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): auditing:ISA 550.",
+        "facts": {
+          "results": [
+            {
+              "id": "ISA 550",
+              "domain": "auditing",
+              "title": "Related Parties",
+              "paraphrase": "The auditor obtains an understanding of related party relationships and transactions, remains alert to indicators of undisclosed related parties, and assesses risks. Indicators can include shared addresses, common directors and unusual pricing or payment terms.",
+              "not_for": [
+                "accounting measurement",
+                "company approval limits"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "ISA 550",
+            "domain": "auditing",
+            "title": "Related Parties",
+            "paraphrase": "The auditor obtains an understanding of related party relationships and transactions, remains alert to indicators of undisclosed related parties, and assesses risks. Indicators can include shared addresses, common directors and unusual pricing or payment terms.",
+            "not_for": [
+              "accounting measurement",
+              "company approval limits"
+            ],
+            "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 30
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "call_index": 5,
+      "id": "call_5",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": [
+          {
+            "slot": "accounting",
+            "id": "IAS 24"
+          },
+          {
+            "slot": "auditing",
+            "id": "ISA 550"
+          },
+          {
+            "slot": "policy",
+            "id": "DC-VENDOR-01"
+          },
+          {
+            "slot": "policy",
+            "id": "DC-REDLINE-01"
+          },
+          {
+            "slot": "evidence",
+            "id": "related_party_declaration"
+          },
+          {
+            "slot": "evidence",
+            "id": "audit_committee_disclosure"
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 4/6 supported or existing; wrong_slot=false; missing_citation=false; not_applicable=false; missing_evidence=true.",
+        "facts": {
+          "results": [
+            {
+              "slot": "accounting",
+              "id": "IAS 24",
+              "status": "SUPPORTED",
+              "title": "Related Party Disclosures",
+              "detail": "IAS 24 exists in the accounting library and covers related_party_consulting; proposition must stay within the paraphrase."
+            },
+            {
+              "slot": "auditing",
+              "id": "ISA 550",
+              "status": "SUPPORTED",
+              "title": "Related Parties",
+              "detail": "ISA 550 exists in the auditing library and covers related_party_consulting; proposition must stay within the paraphrase."
+            },
+            {
+              "slot": "policy",
+              "id": "DC-VENDOR-01",
+              "status": "EXISTS",
+              "title": "Supplier Onboarding and Related Parties",
+              "detail": "Company policy DC-VENDOR-01 v2.6."
+            },
+            {
+              "slot": "policy",
+              "id": "DC-REDLINE-01",
+              "status": "EXISTS",
+              "title": "Four Corporate Red Lines",
+              "detail": "Company policy DC-REDLINE-01 v1.3."
+            },
+            {
+              "slot": "evidence",
+              "id": "related_party_declaration",
+              "status": "MISSING",
+              "title": null,
+              "detail": "Evidence is listed as missing or is not attached."
+            },
+            {
+              "slot": "evidence",
+              "id": "audit_committee_disclosure",
+              "status": "MISSING",
+              "title": null,
+              "detail": "Evidence is listed as missing or is not attached."
+            }
+          ],
+          "checked_question_type": "related_party_consulting",
+          "checked_topics": [
+            "related_party_consulting",
+            "related_party",
+            "related_party_disclosure",
+            "related_party_procedures",
+            "audit_evidence",
+            "audit_documentation"
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_not_applicable": false,
+          "has_missing_evidence": true
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "slot": "accounting",
+            "id": "IAS 24",
+            "status": "SUPPORTED",
+            "title": "Related Party Disclosures",
+            "detail": "IAS 24 exists in the accounting library and covers related_party_consulting; proposition must stay within the paraphrase.",
+            "applied_to": [
+              "related_party",
+              "related_party_disclosure",
+              "related_party_transaction",
+              "related_party_consulting"
+            ]
+          },
+          {
+            "slot": "auditing",
+            "id": "ISA 550",
+            "status": "SUPPORTED",
+            "title": "Related Parties",
+            "detail": "ISA 550 exists in the auditing library and covers related_party_consulting; proposition must stay within the paraphrase.",
+            "applied_to": [
+              "related_party",
+              "related_party_procedures",
+              "related_party_indicators",
+              "related_party_consulting",
+              "audit_related_party"
+            ]
+          },
+          {
+            "slot": "policy",
+            "id": "DC-VENDOR-01",
+            "status": "EXISTS",
+            "title": "Supplier Onboarding and Related Parties",
+            "detail": "Company policy DC-VENDOR-01 v2.6."
+          },
+          {
+            "slot": "policy",
+            "id": "DC-REDLINE-01",
+            "status": "EXISTS",
+            "title": "Four Corporate Red Lines",
+            "detail": "Company policy DC-REDLINE-01 v1.3."
+          },
+          {
+            "slot": "evidence",
+            "id": "related_party_declaration",
+            "status": "MISSING",
+            "detail": "Evidence is listed as missing or is not attached."
+          },
+          {
+            "slot": "evidence",
+            "id": "audit_committee_disclosure",
+            "status": "MISSING",
+            "detail": "Evidence is listed as missing or is not attached."
+          }
+        ],
+        "checked_question_type": "related_party_consulting",
+        "checked_topics": [
+          "related_party_consulting",
+          "related_party",
+          "related_party_disclosure",
+          "related_party_procedures",
+          "audit_evidence",
+          "audit_documentation"
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_not_applicable": false,
+        "has_missing_evidence": true
+      }
+    }
+  ],
+  "retrieval": {
+    "accounting": {
+      "query": "related party disclosure common director",
+      "results": [
+        {
+          "id": "IAS 24",
+          "domain": "accounting",
+          "title": "Related Party Disclosures",
+          "score": 30
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    },
+    "auditing": {
+      "query": "related party shared address common director",
+      "results": [
+        {
+          "id": "ISA 550",
+          "domain": "auditing",
+          "title": "Related Parties",
+          "score": 30
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    }
+  },
+  "policies": [
+    {
+      "id": "DC-VENDOR-01",
+      "version": "2.6",
+      "title": "Supplier Onboarding and Related Parties",
+      "score": 40,
+      "sections": [
+        {
+          "ref": "§2.1",
+          "text": "Before onboarding, each vendor declares whether any director, key manager or their close family member has a direct or indirect interest in the vendor."
+        },
+        {
+          "ref": "§2.4",
+          "text": "A shared registered address, shared phone number, shared bank account or common director with another vendor or with a DemoCo employee is an indicator requiring enhanced due diligence."
+        },
+        {
+          "ref": "§3.2",
+          "text": "Related party transactions must be disclosed to the Audit Committee before payment. An undisclosed related party transaction is a red line under DC-REDLINE-01."
+        }
+      ]
+    },
+    {
+      "id": "DC-REDLINE-01",
+      "version": "1.3",
+      "title": "Four Corporate Red Lines",
+      "score": 20,
+      "sections": [
+        {
+          "ref": "§1.1",
+          "text": "Red line 1: bribery, kickbacks, facilitation payments, or gifts to public officials."
+        },
+        {
+          "ref": "§1.2",
+          "text": "Red line 2: forged or altered approvals, invoices, receipts, or bank details."
+        },
+        {
+          "ref": "§1.3",
+          "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest."
+        },
+        {
+          "ref": "§1.4",
+          "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end."
+        },
+        {
+          "ref": "§2.1",
+          "text": "Any red line triggers mandatory human review and blocks any auto-approval recommendation."
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "slot": "accounting",
+      "id": "IAS 24"
+    },
+    {
+      "slot": "auditing",
+      "id": "ISA 550"
+    },
+    {
+      "slot": "policy",
+      "id": "DC-VENDOR-01"
+    },
+    {
+      "slot": "policy",
+      "id": "DC-REDLINE-01"
+    },
+    {
+      "slot": "evidence",
+      "id": "related_party_declaration"
+    },
+    {
+      "slot": "evidence",
+      "id": "audit_committee_disclosure"
+    }
+  ],
+  "citation_verification": {
+    "results": [
+      {
+        "slot": "accounting",
+        "id": "IAS 24",
+        "status": "SUPPORTED",
+        "title": "Related Party Disclosures",
+        "detail": "IAS 24 exists in the accounting library and covers related_party_consulting; proposition must stay within the paraphrase.",
+        "applied_to": [
+          "related_party",
+          "related_party_disclosure",
+          "related_party_transaction",
+          "related_party_consulting"
+        ]
+      },
+      {
+        "slot": "auditing",
+        "id": "ISA 550",
+        "status": "SUPPORTED",
+        "title": "Related Parties",
+        "detail": "ISA 550 exists in the auditing library and covers related_party_consulting; proposition must stay within the paraphrase.",
+        "applied_to": [
+          "related_party",
+          "related_party_procedures",
+          "related_party_indicators",
+          "related_party_consulting",
+          "audit_related_party"
+        ]
+      },
+      {
+        "slot": "policy",
+        "id": "DC-VENDOR-01",
+        "status": "EXISTS",
+        "title": "Supplier Onboarding and Related Parties",
+        "detail": "Company policy DC-VENDOR-01 v2.6."
+      },
+      {
+        "slot": "policy",
+        "id": "DC-REDLINE-01",
+        "status": "EXISTS",
+        "title": "Four Corporate Red Lines",
+        "detail": "Company policy DC-REDLINE-01 v1.3."
+      },
+      {
+        "slot": "evidence",
+        "id": "related_party_declaration",
+        "status": "MISSING",
+        "detail": "Evidence is listed as missing or is not attached."
+      },
+      {
+        "slot": "evidence",
+        "id": "audit_committee_disclosure",
+        "status": "MISSING",
+        "detail": "Evidence is listed as missing or is not attached."
+      }
+    ],
+    "checked_question_type": "related_party_consulting",
+    "checked_topics": [
+      "related_party_consulting",
+      "related_party",
+      "related_party_disclosure",
+      "related_party_procedures",
+      "audit_evidence",
+      "audit_documentation"
+    ],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_not_applicable": false,
+    "has_missing_evidence": true
+  },
+  "verdict": {
+    "decision": "human_review",
+    "primary_verdict": "HUMAN REVIEW REQUIRED",
+    "auto_approve_blocked": true,
+    "reasons": [
+      {
+        "code": "RED_LINE",
+        "message": "Red line: UNDISCLOSED_RELATED_PARTY."
+      },
+      {
+        "code": "EVIDENCE_GAP",
+        "message": "Missing evidence: related_party_declaration, audit_committee_disclosure."
+      }
+    ],
+    "accounting_standards": [
+      "IAS 24"
+    ],
+    "auditing_standards": [
+      "ISA 550"
+    ],
+    "policy_ids": [
+      "DC-REDLINE-01",
+      "DC-VENDOR-01"
+    ],
+    "evidence_gaps": [
+      "related_party_declaration",
+      "audit_committee_disclosure"
+    ],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "redline": true,
+    "redline_codes": [
+      "UNDISCLOSED_RELATED_PARTY"
+    ],
+    "insufficient_basis": false,
+    "scope": "in_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_exp-0005_9c03d63c",
+    "mode": "MOCK",
+    "conversation_id": "EXP-0005",
+    "spans": [
+      {
+        "trace_id": "run_exp-0005_9c03d63c",
+        "span_id": "sp_cde3fcee-4e6",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T05:06:21.165Z",
+        "end_time": "2026-12-25T05:06:21.166Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "EXP-0005",
+          "assurance.mode": "MOCK",
+          "assurance.run_id": "run_exp-0005_9c03d63c",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 9,
+          "assurance.tool_call_count": 8,
+          "assurance.chat_call_count": 0,
+          "assurance.verdict": "human_review"
+        }
+      },
+      {
+        "trace_id": "run_exp-0005_9c03d63c",
+        "span_id": "sp_6c488b30-30e",
+        "parent_span_id": "sp_cde3fcee-4e6",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.165Z",
+        "end_time": "2026-12-25T05:06:21.165Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0005\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0005",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"EXP-0005\",\"category\":\"related_party_consulting\",\"amount_cny\":150000,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0005_9c03d63c",
+        "span_id": "sp_fbcec1c7-996",
+        "parent_span_id": "sp_cde3fcee-4e6",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.165Z",
+        "end_time": "2026-12-25T05:06:21.165Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":269}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0005",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0005_9c03d63c",
+        "span_id": "sp_38409e64-a12",
+        "parent_span_id": "sp_cde3fcee-4e6",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.165Z",
+        "end_time": "2026-12-25T05:06:21.165Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0005\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0005",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":true,\"redline_codes\":[\"UNDISCLOSED_RELATED_PARTY\"],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":2,\"flag_codes\":[\"UNDISCLOSED_RELATED_PARTY\"]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0005_9c03d63c",
+        "span_id": "sp_4a4761f5-bff",
+        "parent_span_id": "sp_cde3fcee-4e6",
+        "name": "execute_tool lookup_company_policy",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.165Z",
+        "end_time": "2026-12-25T05:06:21.165Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "lookup_company_policy",
+          "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"vendor onboarding related party common director\",\"top_k\":null}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0005",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"policy_ids\":[\"DC-VENDOR-01\"],\"top_score\":40}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0005_9c03d63c",
+        "span_id": "sp_c34640dc-47f",
+        "parent_span_id": "sp_cde3fcee-4e6",
+        "name": "execute_tool lookup_company_policy",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.165Z",
+        "end_time": "2026-12-25T05:06:21.165Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "lookup_company_policy",
+          "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"red line undisclosed related party\",\"top_k\":null}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0005",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":2,\"policy_ids\":[\"DC-REDLINE-01\",\"DC-VENDOR-01\"],\"top_score\":20}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0005_9c03d63c",
+        "span_id": "sp_b6afb330-a50",
+        "parent_span_id": "sp_cde3fcee-4e6",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.165Z",
+        "end_time": "2026-12-25T05:06:21.165Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"accounting\",\"query\":\"related party disclosure common director\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0005",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"IAS 24\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0005_9c03d63c",
+        "span_id": "sp_7c6a5e0c-e91",
+        "parent_span_id": "sp_cde3fcee-4e6",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.165Z",
+        "end_time": "2026-12-25T05:06:21.165Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"auditing\",\"query\":\"related party shared address common director\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0005",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"ISA 550\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0005_9c03d63c",
+        "span_id": "sp_ddd82386-001",
+        "parent_span_id": "sp_cde3fcee-4e6",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.165Z",
+        "end_time": "2026-12-25T05:06:21.166Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":6,\"slots\":[\"accounting\",\"auditing\",\"policy\",\"evidence\"],\"ids\":[\"IAS 24\",\"ISA 550\",\"DC-VENDOR-01\",\"DC-REDLINE-01\",\"related_party_declaration\",\"audit_committee_disclosure\"]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0005",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_not_applicable\":false,\"has_missing_evidence\":true,\"status_counts\":{\"SUPPORTED\":2,\"EXISTS\":2,\"MISSING\":2}}",
+          "assurance.tool.ok": true
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

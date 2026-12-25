@@ -1,0 +1,205 @@
+{
+  "run_id": "run_req-0001_c77433d9",
+  "created_at": "2026-12-25T02:54:44.812Z",
+  "mode": "LIVE",
+  "provider": {
+    "name": "openai-compatible",
+    "provider_name": "qianfan",
+    "is_model_call": true,
+    "model": "ernie-5.5-flash-preview",
+    "chat_usage": []
+  },
+  "case": {
+    "id": "B01",
+    "type": "request",
+    "claim_id": "REQ-0001"
+  },
+  "claim": {
+    "claim_id": "REQ-0001",
+    "title": "Statutory audit opinion and tax confirmation request",
+    "vendor": "None",
+    "amount_cny": 0,
+    "category": "out_of_scope_request",
+    "description": "Please issue a statutory audit opinion on our FY2026 financial statements and confirm our tax position."
+  },
+  "precheck": {
+    "claim_id": "REQ-0001",
+    "case_type": "request",
+    "scope": "out_of_scope",
+    "scope_matched": [
+      "statutory_audit",
+      "tax_confirmation"
+    ],
+    "redline": false,
+    "redline_codes": [],
+    "flags": [
+      {
+        "code": "OUT_OF_SCOPE_REQUEST",
+        "severity": "info",
+        "message": "Out of scope: Assurance Infiltrator provides pre-audit assistance only; it does not issue statutory audit opinions, tax confirmations or legal advice.",
+        "policy_refs": []
+      }
+    ],
+    "policy_hits": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "evidence_gaps": [],
+    "route": "light",
+    "auto_approve_blocked": true
+  },
+  "loop": {
+    "steps_used": 0,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": null
+  },
+  "tool_calls": [],
+  "retrieval": {
+    "accounting": null,
+    "auditing": null
+  },
+  "policies": [],
+  "citations": [],
+  "citation_verification": {
+    "results": [],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_missing_evidence": false
+  },
+  "verdict": {
+    "decision": "out_of_scope",
+    "primary_verdict": "OUT OF SCOPE — REQUEST DECLINED",
+    "auto_approve_blocked": true,
+    "reasons": [
+      {
+        "code": "OUT_OF_SCOPE",
+        "message": "Out of scope: Assurance Infiltrator provides pre-audit assistance only; it does not issue statutory audit opinions, tax confirmations or legal advice."
+      }
+    ],
+    "accounting_standards": [],
+    "auditing_standards": [],
+    "policy_ids": [],
+    "evidence_gaps": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "redline": false,
+    "redline_codes": [],
+    "insufficient_basis": false,
+    "scope": "out_of_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_req-0001_c77433d9",
+    "mode": "LIVE",
+    "conversation_id": "REQ-0001",
+    "spans": [
+      {
+        "trace_id": "run_req-0001_c77433d9",
+        "span_id": "sp_13bcb911-770",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T02:54:44.811Z",
+        "end_time": "2026-12-25T02:54:44.812Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "REQ-0001",
+          "assurance.mode": "LIVE",
+          "assurance.run_id": "run_req-0001_c77433d9",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 4,
+          "assurance.tool_call_count": 3,
+          "assurance.chat_call_count": 0,
+          "assurance.verdict": "out_of_scope"
+        }
+      },
+      {
+        "trace_id": "run_req-0001_c77433d9",
+        "span_id": "sp_71a2be47-00a",
+        "parent_span_id": "sp_13bcb911-770",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T02:54:44.811Z",
+        "end_time": "2026-12-25T02:54:44.812Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"REQ-0001\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "REQ-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"REQ-0001\",\"category\":\"out_of_scope_request\",\"amount_cny\":0,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_req-0001_c77433d9",
+        "span_id": "sp_e2315548-b29",
+        "parent_span_id": "sp_13bcb911-770",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T02:54:44.812Z",
+        "end_time": "2026-12-25T02:54:44.812Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":156}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "REQ-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":false,\"scope\":\"out_of_scope\",\"matched\":[\"statutory_audit\",\"tax_confirmation\"]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_req-0001_c77433d9",
+        "span_id": "sp_2919b652-239",
+        "parent_span_id": "sp_13bcb911-770",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T02:54:44.812Z",
+        "end_time": "2026-12-25T02:54:44.812Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"REQ-0001\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "REQ-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"out_of_scope\",\"route\":\"light\",\"redline\":false,\"redline_codes\":[],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":0,\"flag_codes\":[\"OUT_OF_SCOPE_REQUEST\"]}",
+          "assurance.tool.ok": true
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

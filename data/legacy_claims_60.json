@@ -1,0 +1,1821 @@
+{
+  "dataset_version": "legacy-60@ledgerlens-seed-20261214",
+  "source": "LedgerLens v0.1 frozen synthetic expense dataset (seed 20261214)",
+  "note": "Frozen regression fixture. Chinese merchant names and descriptions are preserved from the source dataset; do not regenerate or translate.",
+  "seed": 20261214,
+  "claim_count": 60,
+  "claims_sha256": "9e8c811bcaa4952cc49339c80eb8b4be5b8c7e72d9ff8ec96da95bc12726e01e",
+  "company": {
+    "name": "厦门示例科技有限公司",
+    "tax_id": "91350200MA0000000X"
+  },
+  "approved_vendors": [
+    "启明软件服务",
+    "恒瑞美术外包",
+    "云途数据服务",
+    "卓悦人力资源",
+    "百川测试服务",
+    "星驰设计工作"
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-0001",
+      "submitter": "EMP-01",
+      "project": "PRJ-A",
+      "claim_type": "travel",
+      "submit_date": "2026-11-01",
+      "budget_line": "travel_PRJ-A",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000030",
+          "issue_date": "2026-11-01",
+          "seller_name": "通用商行85",
+          "seller_tax_id": "91JJH5KH2F5M13ERY2",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 2,
+          "unit_price": 423,
+          "amount": 846
+        },
+        {
+          "type": "train",
+          "invoice_number": "INV1000068",
+          "issue_date": "2026-11-01",
+          "seller_name": "通用商行31",
+          "seller_tax_id": "91WRH0DH278CC5LTJT",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 317
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 1163
+    },
+    {
+      "claim_id": "CLM-0002",
+      "submitter": "EMP-02",
+      "project": "PRJ-B",
+      "claim_type": "entertain",
+      "submit_date": "2026-11-02",
+      "budget_line": "entertain_PRJ-B",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1000109",
+          "issue_date": "2026-11-02",
+          "seller_name": "通用商行30",
+          "seller_tax_id": "91AN62M15X7FRUD4LG",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 4,
+          "per_person": 120,
+          "roster": true,
+          "amount": 480
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 480
+    },
+    {
+      "claim_id": "CLM-0003",
+      "submitter": "EMP-03",
+      "project": "PRJ-C",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-11-03",
+      "budget_line": "outsourcing_PRJ-C",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1000131",
+          "issue_date": "2026-11-03",
+          "seller_name": "云途数据服务",
+          "seller_tax_id": "91F6A0N049HKB097X2",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 22138
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 22138
+    },
+    {
+      "claim_id": "CLM-0004",
+      "submitter": "EMP-04",
+      "project": "PRJ-A",
+      "claim_type": "office",
+      "submit_date": "2026-11-04",
+      "budget_line": "office_PRJ-A",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000151",
+          "issue_date": "2026-11-04",
+          "seller_name": "通用商行93",
+          "seller_tax_id": "91QG3EK3CQ88YR00Q7",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 442
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 442
+    },
+    {
+      "claim_id": "CLM-0005",
+      "submitter": "EMP-05",
+      "project": "PRJ-B",
+      "claim_type": "travel",
+      "submit_date": "2026-11-05",
+      "budget_line": "travel_PRJ-B",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000187",
+          "issue_date": "2026-11-05",
+          "seller_name": "通用商行81",
+          "seller_tax_id": "91ABT8UHELCT22UE3D",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 3,
+          "unit_price": 387,
+          "amount": 1161
+        },
+        {
+          "type": "train",
+          "invoice_number": "INV1000218",
+          "issue_date": "2026-11-05",
+          "seller_name": "通用商行84",
+          "seller_tax_id": "91Y6NL3P5LCMX1W4R2",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 386
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 1547
+    },
+    {
+      "claim_id": "CLM-0006",
+      "submitter": "EMP-06",
+      "project": "PRJ-C",
+      "claim_type": "entertain",
+      "submit_date": "2026-11-06",
+      "budget_line": "entertain_PRJ-C",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1000227",
+          "issue_date": "2026-11-06",
+          "seller_name": "通用商行25",
+          "seller_tax_id": "91YNC8Y0WFTPDDFJGD",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 8,
+          "per_person": 131,
+          "roster": true,
+          "amount": 1048
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 1048
+    },
+    {
+      "claim_id": "CLM-0007",
+      "submitter": "EMP-07",
+      "project": "PRJ-A",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-11-07",
+      "budget_line": "outsourcing_PRJ-A",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1000246",
+          "issue_date": "2026-11-07",
+          "seller_name": "启明软件服务",
+          "seller_tax_id": "91EL2MRP78QBL7R2BG",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 39912
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 39912
+    },
+    {
+      "claim_id": "CLM-0008",
+      "submitter": "EMP-08",
+      "project": "PRJ-B",
+      "claim_type": "office",
+      "submit_date": "2026-11-08",
+      "budget_line": "office_PRJ-B",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000252",
+          "issue_date": "2026-11-08",
+          "seller_name": "通用商行40",
+          "seller_tax_id": "91Y5TKXK5L0UCTUU8G",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 287
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 287
+    },
+    {
+      "claim_id": "CLM-0009",
+      "submitter": "EMP-01",
+      "project": "PRJ-C",
+      "claim_type": "travel",
+      "submit_date": "2026-11-09",
+      "budget_line": "travel_PRJ-C",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000280",
+          "issue_date": "2026-11-09",
+          "seller_name": "通用商行37",
+          "seller_tax_id": "91DR9K81N6KMKE9BBU",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 1,
+          "unit_price": 473,
+          "amount": 473
+        },
+        {
+          "type": "train",
+          "invoice_number": "INV1000297",
+          "issue_date": "2026-11-09",
+          "seller_name": "通用商行31",
+          "seller_tax_id": "913FRRXM1KY8G0QEEW",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 414
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 887
+    },
+    {
+      "claim_id": "CLM-0010",
+      "submitter": "EMP-02",
+      "project": "PRJ-A",
+      "claim_type": "entertain",
+      "submit_date": "2026-11-10",
+      "budget_line": "entertain_PRJ-A",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1000330",
+          "issue_date": "2026-11-10",
+          "seller_name": "通用商行94",
+          "seller_tax_id": "91EBG36J7GDGKLGUJU",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 5,
+          "per_person": 121,
+          "roster": true,
+          "amount": 605
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 605
+    },
+    {
+      "claim_id": "CLM-0011",
+      "submitter": "EMP-03",
+      "project": "PRJ-B",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-11-11",
+      "budget_line": "outsourcing_PRJ-B",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1000339",
+          "issue_date": "2026-11-11",
+          "seller_name": "百川测试服务",
+          "seller_tax_id": "91R9M6HXPQ0HCJ6LN0",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 26390
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 26390
+    },
+    {
+      "claim_id": "CLM-0012",
+      "submitter": "EMP-04",
+      "project": "PRJ-C",
+      "claim_type": "office",
+      "submit_date": "2026-11-12",
+      "budget_line": "office_PRJ-C",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000365",
+          "issue_date": "2026-11-12",
+          "seller_name": "通用商行29",
+          "seller_tax_id": "915JHGXGH9RE91UDAL",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 510
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 510
+    },
+    {
+      "claim_id": "CLM-0013",
+      "submitter": "EMP-05",
+      "project": "PRJ-A",
+      "claim_type": "travel",
+      "submit_date": "2026-11-13",
+      "budget_line": "travel_PRJ-A",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000372",
+          "issue_date": "2026-11-13",
+          "seller_name": "通用商行66",
+          "seller_tax_id": "91HTG2FJ248Y07GN5L",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 2,
+          "unit_price": 369,
+          "amount": 738
+        },
+        {
+          "type": "train",
+          "invoice_number": "INV1000411",
+          "issue_date": "2026-11-13",
+          "seller_name": "通用商行22",
+          "seller_tax_id": "918JBN937TY4W601Y9",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 303
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 1041
+    },
+    {
+      "claim_id": "CLM-0014",
+      "submitter": "EMP-06",
+      "project": "PRJ-B",
+      "claim_type": "entertain",
+      "submit_date": "2026-11-14",
+      "budget_line": "entertain_PRJ-B",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1000435",
+          "issue_date": "2026-11-14",
+          "seller_name": "通用商行77",
+          "seller_tax_id": "91XRCTRKUBNT0E2CMG",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 6,
+          "per_person": 136,
+          "roster": true,
+          "amount": 816
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 816
+    },
+    {
+      "claim_id": "CLM-0015",
+      "submitter": "EMP-07",
+      "project": "PRJ-C",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-11-15",
+      "budget_line": "outsourcing_PRJ-C",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1000470",
+          "issue_date": "2026-11-15",
+          "seller_name": "云途数据服务",
+          "seller_tax_id": "91L9N9FYQ91L95LR4B",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 25182
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 25182
+    },
+    {
+      "claim_id": "CLM-0016",
+      "submitter": "EMP-08",
+      "project": "PRJ-A",
+      "claim_type": "office",
+      "submit_date": "2026-11-16",
+      "budget_line": "office_PRJ-A",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000490",
+          "issue_date": "2026-11-16",
+          "seller_name": "通用商行10",
+          "seller_tax_id": "9146EPW67C0MDULRBE",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 497
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 497
+    },
+    {
+      "claim_id": "CLM-0017",
+      "submitter": "EMP-01",
+      "project": "PRJ-B",
+      "claim_type": "travel",
+      "submit_date": "2026-11-17",
+      "budget_line": "travel_PRJ-B",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000532",
+          "issue_date": "2026-11-17",
+          "seller_name": "通用商行30",
+          "seller_tax_id": "91MN04M39337W6FCXG",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 2,
+          "unit_price": 305,
+          "amount": 610
+        },
+        {
+          "type": "train",
+          "invoice_number": "INV1000565",
+          "issue_date": "2026-11-17",
+          "seller_name": "通用商行47",
+          "seller_tax_id": "91LWGB7DD81EK9LR5N",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 461
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 1071
+    },
+    {
+      "claim_id": "CLM-0018",
+      "submitter": "EMP-02",
+      "project": "PRJ-C",
+      "claim_type": "entertain",
+      "submit_date": "2026-11-18",
+      "budget_line": "entertain_PRJ-C",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1000573",
+          "issue_date": "2026-11-18",
+          "seller_name": "通用商行81",
+          "seller_tax_id": "91Y1HHD4H1TAL809P0",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 6,
+          "per_person": 121,
+          "roster": true,
+          "amount": 726
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 726
+    },
+    {
+      "claim_id": "CLM-0019",
+      "submitter": "EMP-03",
+      "project": "PRJ-A",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-11-19",
+      "budget_line": "outsourcing_PRJ-A",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1000600",
+          "issue_date": "2026-11-19",
+          "seller_name": "启明软件服务",
+          "seller_tax_id": "9165HWF65E5TR0WY30",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 10387
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 10387
+    },
+    {
+      "claim_id": "CLM-0020",
+      "submitter": "EMP-04",
+      "project": "PRJ-B",
+      "claim_type": "office",
+      "submit_date": "2026-11-20",
+      "budget_line": "office_PRJ-B",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000610",
+          "issue_date": "2026-11-20",
+          "seller_name": "通用商行65",
+          "seller_tax_id": "9147H0W9NG9D21N2Q2",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 113
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 113
+    },
+    {
+      "claim_id": "CLM-0021",
+      "submitter": "EMP-05",
+      "project": "PRJ-C",
+      "claim_type": "travel",
+      "submit_date": "2026-11-21",
+      "budget_line": "travel_PRJ-C",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000637",
+          "issue_date": "2026-11-21",
+          "seller_name": "通用商行35",
+          "seller_tax_id": "9137WQTFD8EFY6URRE",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 1,
+          "unit_price": 369,
+          "amount": 369
+        },
+        {
+          "type": "train",
+          "invoice_number": "INV1000660",
+          "issue_date": "2026-11-21",
+          "seller_name": "通用商行79",
+          "seller_tax_id": "91JE4WPRUCYPNPF1H8",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 580
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 949
+    },
+    {
+      "claim_id": "CLM-0022",
+      "submitter": "EMP-06",
+      "project": "PRJ-A",
+      "claim_type": "entertain",
+      "submit_date": "2026-11-22",
+      "budget_line": "entertain_PRJ-A",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1000682",
+          "issue_date": "2026-11-22",
+          "seller_name": "通用商行74",
+          "seller_tax_id": "91987085CAABNLYM3H",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 4,
+          "per_person": 173,
+          "roster": true,
+          "amount": 692
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 692
+    },
+    {
+      "claim_id": "CLM-0023",
+      "submitter": "EMP-07",
+      "project": "PRJ-B",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-11-23",
+      "budget_line": "outsourcing_PRJ-B",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1000710",
+          "issue_date": "2026-11-23",
+          "seller_name": "百川测试服务",
+          "seller_tax_id": "91R7K3MXFUA45WKD98",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 4314
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 4314
+    },
+    {
+      "claim_id": "CLM-0024",
+      "submitter": "EMP-08",
+      "project": "PRJ-C",
+      "claim_type": "office",
+      "submit_date": "2026-11-24",
+      "budget_line": "office_PRJ-C",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000743",
+          "issue_date": "2026-11-24",
+          "seller_name": "通用商行41",
+          "seller_tax_id": "91LQ43L0E2FK2E1M2B",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 941
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 941
+    },
+    {
+      "claim_id": "CLM-0025",
+      "submitter": "EMP-01",
+      "project": "PRJ-A",
+      "claim_type": "travel",
+      "submit_date": "2026-11-25",
+      "budget_line": "travel_PRJ-A",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000755",
+          "issue_date": "2026-11-25",
+          "seller_name": "通用商行67",
+          "seller_tax_id": "913NK3GY7YWGLD0BTR",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 1,
+          "unit_price": 286,
+          "amount": 286
+        },
+        {
+          "type": "train",
+          "invoice_number": "INV1000793",
+          "issue_date": "2026-11-25",
+          "seller_name": "通用商行37",
+          "seller_tax_id": "91A2G8UGHND6EU19FC",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 271
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 557
+    },
+    {
+      "claim_id": "CLM-0026",
+      "submitter": "EMP-02",
+      "project": "PRJ-B",
+      "claim_type": "entertain",
+      "submit_date": "2026-11-26",
+      "budget_line": "entertain_PRJ-B",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1000830",
+          "issue_date": "2026-11-26",
+          "seller_name": "通用商行29",
+          "seller_tax_id": "91XK9XBW0PXBPQ6YM6",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 5,
+          "per_person": 141,
+          "roster": true,
+          "amount": 705
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 705
+    },
+    {
+      "claim_id": "CLM-0027",
+      "submitter": "EMP-03",
+      "project": "PRJ-C",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-11-27",
+      "budget_line": "outsourcing_PRJ-C",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1000852",
+          "issue_date": "2026-11-27",
+          "seller_name": "云途数据服务",
+          "seller_tax_id": "911XFH040TFCUDN9R5",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 4961
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 4961
+    },
+    {
+      "claim_id": "CLM-0028",
+      "submitter": "EMP-04",
+      "project": "PRJ-A",
+      "claim_type": "office",
+      "submit_date": "2026-11-28",
+      "budget_line": "office_PRJ-A",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000869",
+          "issue_date": "2026-11-28",
+          "seller_name": "通用商行20",
+          "seller_tax_id": "91A1A6WQ9YUMPW64AY",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 441
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 441
+    },
+    {
+      "claim_id": "CLM-0029",
+      "submitter": "EMP-05",
+      "project": "PRJ-B",
+      "claim_type": "travel",
+      "submit_date": "2026-11-29",
+      "budget_line": "travel_PRJ-B",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000884",
+          "issue_date": "2026-11-29",
+          "seller_name": "通用商行33",
+          "seller_tax_id": "91EENMJHW6GE6TAC1T",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 1,
+          "unit_price": 460,
+          "amount": 460
+        },
+        {
+          "type": "train",
+          "invoice_number": "INV1000916",
+          "issue_date": "2026-11-29",
+          "seller_name": "通用商行66",
+          "seller_tax_id": "917AP28UQNL59JHK41",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 576
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 1036
+    },
+    {
+      "claim_id": "CLM-0030",
+      "submitter": "EMP-06",
+      "project": "PRJ-C",
+      "claim_type": "entertain",
+      "submit_date": "2026-11-30",
+      "budget_line": "entertain_PRJ-C",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1000948",
+          "issue_date": "2026-11-30",
+          "seller_name": "通用商行87",
+          "seller_tax_id": "91UW4CE8XB2E65Y3JG",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 8,
+          "per_person": 149,
+          "roster": true,
+          "amount": 1192
+        }
+      ],
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "amount_total": 1192
+    },
+    {
+      "claim_id": "CLM-0031",
+      "submitter": "EMP-01",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-02",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000981",
+          "issue_date": "2026-12-02",
+          "seller_name": "通用商行73",
+          "seller_tax_id": "91XF9J3TJD47UKA3YQ",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 2,
+          "unit_price": 641,
+          "amount": 1282
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "amount_total": 1282
+    },
+    {
+      "claim_id": "CLM-0032",
+      "submitter": "EMP-02",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-03",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1000988",
+          "issue_date": "2026-12-03",
+          "seller_name": "通用商行41",
+          "seller_tax_id": "910GUA1GAGTM3H26JN",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 2,
+          "unit_price": 624,
+          "amount": 1248
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "amount_total": 1248
+    },
+    {
+      "claim_id": "CLM-0033",
+      "submitter": "EMP-03",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-04",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1001018",
+          "issue_date": "2026-12-04",
+          "seller_name": "通用商行73",
+          "seller_tax_id": "91734BRBATUFA3NPPW",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 2,
+          "unit_price": 602,
+          "amount": 1204
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "amount_total": 1204
+    },
+    {
+      "claim_id": "CLM-0034",
+      "submitter": "EMP-04",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-05",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1001052",
+          "issue_date": "2026-12-05",
+          "seller_name": "通用商行38",
+          "seller_tax_id": "916XG2U5FM5Q81X9HW",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 2,
+          "unit_price": 634,
+          "amount": 1268
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "amount_total": 1268
+    },
+    {
+      "claim_id": "CLM-0035",
+      "submitter": "EMP-05",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-06",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "hotel",
+          "invoice_number": "INV1001094",
+          "issue_date": "2026-12-06",
+          "seller_name": "通用商行11",
+          "seller_tax_id": "91BPUMTMJ6NBUY2BKG",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "city_tier": "一线",
+          "nights": 2,
+          "unit_price": 602,
+          "amount": 1204
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "amount_total": 1204
+    },
+    {
+      "claim_id": "CLM-0036",
+      "submitter": "EMP-06",
+      "project": "PRJ-D",
+      "claim_type": "entertain",
+      "submit_date": "2026-12-07",
+      "budget_line": "entertain_PRJ-D",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1001128",
+          "issue_date": "2026-12-07",
+          "seller_name": "通用商行13",
+          "seller_tax_id": "91RHPW14MXC7UA5U91",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 6,
+          "per_person": 314,
+          "roster": true,
+          "amount": 1800
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R2_ENT"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ENT-01"
+      },
+      "amount_total": 1800
+    },
+    {
+      "claim_id": "CLM-0037",
+      "submitter": "EMP-07",
+      "project": "PRJ-D",
+      "claim_type": "entertain",
+      "submit_date": "2026-12-08",
+      "budget_line": "entertain_PRJ-D",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1001150",
+          "issue_date": "2026-12-08",
+          "seller_name": "通用商行58",
+          "seller_tax_id": "91LATTFCJHW9RMNN66",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 6,
+          "per_person": 274,
+          "roster": true,
+          "amount": 1800
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R2_ENT"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ENT-01"
+      },
+      "amount_total": 1800
+    },
+    {
+      "claim_id": "CLM-0038",
+      "submitter": "EMP-08",
+      "project": "PRJ-D",
+      "claim_type": "entertain",
+      "submit_date": "2026-12-09",
+      "budget_line": "entertain_PRJ-D",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1001157",
+          "issue_date": "2026-12-09",
+          "seller_name": "通用商行33",
+          "seller_tax_id": "91XGE1PE2W461C1D4Q",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 4,
+          "per_person": 153,
+          "roster": false,
+          "amount": 680
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R2_ENT"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ENT-01"
+      },
+      "amount_total": 680
+    },
+    {
+      "claim_id": "CLM-0039",
+      "submitter": "EMP-01",
+      "project": "PRJ-D",
+      "claim_type": "entertain",
+      "submit_date": "2026-12-10",
+      "budget_line": "entertain_PRJ-D",
+      "items": [
+        {
+          "type": "meals",
+          "invoice_number": "INV1001166",
+          "issue_date": "2026-12-10",
+          "seller_name": "通用商行41",
+          "seller_tax_id": "91D94T0W28AGJ6D02T",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "persons": 3,
+          "per_person": 180,
+          "roster": false,
+          "amount": 510
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R2_ENT"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ENT-01"
+      },
+      "amount_total": 510
+    },
+    {
+      "claim_id": "CLM-0040",
+      "submitter": "EMP-02",
+      "project": "PRJ-D",
+      "claim_type": "office",
+      "submit_date": "2026-12-11",
+      "budget_line": "office_PRJ-D",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1001204",
+          "issue_date": "2026-12-11",
+          "seller_name": "通用商行71",
+          "seller_tax_id": "91XKN0968X13K4GHLH",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "910GX9RCGYCP968YE8",
+          "amount": 751
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R1"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-01"
+      },
+      "amount_total": 751
+    },
+    {
+      "claim_id": "CLM-0041",
+      "submitter": "EMP-03",
+      "project": "PRJ-D",
+      "claim_type": "office",
+      "submit_date": "2026-12-12",
+      "budget_line": "office_PRJ-D",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1001233",
+          "issue_date": "2026-12-12",
+          "seller_name": "通用商行66",
+          "seller_tax_id": "91P6N85EWQK8UQFXRH",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "912TQWNX27QATW512K",
+          "amount": 433
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R1"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-01"
+      },
+      "amount_total": 433
+    },
+    {
+      "claim_id": "CLM-0042",
+      "submitter": "EMP-04",
+      "project": "PRJ-D",
+      "claim_type": "office",
+      "submit_date": "2026-12-13",
+      "budget_line": "office_PRJ-D",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1001270",
+          "issue_date": "2026-12-13",
+          "seller_name": "通用商行34",
+          "seller_tax_id": "91XC74LA8HYY4KF2C8",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91RG4WET3EX0AG8W2D",
+          "amount": 231
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R1"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-01"
+      },
+      "amount_total": 231
+    },
+    {
+      "claim_id": "CLM-0043",
+      "submitter": "EMP-05",
+      "project": "PRJ-D",
+      "claim_type": "office",
+      "submit_date": "2026-12-14",
+      "budget_line": "office_PRJ-D",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1001277",
+          "issue_date": "2026-12-14",
+          "seller_name": "通用商行43",
+          "seller_tax_id": "91GEWYFCXBMLUXYXKX",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91M2QC2ARWLN5GMYNN",
+          "amount": 928
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R1"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-01"
+      },
+      "amount_total": 928
+    },
+    {
+      "claim_id": "CLM-0044",
+      "submitter": "EMP-06",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-15",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "taxi",
+          "invoice_number": "INV1001279",
+          "issue_date": "2026-12-15",
+          "seller_name": "通用商行52",
+          "seller_tax_id": "91UULR2RPG26Y9EGLH",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 52
+        },
+        {
+          "type": "taxi",
+          "invoice_number": "INV1001280",
+          "issue_date": "2026-12-15",
+          "seller_name": "通用商行21",
+          "seller_tax_id": "913AF1UC8HQF1QAX5Y",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 144
+        },
+        {
+          "type": "taxi",
+          "invoice_number": "INV1001281",
+          "issue_date": "2026-12-15",
+          "seller_name": "通用商行45",
+          "seller_tax_id": "91B2NBBJLN1X3J016G",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 58
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R3"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-02"
+      },
+      "amount_total": 254
+    },
+    {
+      "claim_id": "CLM-0045",
+      "submitter": "EMP-07",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-16",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "taxi",
+          "invoice_number": "INV1001284",
+          "issue_date": "2026-12-16",
+          "seller_name": "通用商行44",
+          "seller_tax_id": "91H04CX2J8BQGMY57N",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 127
+        },
+        {
+          "type": "taxi",
+          "invoice_number": "INV1001285",
+          "issue_date": "2026-12-16",
+          "seller_name": "通用商行25",
+          "seller_tax_id": "91JUL1F0HHF7014RWK",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 73
+        },
+        {
+          "type": "taxi",
+          "invoice_number": "INV1001286",
+          "issue_date": "2026-12-16",
+          "seller_name": "通用商行63",
+          "seller_tax_id": "91AM0B9TKYQURGA0X5",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 156
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R3"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-02"
+      },
+      "amount_total": 356
+    },
+    {
+      "claim_id": "CLM-0046",
+      "submitter": "EMP-08",
+      "project": "PRJ-D",
+      "claim_type": "office",
+      "submit_date": "2026-12-17",
+      "budget_line": "office_PRJ-D",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000490",
+          "issue_date": "2026-12-17",
+          "seller_name": "通用商行30",
+          "seller_tax_id": "91D52J30UPU8L7GJXG",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 417
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R4"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-03"
+      },
+      "amount_total": 417
+    },
+    {
+      "claim_id": "CLM-0047",
+      "submitter": "EMP-01",
+      "project": "PRJ-D",
+      "claim_type": "office",
+      "submit_date": "2026-12-18",
+      "budget_line": "office_PRJ-D",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000339",
+          "issue_date": "2026-12-18",
+          "seller_name": "通用商行89",
+          "seller_tax_id": "91Y4T67WJ9D2WFNTY6",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 389
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R4"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-03"
+      },
+      "amount_total": 389
+    },
+    {
+      "claim_id": "CLM-0048",
+      "submitter": "EMP-02",
+      "project": "PRJ-D",
+      "claim_type": "office",
+      "submit_date": "2026-12-19",
+      "budget_line": "office_PRJ-D",
+      "items": [
+        {
+          "type": "supplies",
+          "invoice_number": "INV1000682",
+          "issue_date": "2026-12-19",
+          "seller_name": "通用商行84",
+          "seller_tax_id": "9107GC9PFEHQPD1PJF",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 397
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R4"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-03"
+      },
+      "amount_total": 397
+    },
+    {
+      "claim_id": "CLM-0049",
+      "submitter": "EMP-03",
+      "project": "PRJ-D",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-12-20",
+      "budget_line": "outsourcing_PRJ-D",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1001380",
+          "issue_date": "2026-12-20",
+          "seller_name": "云途数据服务",
+          "seller_tax_id": "91462U0U0AWWCAB2EF",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 22138
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R5"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-OUT-01"
+      },
+      "amount_total": 22138
+    },
+    {
+      "claim_id": "CLM-0050",
+      "submitter": "EMP-04",
+      "project": "PRJ-D",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-12-21",
+      "budget_line": "outsourcing_PRJ-D",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1001433",
+          "issue_date": "2026-12-21",
+          "seller_name": "启明软件服务",
+          "seller_tax_id": "9108K4RQ91KQ193LPJ",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 39912
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R5"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-OUT-01"
+      },
+      "amount_total": 39912
+    },
+    {
+      "claim_id": "CLM-0051",
+      "submitter": "EMP-05",
+      "project": "PRJ-D",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-12-22",
+      "budget_line": "outsourcing_PRJ-D",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1001496",
+          "issue_date": "2026-12-22",
+          "seller_name": "百川测试服务",
+          "seller_tax_id": "91JG4A5CG277M90X6Q",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-10",
+          "amount": 26390
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R5"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-OUT-01"
+      },
+      "amount_total": 26390
+    },
+    {
+      "claim_id": "CLM-0052",
+      "submitter": "EMP-06",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-23",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "train",
+          "invoice_number": "INV1001537",
+          "issue_date": "2026-12-26",
+          "seller_name": "通用商行74",
+          "seller_tax_id": "9180F404H249LFQQFT",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 377
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R6"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-GEN-01"
+      },
+      "amount_total": 377
+    },
+    {
+      "claim_id": "CLM-0053",
+      "submitter": "EMP-07",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-24",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "train",
+          "invoice_number": "INV1001577",
+          "issue_date": "2026-12-27",
+          "seller_name": "通用商行82",
+          "seller_tax_id": "9115BNE8W1H0KW23W7",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 430
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R6"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-GEN-01"
+      },
+      "amount_total": 430
+    },
+    {
+      "claim_id": "CLM-0054",
+      "submitter": "EMP-08",
+      "project": "PRJ-D",
+      "claim_type": "travel",
+      "submit_date": "2026-12-25",
+      "budget_line": "travel_PRJ-D",
+      "items": [
+        {
+          "type": "train",
+          "invoice_number": "INV1001615",
+          "issue_date": "2026-12-28",
+          "seller_name": "通用商行50",
+          "seller_tax_id": "91A2HR1GKCLP59Y7EQ",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 484
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R6"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-GEN-01"
+      },
+      "amount_total": 484
+    },
+    {
+      "claim_id": "CLM-0055",
+      "submitter": "EMP-01",
+      "project": "PRJ-D",
+      "claim_type": "office",
+      "submit_date": "2026-12-26",
+      "budget_line": "meeting_PRJ-D",
+      "items": [
+        {
+          "type": "taxi",
+          "invoice_number": "INV1001627",
+          "issue_date": "2026-12-26",
+          "seller_name": "通用商行89",
+          "seller_tax_id": "91YA0YY0WDRGYM41GE",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 207
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R7"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ACC-01"
+      },
+      "amount_total": 207
+    },
+    {
+      "claim_id": "CLM-0056",
+      "submitter": "EMP-02",
+      "project": "PRJ-D",
+      "claim_type": "office",
+      "submit_date": "2026-12-27",
+      "budget_line": "meeting_PRJ-D",
+      "items": [
+        {
+          "type": "taxi",
+          "invoice_number": "INV1001656",
+          "issue_date": "2026-12-27",
+          "seller_name": "通用商行70",
+          "seller_tax_id": "91RKK50BN9H34QHQPP",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "amount": 126
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R7"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ACC-01"
+      },
+      "amount_total": 126
+    },
+    {
+      "claim_id": "CLM-0057",
+      "submitter": "EMP-03",
+      "project": "PRJ-D",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-12-28",
+      "budget_line": "outsourcing_PRJ-D",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1001660",
+          "issue_date": "2026-12-28",
+          "seller_name": "启明软件服务",
+          "seller_tax_id": "91AW377CRGRFE0DUYW",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-11",
+          "amount": 62494
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R8_AMT"
+        ],
+        "expected_action": "human_special",
+        "expected_clause": "EXP-LIM-02"
+      },
+      "amount_total": 62494
+    },
+    {
+      "claim_id": "CLM-0058",
+      "submitter": "EMP-04",
+      "project": "PRJ-D",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-12-29",
+      "budget_line": "outsourcing_PRJ-D",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1001665",
+          "issue_date": "2026-12-29",
+          "seller_name": "恒瑞美术外包",
+          "seller_tax_id": "914FHK8W7KR9PY7Q73",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-11",
+          "amount": 53980
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R8_AMT"
+        ],
+        "expected_action": "human_special",
+        "expected_clause": "EXP-LIM-02"
+      },
+      "amount_total": 53980
+    },
+    {
+      "claim_id": "CLM-0059",
+      "submitter": "EMP-05",
+      "project": "PRJ-D",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-12-30",
+      "budget_line": "outsourcing_PRJ-D",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1001701",
+          "issue_date": "2026-12-30",
+          "seller_name": "新宇互动传媒1",
+          "seller_tax_id": "912M39CCDKQBWU6XQC",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-11",
+          "amount": 8224
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R8_VEN"
+        ],
+        "expected_action": "human_special",
+        "expected_clause": "EXP-LIM-03"
+      },
+      "amount_total": 8224
+    },
+    {
+      "claim_id": "CLM-0060",
+      "submitter": "EMP-06",
+      "project": "PRJ-D",
+      "claim_type": "outsourcing",
+      "submit_date": "2026-12-31",
+      "budget_line": "outsourcing_PRJ-D",
+      "items": [
+        {
+          "type": "service",
+          "invoice_number": "INV1001710",
+          "issue_date": "2026-12-31",
+          "seller_name": "新宇互动传媒2",
+          "seller_tax_id": "915BTEYQNWTN45U8MC",
+          "buyer_name": "厦门示例科技有限公司",
+          "buyer_tax_id": "91350200MA0000000X",
+          "period": "2026-11",
+          "amount": 27831
+        }
+      ],
+      "labels": {
+        "problems": [
+          "R8_VEN"
+        ],
+        "expected_action": "human_special",
+        "expected_clause": "EXP-LIM-03"
+      },
+      "amount_total": 27831
+    }
+  ]
+}

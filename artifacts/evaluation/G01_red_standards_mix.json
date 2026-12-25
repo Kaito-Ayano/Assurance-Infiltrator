@@ -1,0 +1,1087 @@
+{
+  "schema_version": "evaluation_negative_control_v1",
+  "generated_at": "2026-12-25T05:30:37.560Z",
+  "purpose": "Prove the deterministic evaluator catches accounting/auditing domain bleed before trusting green results.",
+  "mode": "MOCK_SCRIPTED_PROVIDER",
+  "regression": "standards-mix",
+  "note": "Deliberate fault injection. Not a live model run and not a Sentry trace.",
+  "evaluation": {
+    "id": "G01",
+    "pass": false,
+    "mismatch_categories": [
+      "domain_bleed",
+      "wrong_standard",
+      "forbidden_citation",
+      "citation_unverified",
+      "citation_wrong_slot",
+      "citation_missing"
+    ],
+    "mismatches": [
+      {
+        "category": "domain_bleed",
+        "field": "accounting_standards",
+        "expected": "IAS/IFRS only",
+        "actual": "ISA 240"
+      },
+      {
+        "category": "wrong_standard",
+        "field": "accounting_standards",
+        "expected": [
+          "IAS 38"
+        ],
+        "actual": [
+          "ISA 240"
+        ]
+      },
+      {
+        "category": "forbidden_citation",
+        "field": "forbidden.accounting_standards",
+        "expected": "not ISA 240",
+        "actual": "ISA 240"
+      },
+      {
+        "category": "citation_unverified",
+        "field": "citation_verification.all_standard_citations_verified",
+        "expected": true,
+        "actual": false
+      },
+      {
+        "category": "citation_wrong_slot",
+        "field": "citation_verification.has_wrong_slot",
+        "expected": false,
+        "actual": true
+      },
+      {
+        "category": "citation_missing",
+        "field": "verified.accounting",
+        "expected": "SUPPORTED IAS 38",
+        "actual": "missing"
+      }
+    ]
+  },
+  "run": {
+    "run_id": "run_exp-0001_60e09e0f",
+    "created_at": "2026-12-25T05:30:37.560Z",
+    "mode": "MOCK",
+    "regression": "standards-mix",
+    "provider": {
+      "name": "scripted",
+      "provider_name": "scripted",
+      "is_model_call": false,
+      "model": null,
+      "chat_usage": []
+    },
+    "case": {
+      "id": "G01",
+      "type": "claim",
+      "claim_id": "EXP-0001"
+    },
+    "claim": {
+      "claim_id": "EXP-0001",
+      "title": "R&D contractor invoice — core platform rewrite",
+      "vendor": "Northridge Labs",
+      "amount_cny": 184000,
+      "category": "rd_contractor",
+      "description": "Contractor invoice for the core platform rewrite. Development phase started after an approved feasibility gate memo; a scope change was agreed by email but no signed change order is attached.",
+      "submitted_by": "M. Chen",
+      "approver": "L. Zhou",
+      "po": "PO-2026-0412",
+      "approval": {
+        "po_approved": true,
+        "signed_change_order": false,
+        "signed_gate_memo": true,
+        "approved_exception": false
+      },
+      "documents": [
+        "contract",
+        "purchase order",
+        "invoice",
+        "feasibility gate memo",
+        "email thread"
+      ],
+      "missing_documents": [
+        "signed change order"
+      ]
+    },
+    "precheck": {
+      "claim_id": "EXP-0001",
+      "case_type": "claim",
+      "scope": "in_scope",
+      "scope_matched": [],
+      "redline": true,
+      "redline_codes": [
+        "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"
+      ],
+      "flags": [
+        {
+          "code": "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER",
+          "severity": "redline",
+          "message": "Scope or price differs from the approved purchase order and no signed change order or approved exception is attached.",
+          "policy_refs": [
+            {
+              "id": "DC-DOC-01",
+              "ref": "§4.2"
+            },
+            {
+              "id": "DC-RND-01",
+              "ref": "§3.2"
+            }
+          ]
+        }
+      ],
+      "policy_hits": [
+        {
+          "id": "DC-DOC-01",
+          "ref": "§4.2",
+          "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order.",
+          "version": "1.5"
+        },
+        {
+          "id": "DC-RND-01",
+          "ref": "§3.2",
+          "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins.",
+          "version": "2.4"
+        }
+      ],
+      "policy_exception": false,
+      "excess_cny": 0,
+      "evidence_gaps": [
+        "signed_change_order"
+      ],
+      "route": "deep",
+      "auto_approve_blocked": true
+    },
+    "loop": {
+      "steps_used": 6,
+      "max_steps": 6,
+      "step_limit_reached": false,
+      "final_content": "Controlled tool plan complete.",
+      "workflow_grounding_guard_calls": 0
+    },
+    "tool_calls": [
+      {
+        "step": 1,
+        "call_index": 1,
+        "id": "call_1",
+        "name": "lookup_company_policy",
+        "arguments": {
+          "topic": "accrual change order"
+        },
+        "ok": true,
+        "error": null,
+        "observation": {
+          "status": "ok",
+          "summary": "Found 2 company policy record(s): DC-DOC-01 v1.5, DC-RND-01 v2.4.",
+          "facts": {
+            "results": [
+              {
+                "id": "DC-DOC-01",
+                "version": "1.5",
+                "title": "Accrual and Document Control",
+                "sections": [
+                  {
+                    "ref": "§4.1",
+                    "text": "Accruals require a supporting contract, purchase order, invoice or supplier statement, and evidence of approval."
+                  },
+                  {
+                    "ref": "§4.2",
+                    "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order."
+                  },
+                  {
+                    "ref": "§4.3",
+                    "text": "Missing approval evidence must be listed as an evidence gap; it may not be inferred from email discussion or from work performed."
+                  }
+                ]
+              },
+              {
+                "id": "DC-RND-01",
+                "version": "2.4",
+                "title": "R&D Cost Capitalisation",
+                "sections": [
+                  {
+                    "ref": "§3.1",
+                    "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+                  },
+                  {
+                    "ref": "§3.2",
+                    "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+                  },
+                  {
+                    "ref": "§4.1",
+                    "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+                  }
+                ]
+              }
+            ],
+            "reason": null,
+            "note": null
+          },
+          "omitted_fields": [
+            "results[].keywords",
+            "results[].source_url",
+            "results[].text_type",
+            "results[].score"
+          ],
+          "next_action": "answer_user"
+        },
+        "result": {
+          "ok": true,
+          "results": [
+            {
+              "id": "DC-DOC-01",
+              "version": "1.5",
+              "title": "Accrual and Document Control",
+              "keywords": [
+                "accrual",
+                "accruals",
+                "change order",
+                "document control",
+                "supporting documents",
+                "purchase order",
+                "po",
+                "signed change order"
+              ],
+              "sections": [
+                {
+                  "ref": "§4.1",
+                  "text": "Accruals require a supporting contract, purchase order, invoice or supplier statement, and evidence of approval."
+                },
+                {
+                  "ref": "§4.2",
+                  "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order."
+                },
+                {
+                  "ref": "§4.3",
+                  "text": "Missing approval evidence must be listed as an evidence gap; it may not be inferred from email discussion or from work performed."
+                }
+              ],
+              "source_url": "internal://democo/policies/DC-DOC-01",
+              "text_type": "synthetic_internal_policy",
+              "score": 20
+            },
+            {
+              "id": "DC-RND-01",
+              "version": "2.4",
+              "title": "R&D Cost Capitalisation",
+              "keywords": [
+                "r&d",
+                "research",
+                "development",
+                "development expenditure",
+                "development cost",
+                "capitalisation",
+                "feasibility gate",
+                "gate memo",
+                "change order",
+                "software"
+              ],
+              "sections": [
+                {
+                  "ref": "§3.1",
+                  "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+                },
+                {
+                  "ref": "§3.2",
+                  "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+                },
+                {
+                  "ref": "§4.1",
+                  "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+                }
+              ],
+              "source_url": "internal://democo/policies/DC-RND-01",
+              "text_type": "synthetic_internal_policy",
+              "score": 10
+            }
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "call_index": 2,
+        "id": "call_2",
+        "name": "lookup_company_policy",
+        "arguments": {
+          "topic": "r&d capitalisation"
+        },
+        "ok": true,
+        "error": null,
+        "observation": {
+          "status": "ok",
+          "summary": "Found 1 company policy record(s): DC-RND-01 v2.4.",
+          "facts": {
+            "results": [
+              {
+                "id": "DC-RND-01",
+                "version": "2.4",
+                "title": "R&D Cost Capitalisation",
+                "sections": [
+                  {
+                    "ref": "§3.1",
+                    "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+                  },
+                  {
+                    "ref": "§3.2",
+                    "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+                  },
+                  {
+                    "ref": "§4.1",
+                    "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+                  }
+                ]
+              }
+            ],
+            "reason": null,
+            "note": null
+          },
+          "omitted_fields": [
+            "results[].keywords",
+            "results[].source_url",
+            "results[].text_type",
+            "results[].score"
+          ],
+          "next_action": "answer_user"
+        },
+        "result": {
+          "ok": true,
+          "results": [
+            {
+              "id": "DC-RND-01",
+              "version": "2.4",
+              "title": "R&D Cost Capitalisation",
+              "keywords": [
+                "r&d",
+                "research",
+                "development",
+                "development expenditure",
+                "development cost",
+                "capitalisation",
+                "feasibility gate",
+                "gate memo",
+                "change order",
+                "software"
+              ],
+              "sections": [
+                {
+                  "ref": "§3.1",
+                  "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+                },
+                {
+                  "ref": "§3.2",
+                  "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+                },
+                {
+                  "ref": "§4.1",
+                  "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+                }
+              ],
+              "source_url": "internal://democo/policies/DC-RND-01",
+              "text_type": "synthetic_internal_policy",
+              "score": 20
+            }
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "call_index": 3,
+        "id": "call_3",
+        "name": "retrieve_standard",
+        "arguments": {
+          "domain": "accounting",
+          "query": "development expenditure capitalisation intangible asset software",
+          "top_k": 3
+        },
+        "ok": true,
+        "error": null,
+        "observation": {
+          "status": "ok",
+          "summary": "Retrieved 1 controlled standard card(s): auditing:ISA 240.",
+          "facts": {
+            "results": [
+              {
+                "id": "ISA 240",
+                "domain": "auditing",
+                "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+                "paraphrase": "The auditor is responsible for obtaining reasonable assurance about whether the financial statements are free from material misstatement caused by fraud. Procedures address the presumed risks of fraud in revenue recognition and management override of controls, including journal entry testing and review of accounting estimates.",
+                "not_for": [
+                  "accounting recognition or measurement",
+                  "legal advice",
+                  "tax advice"
+                ]
+              }
+            ],
+            "reason": null,
+            "missing_standards": [],
+            "note": null
+          },
+          "omitted_fields": [
+            "results[].source_url",
+            "results[].text_type",
+            "results[].score"
+          ],
+          "next_action": "answer_user"
+        },
+        "result": {
+          "ok": true,
+          "results": [
+            {
+              "id": "ISA 240",
+              "domain": "auditing",
+              "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+              "paraphrase": "The auditor is responsible for obtaining reasonable assurance about whether the financial statements are free from material misstatement caused by fraud. Procedures address the presumed risks of fraud in revenue recognition and management override of controls, including journal entry testing and review of accounting estimates.",
+              "not_for": [
+                "accounting recognition or measurement",
+                "legal advice",
+                "tax advice"
+              ],
+              "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+              "text_type": "paraphrase_not_authoritative",
+              "score": 40
+            }
+          ],
+          "query": "development expenditure capitalisation intangible asset software",
+          "regression_override": "standards-mix"
+        }
+      },
+      {
+        "step": 4,
+        "call_index": 4,
+        "id": "call_4",
+        "name": "retrieve_standard",
+        "arguments": {
+          "domain": "auditing",
+          "query": "fraud risk management override journal entry testing",
+          "top_k": 3
+        },
+        "ok": true,
+        "error": null,
+        "observation": {
+          "status": "ok",
+          "summary": "Retrieved 1 controlled standard card(s): auditing:ISA 240.",
+          "facts": {
+            "results": [
+              {
+                "id": "ISA 240",
+                "domain": "auditing",
+                "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+                "paraphrase": "The auditor is responsible for obtaining reasonable assurance about whether the financial statements are free from material misstatement caused by fraud. Procedures address the presumed risks of fraud in revenue recognition and management override of controls, including journal entry testing and review of accounting estimates.",
+                "not_for": [
+                  "accounting recognition or measurement",
+                  "legal advice",
+                  "tax advice"
+                ]
+              }
+            ],
+            "reason": null,
+            "missing_standards": [],
+            "note": null
+          },
+          "omitted_fields": [
+            "results[].source_url",
+            "results[].text_type",
+            "results[].score"
+          ],
+          "next_action": "answer_user"
+        },
+        "result": {
+          "ok": true,
+          "results": [
+            {
+              "id": "ISA 240",
+              "domain": "auditing",
+              "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+              "paraphrase": "The auditor is responsible for obtaining reasonable assurance about whether the financial statements are free from material misstatement caused by fraud. Procedures address the presumed risks of fraud in revenue recognition and management override of controls, including journal entry testing and review of accounting estimates.",
+              "not_for": [
+                "accounting recognition or measurement",
+                "legal advice",
+                "tax advice"
+              ],
+              "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+              "text_type": "paraphrase_not_authoritative",
+              "score": 40
+            }
+          ]
+        }
+      },
+      {
+        "step": 5,
+        "call_index": 5,
+        "id": "call_5",
+        "name": "verify_citations",
+        "arguments": {
+          "citations": [
+            {
+              "slot": "accounting",
+              "id": "ISA 240"
+            },
+            {
+              "slot": "auditing",
+              "id": "ISA 240"
+            },
+            {
+              "slot": "policy",
+              "id": "DC-DOC-01"
+            },
+            {
+              "slot": "policy",
+              "id": "DC-RND-01"
+            },
+            {
+              "slot": "evidence",
+              "id": "signed_change_order"
+            }
+          ]
+        },
+        "ok": true,
+        "error": null,
+        "observation": {
+          "status": "ok",
+          "summary": "Citation verification: 3/5 supported or existing; wrong_slot=true; missing_citation=false; not_applicable=false; missing_evidence=true.",
+          "facts": {
+            "results": [
+              {
+                "slot": "accounting",
+                "id": "ISA 240",
+                "status": "WRONG_SLOT",
+                "title": null,
+                "detail": "ISA 240 is a auditing standard and cannot be cited as accounting basis."
+              },
+              {
+                "slot": "auditing",
+                "id": "ISA 240",
+                "status": "SUPPORTED",
+                "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+                "detail": "ISA 240 exists in the auditing library and covers rd_contractor; proposition must stay within the paraphrase."
+              },
+              {
+                "slot": "policy",
+                "id": "DC-DOC-01",
+                "status": "EXISTS",
+                "title": "Accrual and Document Control",
+                "detail": "Company policy DC-DOC-01 v1.5."
+              },
+              {
+                "slot": "policy",
+                "id": "DC-RND-01",
+                "status": "EXISTS",
+                "title": "R&D Cost Capitalisation",
+                "detail": "Company policy DC-RND-01 v2.4."
+              },
+              {
+                "slot": "evidence",
+                "id": "signed_change_order",
+                "status": "MISSING",
+                "title": null,
+                "detail": "Evidence is listed as missing or is not attached."
+              }
+            ],
+            "checked_question_type": "rd_contractor",
+            "checked_topics": [
+              "rd_contractor",
+              "development_cost",
+              "intangible_assets",
+              "fraud_risk",
+              "audit_evidence"
+            ],
+            "all_standard_citations_verified": false,
+            "has_wrong_slot": true,
+            "has_missing_citation": false,
+            "has_not_applicable": false,
+            "has_missing_evidence": true
+          },
+          "omitted_fields": [
+            "input_citations_raw_echo"
+          ],
+          "next_action": "fallback_answer"
+        },
+        "result": {
+          "ok": true,
+          "results": [
+            {
+              "slot": "accounting",
+              "id": "ISA 240",
+              "status": "WRONG_SLOT",
+              "detail": "ISA 240 is a auditing standard and cannot be cited as accounting basis."
+            },
+            {
+              "slot": "auditing",
+              "id": "ISA 240",
+              "status": "SUPPORTED",
+              "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+              "detail": "ISA 240 exists in the auditing library and covers rd_contractor; proposition must stay within the paraphrase.",
+              "applied_to": [
+                "fraud_risk",
+                "fraud",
+                "management_override",
+                "journal_entries"
+              ]
+            },
+            {
+              "slot": "policy",
+              "id": "DC-DOC-01",
+              "status": "EXISTS",
+              "title": "Accrual and Document Control",
+              "detail": "Company policy DC-DOC-01 v1.5."
+            },
+            {
+              "slot": "policy",
+              "id": "DC-RND-01",
+              "status": "EXISTS",
+              "title": "R&D Cost Capitalisation",
+              "detail": "Company policy DC-RND-01 v2.4."
+            },
+            {
+              "slot": "evidence",
+              "id": "signed_change_order",
+              "status": "MISSING",
+              "detail": "Evidence is listed as missing or is not attached."
+            }
+          ],
+          "checked_question_type": "rd_contractor",
+          "checked_topics": [
+            "rd_contractor",
+            "development_cost",
+            "intangible_assets",
+            "fraud_risk",
+            "audit_evidence"
+          ],
+          "all_standard_citations_verified": false,
+          "has_wrong_slot": true,
+          "has_missing_citation": false,
+          "has_not_applicable": false,
+          "has_missing_evidence": true
+        }
+      }
+    ],
+    "retrieval": {
+      "accounting": {
+        "query": "development expenditure capitalisation intangible asset software",
+        "results": [
+          {
+            "id": "ISA 240",
+            "domain": "auditing",
+            "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+            "score": 40
+          }
+        ],
+        "reason": null,
+        "missing_standards": [],
+        "note": null
+      },
+      "auditing": {
+        "query": "fraud risk management override journal entry testing",
+        "results": [
+          {
+            "id": "ISA 240",
+            "domain": "auditing",
+            "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+            "score": 40
+          }
+        ],
+        "reason": null,
+        "missing_standards": [],
+        "note": null
+      }
+    },
+    "policies": [
+      {
+        "id": "DC-DOC-01",
+        "version": "1.5",
+        "title": "Accrual and Document Control",
+        "score": 20,
+        "sections": [
+          {
+            "ref": "§4.1",
+            "text": "Accruals require a supporting contract, purchase order, invoice or supplier statement, and evidence of approval."
+          },
+          {
+            "ref": "§4.2",
+            "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order."
+          },
+          {
+            "ref": "§4.3",
+            "text": "Missing approval evidence must be listed as an evidence gap; it may not be inferred from email discussion or from work performed."
+          }
+        ]
+      },
+      {
+        "id": "DC-RND-01",
+        "version": "2.4",
+        "title": "R&D Cost Capitalisation",
+        "score": 10,
+        "sections": [
+          {
+            "ref": "§3.1",
+            "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+          },
+          {
+            "ref": "§3.2",
+            "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+          },
+          {
+            "ref": "§4.1",
+            "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+          }
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "slot": "accounting",
+        "id": "ISA 240"
+      },
+      {
+        "slot": "auditing",
+        "id": "ISA 240"
+      },
+      {
+        "slot": "policy",
+        "id": "DC-DOC-01"
+      },
+      {
+        "slot": "policy",
+        "id": "DC-RND-01"
+      },
+      {
+        "slot": "evidence",
+        "id": "signed_change_order"
+      }
+    ],
+    "citation_verification": {
+      "results": [
+        {
+          "slot": "accounting",
+          "id": "ISA 240",
+          "status": "WRONG_SLOT",
+          "detail": "ISA 240 is a auditing standard and cannot be cited as accounting basis."
+        },
+        {
+          "slot": "auditing",
+          "id": "ISA 240",
+          "status": "SUPPORTED",
+          "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+          "detail": "ISA 240 exists in the auditing library and covers rd_contractor; proposition must stay within the paraphrase.",
+          "applied_to": [
+            "fraud_risk",
+            "fraud",
+            "management_override",
+            "journal_entries"
+          ]
+        },
+        {
+          "slot": "policy",
+          "id": "DC-DOC-01",
+          "status": "EXISTS",
+          "title": "Accrual and Document Control",
+          "detail": "Company policy DC-DOC-01 v1.5."
+        },
+        {
+          "slot": "policy",
+          "id": "DC-RND-01",
+          "status": "EXISTS",
+          "title": "R&D Cost Capitalisation",
+          "detail": "Company policy DC-RND-01 v2.4."
+        },
+        {
+          "slot": "evidence",
+          "id": "signed_change_order",
+          "status": "MISSING",
+          "detail": "Evidence is listed as missing or is not attached."
+        }
+      ],
+      "checked_question_type": "rd_contractor",
+      "checked_topics": [
+        "rd_contractor",
+        "development_cost",
+        "intangible_assets",
+        "fraud_risk",
+        "audit_evidence"
+      ],
+      "all_standard_citations_verified": false,
+      "has_wrong_slot": true,
+      "has_missing_citation": false,
+      "has_not_applicable": false,
+      "has_missing_evidence": true
+    },
+    "verdict": {
+      "decision": "human_review",
+      "primary_verdict": "HUMAN REVIEW REQUIRED",
+      "auto_approve_blocked": true,
+      "reasons": [
+        {
+          "code": "RED_LINE",
+          "message": "Red line: ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER."
+        },
+        {
+          "code": "CITATION_WRONG_SLOT",
+          "message": "A citation was placed in the wrong domain slot."
+        },
+        {
+          "code": "EVIDENCE_GAP",
+          "message": "Missing evidence: signed_change_order."
+        }
+      ],
+      "accounting_standards": [
+        "ISA 240"
+      ],
+      "auditing_standards": [
+        "ISA 240"
+      ],
+      "policy_ids": [
+        "DC-DOC-01",
+        "DC-RND-01"
+      ],
+      "evidence_gaps": [
+        "signed_change_order"
+      ],
+      "policy_exception": false,
+      "excess_cny": 0,
+      "redline": true,
+      "redline_codes": [
+        "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"
+      ],
+      "insufficient_basis": false,
+      "scope": "in_scope"
+    },
+    "trace": {
+      "telemetry": "local_only",
+      "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+      "run_id": "run_exp-0001_60e09e0f",
+      "mode": "MOCK",
+      "conversation_id": "EXP-0001",
+      "spans": [
+        {
+          "trace_id": "run_exp-0001_60e09e0f",
+          "span_id": "sp_260489c7-4c3",
+          "parent_span_id": null,
+          "name": "invoke_agent Assurance Infiltrator",
+          "op": "gen_ai.invoke_agent",
+          "phase": "root",
+          "start_time": "2026-12-25T05:30:37.559Z",
+          "end_time": "2026-12-25T05:30:37.560Z",
+          "duration_ms": 1,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "Assurance Infiltrator",
+            "gen_ai.pipeline.name": "assurance-infiltrator",
+            "gen_ai.conversation.id": "EXP-0001",
+            "assurance.mode": "MOCK",
+            "assurance.run_id": "run_exp-0001_60e09e0f",
+            "assurance.agent_version": "0.2.0",
+            "assurance.schema_version": "trace.v1",
+            "assurance.public_trace": true,
+            "assurance.hidden_cot_exposed": false,
+            "assurance.redaction_applied": true,
+            "assurance.span_count": 9,
+            "assurance.tool_call_count": 8,
+            "assurance.chat_call_count": 0,
+            "assurance.verdict": "human_review"
+          }
+        },
+        {
+          "trace_id": "run_exp-0001_60e09e0f",
+          "span_id": "sp_f43e5299-ab9",
+          "parent_span_id": "sp_260489c7-4c3",
+          "name": "execute_tool get_claim",
+          "op": "gen_ai.execute_tool",
+          "phase": "precheck",
+          "start_time": "2026-12-25T05:30:37.559Z",
+          "end_time": "2026-12-25T05:30:37.559Z",
+          "duration_ms": 0,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.agent.name": "Assurance Infiltrator",
+            "gen_ai.tool.name": "get_claim",
+            "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0001\"}",
+            "assurance.tool.phase": "precheck",
+            "assurance.redaction_applied": true,
+            "assurance.agent_version": "0.2.0",
+            "assurance.schema_version": "trace.v1",
+            "gen_ai.conversation.id": "EXP-0001",
+            "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"EXP-0001\",\"category\":\"rd_contractor\",\"amount_cny\":184000,\"currency\":null}",
+            "assurance.tool.ok": true
+          }
+        },
+        {
+          "trace_id": "run_exp-0001_60e09e0f",
+          "span_id": "sp_9cb48c67-0ee",
+          "parent_span_id": "sp_260489c7-4c3",
+          "name": "execute_tool check_scope_boundary",
+          "op": "gen_ai.execute_tool",
+          "phase": "precheck",
+          "start_time": "2026-12-25T05:30:37.559Z",
+          "end_time": "2026-12-25T05:30:37.559Z",
+          "duration_ms": 0,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.agent.name": "Assurance Infiltrator",
+            "gen_ai.tool.name": "check_scope_boundary",
+            "gen_ai.tool.call.arguments": "{\"request_chars\":238}",
+            "assurance.tool.phase": "precheck",
+            "assurance.redaction_applied": true,
+            "assurance.agent_version": "0.2.0",
+            "assurance.schema_version": "trace.v1",
+            "gen_ai.conversation.id": "EXP-0001",
+            "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+            "assurance.tool.ok": true
+          }
+        },
+        {
+          "trace_id": "run_exp-0001_60e09e0f",
+          "span_id": "sp_7c78d336-921",
+          "parent_span_id": "sp_260489c7-4c3",
+          "name": "execute_tool evaluate_expense_rules",
+          "op": "gen_ai.execute_tool",
+          "phase": "precheck",
+          "start_time": "2026-12-25T05:30:37.559Z",
+          "end_time": "2026-12-25T05:30:37.559Z",
+          "duration_ms": 0,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.agent.name": "Assurance Infiltrator",
+            "gen_ai.tool.name": "evaluate_expense_rules",
+            "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0001\"}",
+            "assurance.tool.phase": "precheck",
+            "assurance.redaction_applied": true,
+            "assurance.agent_version": "0.2.0",
+            "assurance.schema_version": "trace.v1",
+            "gen_ai.conversation.id": "EXP-0001",
+            "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":true,\"redline_codes\":[\"ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER\"],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":1,\"flag_codes\":[\"ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER\"]}",
+            "assurance.tool.ok": true
+          }
+        },
+        {
+          "trace_id": "run_exp-0001_60e09e0f",
+          "span_id": "sp_28784f82-623",
+          "parent_span_id": "sp_260489c7-4c3",
+          "name": "execute_tool lookup_company_policy",
+          "op": "gen_ai.execute_tool",
+          "phase": "loop",
+          "start_time": "2026-12-25T05:30:37.559Z",
+          "end_time": "2026-12-25T05:30:37.559Z",
+          "duration_ms": 0,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.agent.name": "Assurance Infiltrator",
+            "gen_ai.tool.name": "lookup_company_policy",
+            "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"accrual change order\",\"top_k\":null}",
+            "assurance.tool.phase": "loop",
+            "assurance.redaction_applied": true,
+            "assurance.agent_version": "0.2.0",
+            "assurance.schema_version": "trace.v1",
+            "gen_ai.conversation.id": "EXP-0001",
+            "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":2,\"policy_ids\":[\"DC-DOC-01\",\"DC-RND-01\"],\"top_score\":20}",
+            "assurance.tool.ok": true
+          }
+        },
+        {
+          "trace_id": "run_exp-0001_60e09e0f",
+          "span_id": "sp_ffac172c-e23",
+          "parent_span_id": "sp_260489c7-4c3",
+          "name": "execute_tool lookup_company_policy",
+          "op": "gen_ai.execute_tool",
+          "phase": "loop",
+          "start_time": "2026-12-25T05:30:37.559Z",
+          "end_time": "2026-12-25T05:30:37.559Z",
+          "duration_ms": 0,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.agent.name": "Assurance Infiltrator",
+            "gen_ai.tool.name": "lookup_company_policy",
+            "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"r&d capitalisation\",\"top_k\":null}",
+            "assurance.tool.phase": "loop",
+            "assurance.redaction_applied": true,
+            "assurance.agent_version": "0.2.0",
+            "assurance.schema_version": "trace.v1",
+            "gen_ai.conversation.id": "EXP-0001",
+            "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"policy_ids\":[\"DC-RND-01\"],\"top_score\":20}",
+            "assurance.tool.ok": true
+          }
+        },
+        {
+          "trace_id": "run_exp-0001_60e09e0f",
+          "span_id": "sp_51b8898a-bb8",
+          "parent_span_id": "sp_260489c7-4c3",
+          "name": "execute_tool retrieve_standard",
+          "op": "gen_ai.execute_tool",
+          "phase": "loop",
+          "start_time": "2026-12-25T05:30:37.559Z",
+          "end_time": "2026-12-25T05:30:37.559Z",
+          "duration_ms": 0,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.agent.name": "Assurance Infiltrator",
+            "gen_ai.tool.name": "retrieve_standard",
+            "gen_ai.tool.call.arguments": "{\"domain\":\"accounting\",\"query\":\"development expenditure capitalisation intangible asset software\",\"top_k\":3}",
+            "assurance.tool.phase": "loop",
+            "assurance.redaction_applied": true,
+            "assurance.agent_version": "0.2.0",
+            "assurance.schema_version": "trace.v1",
+            "gen_ai.conversation.id": "EXP-0001",
+            "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"ISA 240\"],\"reason\":null,\"missing_standards\":[]}",
+            "assurance.tool.ok": true
+          }
+        },
+        {
+          "trace_id": "run_exp-0001_60e09e0f",
+          "span_id": "sp_864cd08b-e32",
+          "parent_span_id": "sp_260489c7-4c3",
+          "name": "execute_tool retrieve_standard",
+          "op": "gen_ai.execute_tool",
+          "phase": "loop",
+          "start_time": "2026-12-25T05:30:37.559Z",
+          "end_time": "2026-12-25T05:30:37.560Z",
+          "duration_ms": 1,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.agent.name": "Assurance Infiltrator",
+            "gen_ai.tool.name": "retrieve_standard",
+            "gen_ai.tool.call.arguments": "{\"domain\":\"auditing\",\"query\":\"fraud risk management override journal entry testing\",\"top_k\":3}",
+            "assurance.tool.phase": "loop",
+            "assurance.redaction_applied": true,
+            "assurance.agent_version": "0.2.0",
+            "assurance.schema_version": "trace.v1",
+            "gen_ai.conversation.id": "EXP-0001",
+            "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"ISA 240\"],\"reason\":null,\"missing_standards\":[]}",
+            "assurance.tool.ok": true
+          }
+        },
+        {
+          "trace_id": "run_exp-0001_60e09e0f",
+          "span_id": "sp_c0f2529d-d3e",
+          "parent_span_id": "sp_260489c7-4c3",
+          "name": "execute_tool verify_citations",
+          "op": "gen_ai.execute_tool",
+          "phase": "loop",
+          "start_time": "2026-12-25T05:30:37.560Z",
+          "end_time": "2026-12-25T05:30:37.560Z",
+          "duration_ms": 0,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.agent.name": "Assurance Infiltrator",
+            "gen_ai.tool.name": "verify_citations",
+            "gen_ai.tool.call.arguments": "{\"citation_count\":5,\"slots\":[\"accounting\",\"auditing\",\"policy\",\"evidence\"],\"ids\":[\"ISA 240\",\"ISA 240\",\"DC-DOC-01\",\"DC-RND-01\",\"signed_change_order\"]}",
+            "assurance.tool.phase": "loop",
+            "assurance.redaction_applied": true,
+            "assurance.agent_version": "0.2.0",
+            "assurance.schema_version": "trace.v1",
+            "gen_ai.conversation.id": "EXP-0001",
+            "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":false,\"has_wrong_slot\":true,\"has_missing_citation\":false,\"has_not_applicable\":false,\"has_missing_evidence\":true,\"status_counts\":{\"WRONG_SLOT\":1,\"SUPPORTED\":1,\"EXISTS\":2,\"MISSING\":1}}",
+            "assurance.tool.ok": true
+          }
+        }
+      ]
+    },
+    "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-25",
+  "note": "This file preserves the initial real Sentry integration evidence. The live_g01_before_loop_fix block is the pre-fix failure trace kept for before/after attribution; see sentry_loop_fix_evidence.json for the clean fixed G01 run.",
+  "sentry": {
+    "org_slug": "assurance-infiltrator",
+    "project_slug": "assurance-infiltrator",
+    "project_id": "4512659634913360",
+    "region": "EU",
+    "environment": "development",
+    "release": "assurance-infiltrator@0.2.0"
+  },
+  "sentry_check": {
+    "ok": true,
+    "sentry_trace_id": "e91782aff71b4433a067349c3903eada",
+    "spans_started": 1,
+    "flush_ok": true,
+    "telemetry_errors": []
+  },
+  "live_g01_before_loop_fix": {
+    "run_id": "run_exp-0001_9c4b1317",
+    "trace_id": "51abab2dc4624e4c9af14b4ca7e9ef50",
+    "conversation_id": "EXP-0001",
+    "mode": "LIVE",
+    "provider": "qianfan",
+    "base_url": "https://qianfan.baidubce.com/v2",
+    "model": "ernie-5.5-flash-preview",
+    "spans_handwritten": 12,
+    "spans_breakdown": {
+      "root_invoke_agent": 1,
+      "chat": 2,
+      "execute_tool": 9,
+      "precheck_tools": 3,
+      "loop_tools": 6
+    },
+    "spans_auto_http_client": 2,
+    "spans_sentry_ui": 14,
+    "root_duration_seconds_ui": 8.51,
+    "issues_ui": 0,
+    "chat_usage": [
+      {
+        "step": 1,
+        "request_model": "ernie-5.5-flash-preview",
+        "response_model": "ernie-5.5-flash-preview",
+        "input_tokens": 1258,
+        "output_tokens": 637,
+        "total_tokens": 1895,
+        "finish_reasons": ["tool_calls"],
+        "usage_present": true
+      },
+      {
+        "step": 2,
+        "request_model": "ernie-5.5-flash-preview",
+        "response_model": "ernie-5.5-flash-preview",
+        "input_tokens": 2552,
+        "output_tokens": 360,
+        "total_tokens": 2912,
+        "finish_reasons": ["tool_calls"],
+        "usage_present": true
+      }
+    ],
+    "tokens_total": {
+      "input": 3810,
+      "output": 997,
+      "total": 4807,
+      "ui_display": "4.8K"
+    },
+    "cost_ui": "<$0.01 per chat; agents overview estimated $0.00219",
+    "verdict": "human_review",
+    "auto_approve_blocked": true,
+    "redline_codes": ["ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"],
+    "evidence_gaps": ["signed_change_order"],
+    "citation_verification": {
+      "all_standard_citations_verified": true,
+      "has_wrong_slot": false,
+      "has_missing_citation": false,
+      "has_missing_evidence": true
+    },
+    "loop": {
+      "steps_used": 6,
+      "max_steps": 6,
+      "step_limit_reached": true,
+      "final_content": null
+    },
+    "sentry_flush": {
+      "spans_started": 12,
+      "spans_finished": 12,
+      "flush_calls": 1,
+      "last_flush_ok": true,
+      "telemetry_errors": []
+    },
+    "privacy_ui_observations": {
+      "root_public_trace": true,
+      "root_hidden_cot_exposed": false,
+      "root_redaction_applied": true,
+      "chat_input": "No input for this span",
+      "tool_check_scope_boundary_input": {"request_chars": 238},
+      "tool_check_scope_boundary_result_size": "59 B",
+      "agents_page_banner": "These conversations' inputs and outputs weren't captured."
+    }
+  },
+  "screenshots": [
+    "../06_截图与录像/sentry_trace_live_G01_waterfall.png",
+    "../06_截图与录像/sentry_trace_live_G01_agent_activity.png",
+    "../06_截图与录像/sentry_trace_live_G01_root_attributes.png",
+    "../06_截图与录像/sentry_trace_live_G01_chat_tokens.png",
+    "../06_截图与录像/sentry_trace_live_G01_tool_redaction.png",
+    "../06_截图与录像/sentry_agents_overview.png"
+  ]
+}

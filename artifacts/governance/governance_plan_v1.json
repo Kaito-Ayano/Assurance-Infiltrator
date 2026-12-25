@@ -1,0 +1,159 @@
+{
+  "schema_version": "governance_plan_v1",
+  "entry": "Assurance Infiltrator",
+  "as_of": "2026-12-25",
+  "horizon_days": 90,
+  "priority_dimensions": [
+    {
+      "key": "feedback_closure",
+      "label": "FEEDBACK CLOSURE",
+      "score": 23
+    },
+    {
+      "key": "cost_discipline",
+      "label": "COST DISCIPLINE",
+      "score": 27
+    }
+  ],
+  "priority_rule": "Lowest two maturity dimensions receive auto-priority and milestone M1; remaining tasks follow ascending score.",
+  "milestones": [
+    {
+      "id": "M1",
+      "day": 30,
+      "title": "Baseline the two weakest controls",
+      "objective": "Close the two lowest-scoring evidence gaps first.",
+      "due_date": "2027-01-24",
+      "task_ids": [
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "M2",
+      "day": 60,
+      "title": "Operationalise the review and quality gates",
+      "objective": "Make the mid-priority controls repeatable on every run.",
+      "due_date": "2027-02-23",
+      "task_ids": [
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "id": "M3",
+      "day": 90,
+      "title": "Run the cost and feedback loop",
+      "objective": "Keep the remaining controls observable and reviewed.",
+      "due_date": "2027-03-25",
+      "task_ids": [
+        "T05",
+        "T06"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T01",
+      "priority": 1,
+      "auto_priority": true,
+      "dimension": "feedback_closure",
+      "dimension_label": "FEEDBACK CLOSURE",
+      "dimension_score": 23,
+      "milestone": "M1",
+      "due_day": 14,
+      "due_date": "2027-01-08",
+      "title": "Turn noted reject / request_evidence decisions into candidates",
+      "action": "Run promote_feedback.js on reject/request_evidence decisions that carry notes; require human confirmation before any candidate enters the regression set.",
+      "owner_role": "Product Ops / Audit Manager",
+      "evidence_link": "artifacts/feedback/regression_candidates.jsonl",
+      "acceptance": "Every non-adopt decision has a note; every candidate has human_confirmation_required=true and human_confirmed=false until reviewed.",
+      "trigger": "FEEDBACK CLOSURE score 23/100 — 1 decisions; 0 reject/request_evidence, 0 with notes usable for feedback candidates."
+    },
+    {
+      "task_id": "T02",
+      "priority": 2,
+      "auto_priority": true,
+      "dimension": "cost_discipline",
+      "dimension_label": "COST DISCIPLINE",
+      "dimension_score": 27,
+      "milestone": "M1",
+      "due_day": 30,
+      "due_date": "2027-01-24",
+      "title": "Make per-run cost and token usage observable",
+      "action": "Report finite token usage and per-run cost estimates or mark not_reported, and keep cost routing from bypassing human approval.",
+      "owner_role": "FinOps / Platform Lead",
+      "evidence_link": "governance-bench/sample/audit_run.json → model.usage + summary.cost_estimate",
+      "acceptance": "Token and latency reporting on every run; cost reporting rate ≥ 95% with no approval shortcut.",
+      "trigger": "COST DISCIPLINE score 27/100 — Tokens known on 1/1 runs; latency known on 1/1; per-run cost reported on 0/1 (not_reported)."
+    },
+    {
+      "task_id": "T03",
+      "priority": 3,
+      "auto_priority": false,
+      "dimension": "traceability",
+      "dimension_label": "TRACEABILITY",
+      "dimension_score": 45,
+      "milestone": "M2",
+      "due_day": 45,
+      "due_date": "2027-02-08",
+      "title": "Enforce trace → decision lineage on every run",
+      "action": "Require a public Sentry trace_id on each run and persist the matching review decision_id before metrics are accepted.",
+      "owner_role": "Platform Engineer",
+      "evidence_link": "governance-bench/sample/audit_run.json → sentry.trace_id + review_decision.json",
+      "acceptance": "Trace coverage ≥ 95% of runs; every reviewed case links its decision_id to the same run_id.",
+      "trigger": "TRACEABILITY score 45/100 — Sentry trace attached to 1/1 runs; bound review decisions on 1/1 cases."
+    },
+    {
+      "task_id": "T04",
+      "priority": 4,
+      "auto_priority": false,
+      "dimension": "grounding",
+      "dimension_label": "GROUNDING",
+      "dimension_score": 45,
+      "milestone": "M2",
+      "due_day": 60,
+      "due_date": "2027-02-23",
+      "title": "Close citation and basis grounding gaps",
+      "action": "Route unsupported or wrong-slot citations to human review, add missing controlled references, and keep accounting / auditing domains isolated.",
+      "owner_role": "Standards Curator",
+      "evidence_link": "governance-bench/sample/audit_run.json → citation_verification + basis_status",
+      "acceptance": "Grounding coverage ≥ 95%; citation failure rate ≤ 0% on the fixed regression set.",
+      "trigger": "GROUNDING score 45/100 — 1/1 cases have supported/partial basis with verified citations; citation failure rate 0%."
+    },
+    {
+      "task_id": "T05",
+      "priority": 5,
+      "auto_priority": false,
+      "dimension": "human_oversight",
+      "dimension_label": "HUMAN OVERSIGHT",
+      "dimension_score": 45,
+      "milestone": "M3",
+      "due_day": 75,
+      "due_date": "2027-03-10",
+      "title": "Close the human-review gate and bind every decision",
+      "action": "Resolve pending human-review cases in ReviewDesk with a bound audit_manager decision, and keep red-line adopt explicitly acknowledged.",
+      "owner_role": "Audit Manager",
+      "evidence_link": "governance-bench/sample/review_decision.json",
+      "acceptance": "HITL coverage ≥ 95%; zero pending human-review cases in the imported run set.",
+      "trigger": "HUMAN OVERSIGHT score 45/100 — 1/1 human-review cases carry a bound decision; 0 pending."
+    },
+    {
+      "task_id": "T06",
+      "priority": 6,
+      "auto_priority": false,
+      "dimension": "evaluation",
+      "dimension_label": "EVALUATION",
+      "dimension_score": 45,
+      "milestone": "M3",
+      "due_day": 90,
+      "due_date": "2027-03-25",
+      "title": "Freeze eval_report_v1 and pass^3 regression",
+      "action": "Pin fixed gold and legacy cases, record deterministic evaluator results, run the four critical cases three times, and link eval_report_v1 to the run evidence.",
+      "owner_role": "QA Engineer",
+      "evidence_link": "artifacts/evaluation/eval_report_v1.json → governance-bench/sample/audit_run.json → evaluation",
+      "acceptance": "eval_report_v1 carries code_version + dataset_version + failure_categories; pass^k reported separately from pass@k.",
+      "trigger": "EVALUATION score 45/100 — Runtime checks: citation failure 0%, tool error 0%; linked eval_report_v1 on 1/1 runs."
+    }
+  ],
+  "boundary": "Synthetic demo data. 90-day plan is a governance planning aid derived from imported run + decision evidence; not a production commitment or audit standard."
+}
