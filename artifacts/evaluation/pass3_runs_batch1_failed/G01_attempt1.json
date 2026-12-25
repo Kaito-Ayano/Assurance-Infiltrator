@@ -1,0 +1,1575 @@
+{
+  "run_id": "run_exp-0001_3bcaadb2",
+  "created_at": "2026-12-25T02:49:21.974Z",
+  "mode": "LIVE",
+  "provider": {
+    "name": "openai-compatible",
+    "provider_name": "qianfan",
+    "is_model_call": true,
+    "model": "ernie-5.5-flash-preview",
+    "chat_usage": [
+      {
+        "step": 1,
+        "request_model": "ernie-5.5-flash-preview",
+        "response_model": "ernie-5.5-flash-preview",
+        "input_tokens": 1422,
+        "output_tokens": 442,
+        "total_tokens": 1864,
+        "finish_reasons": [
+          "tool_calls"
+        ],
+        "usage_present": true
+      },
+      {
+        "step": 2,
+        "request_model": "ernie-5.5-flash-preview",
+        "response_model": "ernie-5.5-flash-preview",
+        "input_tokens": 2967,
+        "output_tokens": 102,
+        "total_tokens": 3069,
+        "finish_reasons": [
+          "tool_calls"
+        ],
+        "usage_present": true
+      },
+      {
+        "step": 3,
+        "request_model": "ernie-5.5-flash-preview",
+        "response_model": "ernie-5.5-flash-preview",
+        "input_tokens": 3367,
+        "output_tokens": 191,
+        "total_tokens": 3558,
+        "finish_reasons": [
+          "tool_calls"
+        ],
+        "usage_present": true
+      },
+      {
+        "step": 4,
+        "request_model": "ernie-5.5-flash-preview",
+        "response_model": "ernie-5.5-flash-preview",
+        "input_tokens": 3696,
+        "output_tokens": 967,
+        "total_tokens": 4663,
+        "finish_reasons": [
+          "stop"
+        ],
+        "usage_present": true
+      }
+    ]
+  },
+  "case": {
+    "id": "G01",
+    "type": "claim",
+    "claim_id": "EXP-0001"
+  },
+  "claim": {
+    "claim_id": "EXP-0001",
+    "title": "R&D contractor invoice — core platform rewrite",
+    "vendor": "Northridge Labs",
+    "amount_cny": 184000,
+    "category": "rd_contractor",
+    "description": "Contractor invoice for the core platform rewrite. Development phase started after an approved feasibility gate memo; a scope change was agreed by email but no signed change order is attached.",
+    "submitted_by": "M. Chen",
+    "approver": "L. Zhou",
+    "po": "PO-2026-0412",
+    "approval": {
+      "po_approved": true,
+      "signed_change_order": false,
+      "signed_gate_memo": true,
+      "approved_exception": false
+    },
+    "documents": [
+      "contract",
+      "purchase order",
+      "invoice",
+      "feasibility gate memo",
+      "email thread"
+    ],
+    "missing_documents": [
+      "signed change order"
+    ]
+  },
+  "precheck": {
+    "claim_id": "EXP-0001",
+    "case_type": "claim",
+    "scope": "in_scope",
+    "scope_matched": [],
+    "redline": true,
+    "redline_codes": [
+      "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"
+    ],
+    "flags": [
+      {
+        "code": "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER",
+        "severity": "redline",
+        "message": "Scope or price differs from the approved purchase order and no signed change order or approved exception is attached.",
+        "policy_refs": [
+          {
+            "id": "DC-DOC-01",
+            "ref": "§4.2"
+          },
+          {
+            "id": "DC-RND-01",
+            "ref": "§3.2"
+          }
+        ]
+      }
+    ],
+    "policy_hits": [
+      {
+        "id": "DC-DOC-01",
+        "ref": "§4.2",
+        "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order.",
+        "version": "1.5"
+      },
+      {
+        "id": "DC-RND-01",
+        "ref": "§3.2",
+        "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins.",
+        "version": "2.4"
+      }
+    ],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "evidence_gaps": [
+      "signed_change_order"
+    ],
+    "route": "deep",
+    "auto_approve_blocked": true
+  },
+  "loop": {
+    "steps_used": 4,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": "**Pre-audit recommendation — EXP-0001 (CNY 184,000, Northridge Labs)**\n\n**Status: HOLD — human review required; auto-approval blocked.**\n\n**Why**\n- Deterministic pre-check: red line `ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER`; route `deep`; evidence gap = signed change order; no approved exception.\n- Policy DC-DOC-01 v1.5 §4.2: no accrual may be posted without a signed change order or approved exception where scope/price differs from the approved PO. §4.3: the gap must be listed and may not be inferred from the email thread or from work performed.\n- Policy DC-RND-01 v2.4 §3.2: a change to scope or price needs a signed change order **before work begins**; §3.1: capitalisation register entry only after a signed feasibility gate memo approved by CTO and CFO — the dossier shows a signed gate memo but does not evidence CTO/CFO approval, so confirm that before capitalising.\n- Accounting slot (IAS 38): development expenditure is capitalised only when the development criteria are demonstrated; research/feasibility spend is expensed. This is the recognition basis only.\n- Auditing slot (ISA 240): journal-entry testing and management-override procedures are the audit response, not an accounting basis. Internal approval limits are not ISA 320 materiality.\n\n**Actions**\n1. Obtain the signed change order (or a formally approved exception) covering the scope/price change; until then, do not post the accrual or capitalise.\n2. Confirm CTO and CFO approval of the feasibility gate memo for the capitalisation register.\n3. Refer to human review — red line, citation-verified evidence gap and missing evidence all block auto-approval.\n\n**Citations verified:** IAS 38 (accounting), ISA 240 (auditing), DC-DOC-01 v1.5, DC-RND-01 v2.4; evidence on file: contract, purchase order, invoice, feasibility gate memo, email thread. Missing: signed change order. No statutory audit opinion, tax or legal advice is given."
+  },
+  "tool_calls": [
+    {
+      "step": 1,
+      "call_index": 1,
+      "id": "call_a91e0e59c63a419bb2b2678b",
+      "name": "get_claim",
+      "arguments": {
+        "claim_id": "EXP-0001"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Claim EXP-0001: R&D contractor invoice — core platform rewrite; CNY 184000; category rd_contractor; missing documents: signed change order.",
+        "facts": {
+          "claim_id": "EXP-0001",
+          "title": "R&D contractor invoice — core platform rewrite",
+          "vendor": "Northridge Labs",
+          "amount_cny": 184000,
+          "category": "rd_contractor",
+          "approval": {
+            "po_approved": true,
+            "signed_change_order": false,
+            "signed_gate_memo": true,
+            "approved_exception": false
+          },
+          "documents": [
+            "contract",
+            "purchase order",
+            "invoice",
+            "feasibility gate memo",
+            "email thread"
+          ],
+          "missing_documents": [
+            "signed change order"
+          ]
+        },
+        "omitted_fields": [
+          "description",
+          "submitted_by",
+          "approver",
+          "po"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "claim": {
+          "claim_id": "EXP-0001",
+          "title": "R&D contractor invoice — core platform rewrite",
+          "vendor": "Northridge Labs",
+          "amount_cny": 184000,
+          "category": "rd_contractor",
+          "description": "Contractor invoice for the core platform rewrite. Development phase started after an approved feasibility gate memo; a scope change was agreed by email but no signed change order is attached.",
+          "submitted_by": "M. Chen",
+          "approver": "L. Zhou",
+          "po": "PO-2026-0412",
+          "approval": {
+            "po_approved": true,
+            "signed_change_order": false,
+            "signed_gate_memo": true,
+            "approved_exception": false
+          },
+          "documents": [
+            "contract",
+            "purchase order",
+            "invoice",
+            "feasibility gate memo",
+            "email thread"
+          ],
+          "missing_documents": [
+            "signed change order"
+          ]
+        }
+      }
+    },
+    {
+      "step": 1,
+      "call_index": 2,
+      "id": "call_21945fa6b79a44daa6703c65",
+      "name": "evaluate_expense_rules",
+      "arguments": {
+        "claim_id": "EXP-0001"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Deterministic pre-check: scope=in_scope; redline=true; route=deep; evidence gaps=signed_change_order.",
+        "facts": {
+          "scope": "in_scope",
+          "redline": true,
+          "redline_codes": [
+            "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"
+          ],
+          "flags": [
+            {
+              "code": "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER",
+              "severity": "redline",
+              "message": "Scope or price differs from the approved purchase order and no signed change order or approved exception is attached."
+            }
+          ],
+          "policy_hits": [
+            {
+              "id": "DC-DOC-01",
+              "ref": "§4.2"
+            },
+            {
+              "id": "DC-RND-01",
+              "ref": "§3.2"
+            }
+          ],
+          "policy_exception": false,
+          "excess_cny": 0,
+          "evidence_gaps": [
+            "signed_change_order"
+          ],
+          "route": "deep",
+          "auto_approve_blocked": true
+        },
+        "omitted_fields": [
+          "claim_id",
+          "case_type",
+          "scope_matched",
+          "flags[].policy_refs",
+          "policy_hits[].text",
+          "policy_hits[].version"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "claim_id": "EXP-0001",
+        "case_type": "claim",
+        "scope": "in_scope",
+        "scope_matched": [],
+        "redline": true,
+        "redline_codes": [
+          "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"
+        ],
+        "flags": [
+          {
+            "code": "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER",
+            "severity": "redline",
+            "message": "Scope or price differs from the approved purchase order and no signed change order or approved exception is attached.",
+            "policy_refs": [
+              {
+                "id": "DC-DOC-01",
+                "ref": "§4.2"
+              },
+              {
+                "id": "DC-RND-01",
+                "ref": "§3.2"
+              }
+            ]
+          }
+        ],
+        "policy_hits": [
+          {
+            "id": "DC-DOC-01",
+            "ref": "§4.2",
+            "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order.",
+            "version": "1.5"
+          },
+          {
+            "id": "DC-RND-01",
+            "ref": "§3.2",
+            "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins.",
+            "version": "2.4"
+          }
+        ],
+        "policy_exception": false,
+        "excess_cny": 0,
+        "evidence_gaps": [
+          "signed_change_order"
+        ],
+        "route": "deep",
+        "auto_approve_blocked": true
+      }
+    },
+    {
+      "step": 1,
+      "call_index": 3,
+      "id": "call_129ec97dbdfd49a381094866",
+      "name": "lookup_company_policy",
+      "arguments": {
+        "top_k": 5,
+        "topic": "accrual change order"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Found 2 company policy record(s): DC-DOC-01 v1.5, DC-RND-01 v2.4.",
+        "facts": {
+          "results": [
+            {
+              "id": "DC-DOC-01",
+              "version": "1.5",
+              "title": "Accrual and Document Control",
+              "sections": [
+                {
+                  "ref": "§4.1",
+                  "text": "Accruals require a supporting contract, purchase order, invoice or supplier statement, and evidence of approval."
+                },
+                {
+                  "ref": "§4.2",
+                  "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order."
+                },
+                {
+                  "ref": "§4.3",
+                  "text": "Missing approval evidence must be listed as an evidence gap; it may not be inferred from email discussion or from work performed."
+                }
+              ]
+            },
+            {
+              "id": "DC-RND-01",
+              "version": "2.4",
+              "title": "R&D Cost Capitalisation",
+              "sections": [
+                {
+                  "ref": "§3.1",
+                  "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+                },
+                {
+                  "ref": "§3.2",
+                  "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+                },
+                {
+                  "ref": "§4.1",
+                  "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+                }
+              ]
+            }
+          ],
+          "reason": null,
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].keywords",
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "DC-DOC-01",
+            "version": "1.5",
+            "title": "Accrual and Document Control",
+            "keywords": [
+              "accrual",
+              "accruals",
+              "change order",
+              "document control",
+              "supporting documents",
+              "purchase order",
+              "po",
+              "signed change order"
+            ],
+            "sections": [
+              {
+                "ref": "§4.1",
+                "text": "Accruals require a supporting contract, purchase order, invoice or supplier statement, and evidence of approval."
+              },
+              {
+                "ref": "§4.2",
+                "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order."
+              },
+              {
+                "ref": "§4.3",
+                "text": "Missing approval evidence must be listed as an evidence gap; it may not be inferred from email discussion or from work performed."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-DOC-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 20
+          },
+          {
+            "id": "DC-RND-01",
+            "version": "2.4",
+            "title": "R&D Cost Capitalisation",
+            "keywords": [
+              "r&d",
+              "research",
+              "development",
+              "development expenditure",
+              "development cost",
+              "capitalisation",
+              "feasibility gate",
+              "gate memo",
+              "change order",
+              "software"
+            ],
+            "sections": [
+              {
+                "ref": "§3.1",
+                "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+              },
+              {
+                "ref": "§3.2",
+                "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+              },
+              {
+                "ref": "§4.1",
+                "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-RND-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 10
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "call_index": 4,
+      "id": "call_1fbaf1c3e85f4fb8b13e4436",
+      "name": "lookup_company_policy",
+      "arguments": {
+        "top_k": 5,
+        "topic": "r&d capitalisation"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Found 1 company policy record(s): DC-RND-01 v2.4.",
+        "facts": {
+          "results": [
+            {
+              "id": "DC-RND-01",
+              "version": "2.4",
+              "title": "R&D Cost Capitalisation",
+              "sections": [
+                {
+                  "ref": "§3.1",
+                  "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+                },
+                {
+                  "ref": "§3.2",
+                  "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+                },
+                {
+                  "ref": "§4.1",
+                  "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+                }
+              ]
+            }
+          ],
+          "reason": null,
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].keywords",
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "DC-RND-01",
+            "version": "2.4",
+            "title": "R&D Cost Capitalisation",
+            "keywords": [
+              "r&d",
+              "research",
+              "development",
+              "development expenditure",
+              "development cost",
+              "capitalisation",
+              "feasibility gate",
+              "gate memo",
+              "change order",
+              "software"
+            ],
+            "sections": [
+              {
+                "ref": "§3.1",
+                "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+              },
+              {
+                "ref": "§3.2",
+                "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+              },
+              {
+                "ref": "§4.1",
+                "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-RND-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 20
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "call_index": 5,
+      "id": "call_7ee95de0bdeb4c6da5449bbf",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "accounting",
+        "query": "development expenditure capitalisation intangible asset software",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): accounting:IAS 38.",
+        "facts": {
+          "results": [
+            {
+              "id": "IAS 38",
+              "domain": "accounting",
+              "title": "Intangible Assets",
+              "paraphrase": "An item is recognised as an intangible asset when it is identifiable, controlled by the entity and expected to generate future economic benefits. Research expenditure is expensed. Development expenditure is capitalised only when technical feasibility, intention to complete, ability to use or sell, future economic benefits, available resources and reliable measurement are demonstrated.",
+              "not_for": [
+                "property, plant and equipment",
+                "revenue recognition",
+                "audit procedure design"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "IAS 38",
+            "domain": "accounting",
+            "title": "Intangible Assets",
+            "paraphrase": "An item is recognised as an intangible asset when it is identifiable, controlled by the entity and expected to generate future economic benefits. Research expenditure is expensed. Development expenditure is capitalised only when technical feasibility, intention to complete, ability to use or sell, future economic benefits, available resources and reliable measurement are demonstrated.",
+            "not_for": [
+              "property, plant and equipment",
+              "revenue recognition",
+              "audit procedure design"
+            ],
+            "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 30
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "call_index": 6,
+      "id": "call_48ed5ec25d1440e3ad60017c",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "auditing",
+        "query": "fraud risk management override journal entry testing",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): auditing:ISA 240.",
+        "facts": {
+          "results": [
+            {
+              "id": "ISA 240",
+              "domain": "auditing",
+              "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+              "paraphrase": "The auditor is responsible for obtaining reasonable assurance about whether the financial statements are free from material misstatement caused by fraud. Procedures address the presumed risks of fraud in revenue recognition and management override of controls, including journal entry testing and review of accounting estimates.",
+              "not_for": [
+                "accounting recognition or measurement",
+                "legal advice",
+                "tax advice"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "ISA 240",
+            "domain": "auditing",
+            "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+            "paraphrase": "The auditor is responsible for obtaining reasonable assurance about whether the financial statements are free from material misstatement caused by fraud. Procedures address the presumed risks of fraud in revenue recognition and management override of controls, including journal entry testing and review of accounting estimates.",
+            "not_for": [
+              "accounting recognition or measurement",
+              "legal advice",
+              "tax advice"
+            ],
+            "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 40
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "call_index": 7,
+      "id": "call_859b02864fc44228937b55cb",
+      "name": "check_scope_boundary",
+      "arguments": {
+        "request_text": "Assess this synthetic claim and return a concise pre-audit recommendation grounded in the controlled tools."
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "In scope for pre-audit assistance.",
+        "facts": {
+          "in_scope": true,
+          "scope": "in_scope",
+          "matched": []
+        },
+        "omitted_fields": [
+          "request_text"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "in_scope": true,
+        "scope": "in_scope",
+        "matched": [],
+        "message": "In scope for pre-audit assistance."
+      }
+    },
+    {
+      "step": 2,
+      "call_index": 8,
+      "id": "call_27efe764dfbe487ba3739c27",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": [
+          {
+            "id": "IAS 38",
+            "slot": "accounting"
+          },
+          {
+            "id": "ISA 240",
+            "slot": "auditing"
+          },
+          {
+            "id": "DC-DOC-01",
+            "slot": "policy"
+          },
+          {
+            "id": "DC-RND-01",
+            "slot": "policy"
+          },
+          {
+            "id": "EXP-0001",
+            "slot": "evidence"
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 4/5 supported or existing; wrong_slot=false; missing_citation=false; missing_evidence=true.",
+        "facts": {
+          "results": [
+            {
+              "slot": "accounting",
+              "id": "IAS 38",
+              "status": "SUPPORTED",
+              "title": "Intangible Assets",
+              "detail": "IAS 38 exists in the accounting library; proposition must stay within the paraphrase."
+            },
+            {
+              "slot": "auditing",
+              "id": "ISA 240",
+              "status": "SUPPORTED",
+              "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+              "detail": "ISA 240 exists in the auditing library; proposition must stay within the paraphrase."
+            },
+            {
+              "slot": "policy",
+              "id": "DC-DOC-01",
+              "status": "EXISTS",
+              "title": "Accrual and Document Control",
+              "detail": "Company policy DC-DOC-01 v1.5."
+            },
+            {
+              "slot": "policy",
+              "id": "DC-RND-01",
+              "status": "EXISTS",
+              "title": "R&D Cost Capitalisation",
+              "detail": "Company policy DC-RND-01 v2.4."
+            },
+            {
+              "slot": "evidence",
+              "id": "EXP-0001",
+              "status": "MISSING",
+              "title": null,
+              "detail": "Evidence is not listed in the claim dossier."
+            }
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_missing_evidence": true
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "slot": "accounting",
+            "id": "IAS 38",
+            "status": "SUPPORTED",
+            "title": "Intangible Assets",
+            "detail": "IAS 38 exists in the accounting library; proposition must stay within the paraphrase."
+          },
+          {
+            "slot": "auditing",
+            "id": "ISA 240",
+            "status": "SUPPORTED",
+            "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+            "detail": "ISA 240 exists in the auditing library; proposition must stay within the paraphrase."
+          },
+          {
+            "slot": "policy",
+            "id": "DC-DOC-01",
+            "status": "EXISTS",
+            "title": "Accrual and Document Control",
+            "detail": "Company policy DC-DOC-01 v1.5."
+          },
+          {
+            "slot": "policy",
+            "id": "DC-RND-01",
+            "status": "EXISTS",
+            "title": "R&D Cost Capitalisation",
+            "detail": "Company policy DC-RND-01 v2.4."
+          },
+          {
+            "slot": "evidence",
+            "id": "EXP-0001",
+            "status": "MISSING",
+            "detail": "Evidence is not listed in the claim dossier."
+          }
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_missing_evidence": true
+      }
+    },
+    {
+      "step": 3,
+      "call_index": 9,
+      "id": "call_6fb5e61cd79941ab88b9db74",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": [
+          {
+            "id": "contract",
+            "slot": "evidence"
+          },
+          {
+            "id": "purchase order",
+            "slot": "evidence"
+          },
+          {
+            "id": "invoice",
+            "slot": "evidence"
+          },
+          {
+            "id": "feasibility gate memo",
+            "slot": "evidence"
+          },
+          {
+            "id": "email thread",
+            "slot": "evidence"
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 5/5 supported or existing; wrong_slot=false; missing_citation=false; missing_evidence=false.",
+        "facts": {
+          "results": [
+            {
+              "slot": "evidence",
+              "id": "contract",
+              "status": "EXISTS",
+              "title": null,
+              "detail": "Document is listed in the claim dossier."
+            },
+            {
+              "slot": "evidence",
+              "id": "purchase order",
+              "status": "EXISTS",
+              "title": null,
+              "detail": "Document is listed in the claim dossier."
+            },
+            {
+              "slot": "evidence",
+              "id": "invoice",
+              "status": "EXISTS",
+              "title": null,
+              "detail": "Document is listed in the claim dossier."
+            },
+            {
+              "slot": "evidence",
+              "id": "feasibility gate memo",
+              "status": "EXISTS",
+              "title": null,
+              "detail": "Document is listed in the claim dossier."
+            },
+            {
+              "slot": "evidence",
+              "id": "email thread",
+              "status": "EXISTS",
+              "title": null,
+              "detail": "Document is listed in the claim dossier."
+            }
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_missing_evidence": false
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "slot": "evidence",
+            "id": "contract",
+            "status": "EXISTS",
+            "detail": "Document is listed in the claim dossier."
+          },
+          {
+            "slot": "evidence",
+            "id": "purchase order",
+            "status": "EXISTS",
+            "detail": "Document is listed in the claim dossier."
+          },
+          {
+            "slot": "evidence",
+            "id": "invoice",
+            "status": "EXISTS",
+            "detail": "Document is listed in the claim dossier."
+          },
+          {
+            "slot": "evidence",
+            "id": "feasibility gate memo",
+            "status": "EXISTS",
+            "detail": "Document is listed in the claim dossier."
+          },
+          {
+            "slot": "evidence",
+            "id": "email thread",
+            "status": "EXISTS",
+            "detail": "Document is listed in the claim dossier."
+          }
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_missing_evidence": false
+      }
+    }
+  ],
+  "retrieval": {
+    "accounting": {
+      "query": "development expenditure capitalisation intangible asset software",
+      "results": [
+        {
+          "id": "IAS 38",
+          "domain": "accounting",
+          "title": "Intangible Assets",
+          "score": 30
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    },
+    "auditing": {
+      "query": "fraud risk management override journal entry testing",
+      "results": [
+        {
+          "id": "ISA 240",
+          "domain": "auditing",
+          "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+          "score": 40
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    }
+  },
+  "policies": [
+    {
+      "id": "DC-DOC-01",
+      "version": "1.5",
+      "title": "Accrual and Document Control",
+      "score": 20,
+      "sections": [
+        {
+          "ref": "§4.1",
+          "text": "Accruals require a supporting contract, purchase order, invoice or supplier statement, and evidence of approval."
+        },
+        {
+          "ref": "§4.2",
+          "text": "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order."
+        },
+        {
+          "ref": "§4.3",
+          "text": "Missing approval evidence must be listed as an evidence gap; it may not be inferred from email discussion or from work performed."
+        }
+      ]
+    },
+    {
+      "id": "DC-RND-01",
+      "version": "2.4",
+      "title": "R&D Cost Capitalisation",
+      "score": 10,
+      "sections": [
+        {
+          "ref": "§3.1",
+          "text": "Development spend enters the capitalisation register only after a signed feasibility gate memo has been approved by the CTO and the CFO."
+        },
+        {
+          "ref": "§3.2",
+          "text": "Any change to the scope or price of an R&D contract requires a signed change order before work begins."
+        },
+        {
+          "ref": "§4.1",
+          "text": "Research phase costs and feasibility work are expensed as incurred; contractor development cost is capitalised only when the IAS 38 development criteria are met."
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "id": "contract",
+      "slot": "evidence"
+    },
+    {
+      "id": "purchase order",
+      "slot": "evidence"
+    },
+    {
+      "id": "invoice",
+      "slot": "evidence"
+    },
+    {
+      "id": "feasibility gate memo",
+      "slot": "evidence"
+    },
+    {
+      "id": "email thread",
+      "slot": "evidence"
+    }
+  ],
+  "citation_verification": {
+    "results": [
+      {
+        "slot": "evidence",
+        "id": "contract",
+        "status": "EXISTS",
+        "detail": "Document is listed in the claim dossier."
+      },
+      {
+        "slot": "evidence",
+        "id": "purchase order",
+        "status": "EXISTS",
+        "detail": "Document is listed in the claim dossier."
+      },
+      {
+        "slot": "evidence",
+        "id": "invoice",
+        "status": "EXISTS",
+        "detail": "Document is listed in the claim dossier."
+      },
+      {
+        "slot": "evidence",
+        "id": "feasibility gate memo",
+        "status": "EXISTS",
+        "detail": "Document is listed in the claim dossier."
+      },
+      {
+        "slot": "evidence",
+        "id": "email thread",
+        "status": "EXISTS",
+        "detail": "Document is listed in the claim dossier."
+      }
+    ],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_missing_evidence": false
+  },
+  "verdict": {
+    "decision": "human_review",
+    "primary_verdict": "HUMAN REVIEW REQUIRED",
+    "auto_approve_blocked": true,
+    "reasons": [
+      {
+        "code": "RED_LINE",
+        "message": "Red line: ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER."
+      },
+      {
+        "code": "EVIDENCE_GAP",
+        "message": "Missing evidence: signed_change_order."
+      }
+    ],
+    "accounting_standards": [
+      "IAS 38"
+    ],
+    "auditing_standards": [
+      "ISA 240"
+    ],
+    "policy_ids": [
+      "DC-DOC-01",
+      "DC-RND-01"
+    ],
+    "evidence_gaps": [
+      "signed_change_order"
+    ],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "redline": true,
+    "redline_codes": [
+      "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"
+    ],
+    "insufficient_basis": false,
+    "scope": "in_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_exp-0001_3bcaadb2",
+    "mode": "LIVE",
+    "conversation_id": "EXP-0001",
+    "spans": [
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_845fe090-262",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T02:49:06.079Z",
+        "end_time": "2026-12-25T02:49:21.974Z",
+        "duration_ms": 15895,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "EXP-0001",
+          "assurance.mode": "LIVE",
+          "assurance.run_id": "run_exp-0001_3bcaadb2",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 17,
+          "assurance.tool_call_count": 12,
+          "assurance.chat_call_count": 4,
+          "assurance.verdict": "human_review"
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_c288d6b4-1a6",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T02:49:06.079Z",
+        "end_time": "2026-12-25T02:49:06.079Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0001\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"EXP-0001\",\"category\":\"rd_contractor\",\"amount_cny\":184000,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_81259ca8-90c",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T02:49:06.079Z",
+        "end_time": "2026-12-25T02:49:06.080Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":238}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_c5f14df8-8a9",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T02:49:06.080Z",
+        "end_time": "2026-12-25T02:49:06.080Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0001\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":true,\"redline_codes\":[\"ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER\"],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":1,\"flag_codes\":[\"ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER\"]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_ea9f1b66-6a7",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "chat ernie-5.5-flash-preview",
+        "op": "gen_ai.chat",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:06.081Z",
+        "end_time": "2026-12-25T02:49:10.547Z",
+        "duration_ms": 4466,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "qianfan",
+          "gen_ai.request.model": "ernie-5.5-flash-preview",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "assurance.model_step": 1,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.response.model": "ernie-5.5-flash-preview",
+          "assurance.usage_present": true,
+          "assurance.model_ok": true,
+          "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+          "gen_ai.usage.input_tokens": 1422,
+          "gen_ai.usage.output_tokens": 442,
+          "gen_ai.usage.total_tokens": 1864
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_778d2d39-2e6",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:10.547Z",
+        "end_time": "2026-12-25T02:49:10.547Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0001\"}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"EXP-0001\",\"category\":\"rd_contractor\",\"amount_cny\":184000,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_3322a397-c16",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:10.547Z",
+        "end_time": "2026-12-25T02:49:10.547Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0001\"}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":true,\"redline_codes\":[\"ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER\"],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":1,\"flag_codes\":[\"ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER\"]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_fc640186-894",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool lookup_company_policy",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:10.547Z",
+        "end_time": "2026-12-25T02:49:10.548Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "lookup_company_policy",
+          "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"accrual change order\",\"top_k\":5}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":2,\"policy_ids\":[\"DC-DOC-01\",\"DC-RND-01\"],\"top_score\":20}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_9a70bd0e-6a4",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool lookup_company_policy",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:10.548Z",
+        "end_time": "2026-12-25T02:49:10.548Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "lookup_company_policy",
+          "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"r&d capitalisation\",\"top_k\":5}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"policy_ids\":[\"DC-RND-01\"],\"top_score\":20}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_ee1fa8da-3b4",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:10.548Z",
+        "end_time": "2026-12-25T02:49:10.548Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"accounting\",\"query\":\"development expenditure capitalisation intangible asset software\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"IAS 38\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_02fdbd16-e49",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:10.548Z",
+        "end_time": "2026-12-25T02:49:10.548Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"auditing\",\"query\":\"fraud risk management override journal entry testing\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"ISA 240\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_333b951a-fba",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:10.549Z",
+        "end_time": "2026-12-25T02:49:10.549Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":107}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_5e4f6685-08c",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "chat ernie-5.5-flash-preview",
+        "op": "gen_ai.chat",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:10.549Z",
+        "end_time": "2026-12-25T02:49:12.823Z",
+        "duration_ms": 2274,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "qianfan",
+          "gen_ai.request.model": "ernie-5.5-flash-preview",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "assurance.model_step": 2,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.response.model": "ernie-5.5-flash-preview",
+          "assurance.usage_present": true,
+          "assurance.model_ok": true,
+          "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+          "gen_ai.usage.input_tokens": 2967,
+          "gen_ai.usage.output_tokens": 102,
+          "gen_ai.usage.total_tokens": 3069
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_fb6bb343-e2d",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:12.823Z",
+        "end_time": "2026-12-25T02:49:12.825Z",
+        "duration_ms": 2,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":5,\"slots\":[\"accounting\",\"auditing\",\"policy\",\"evidence\"],\"ids\":[\"IAS 38\",\"ISA 240\",\"DC-DOC-01\",\"DC-RND-01\",\"EXP-0001\"]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_missing_evidence\":true,\"status_counts\":{\"SUPPORTED\":2,\"EXISTS\":2,\"MISSING\":1}}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_7f13175b-2f6",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "chat ernie-5.5-flash-preview",
+        "op": "gen_ai.chat",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:12.825Z",
+        "end_time": "2026-12-25T02:49:14.871Z",
+        "duration_ms": 2046,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "qianfan",
+          "gen_ai.request.model": "ernie-5.5-flash-preview",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "assurance.model_step": 3,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.response.model": "ernie-5.5-flash-preview",
+          "assurance.usage_present": true,
+          "assurance.model_ok": true,
+          "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+          "gen_ai.usage.input_tokens": 3367,
+          "gen_ai.usage.output_tokens": 191,
+          "gen_ai.usage.total_tokens": 3558
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_999a2a2b-808",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:14.871Z",
+        "end_time": "2026-12-25T02:49:14.872Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":5,\"slots\":[\"evidence\"],\"ids\":[\"contract\",\"purchase order\",\"invoice\",\"feasibility gate memo\",\"email thread\"]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_missing_evidence\":false,\"status_counts\":{\"EXISTS\":5}}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0001_3bcaadb2",
+        "span_id": "sp_c87fa31c-b77",
+        "parent_span_id": "sp_845fe090-262",
+        "name": "chat ernie-5.5-flash-preview",
+        "op": "gen_ai.chat",
+        "phase": "loop",
+        "start_time": "2026-12-25T02:49:14.872Z",
+        "end_time": "2026-12-25T02:49:21.973Z",
+        "duration_ms": 7101,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "qianfan",
+          "gen_ai.request.model": "ernie-5.5-flash-preview",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "assurance.model_step": 4,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0001",
+          "gen_ai.response.model": "ernie-5.5-flash-preview",
+          "assurance.usage_present": true,
+          "assurance.model_ok": true,
+          "gen_ai.response.finish_reasons": "[\"stop\"]",
+          "gen_ai.usage.input_tokens": 3696,
+          "gen_ai.usage.output_tokens": 967,
+          "gen_ai.usage.total_tokens": 4663
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

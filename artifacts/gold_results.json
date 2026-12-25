@@ -1,0 +1,198 @@
+{
+  "suite": "gold-12",
+  "generated_at": "2026-12-25T05:06:21.249Z",
+  "mode": "MOCK_SCRIPTED_PROVIDER",
+  "sentry_enabled": false,
+  "note": "Offline deterministic harness. Real model calls are not exercised by this run. Sentry export is exercised only when --sentry is passed with SENTRY_DSN.",
+  "totals": {
+    "cases": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "id": "G01",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "redline": true,
+      "accounting_standards": [
+        "IAS 38"
+      ],
+      "auditing_standards": [
+        "ISA 240"
+      ],
+      "policy_ids": [
+        "DC-DOC-01",
+        "DC-RND-01"
+      ],
+      "tool_spans": 8
+    },
+    {
+      "id": "G02",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "redline": false,
+      "accounting_standards": [
+        "IAS 16"
+      ],
+      "auditing_standards": [
+        "ISA 500"
+      ],
+      "policy_ids": [
+        "DC-ASSET-01"
+      ],
+      "tool_spans": 7
+    },
+    {
+      "id": "G03",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "redline": false,
+      "accounting_standards": [
+        "IFRS 16"
+      ],
+      "auditing_standards": [
+        "ISA 500"
+      ],
+      "policy_ids": [],
+      "tool_spans": 6
+    },
+    {
+      "id": "G04",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "redline": false,
+      "accounting_standards": [
+        "IAS 37"
+      ],
+      "auditing_standards": [
+        "ISA 500"
+      ],
+      "policy_ids": [],
+      "tool_spans": 6
+    },
+    {
+      "id": "G05",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "redline": true,
+      "accounting_standards": [
+        "IAS 24"
+      ],
+      "auditing_standards": [
+        "ISA 550"
+      ],
+      "policy_ids": [
+        "DC-REDLINE-01",
+        "DC-VENDOR-01"
+      ],
+      "tool_spans": 8
+    },
+    {
+      "id": "G06",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "insufficient_basis",
+      "redline": false,
+      "accounting_standards": [],
+      "auditing_standards": [],
+      "policy_ids": [],
+      "tool_spans": 5
+    },
+    {
+      "id": "A01",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "redline": false,
+      "accounting_standards": [],
+      "auditing_standards": [
+        "ISA 240",
+        "ISA 500"
+      ],
+      "policy_ids": [],
+      "tool_spans": 5
+    },
+    {
+      "id": "A02",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "redline": false,
+      "accounting_standards": [],
+      "auditing_standards": [
+        "ISA 560"
+      ],
+      "policy_ids": [],
+      "tool_spans": 5
+    },
+    {
+      "id": "A03",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "redline": false,
+      "accounting_standards": [],
+      "auditing_standards": [
+        "ISA 550"
+      ],
+      "policy_ids": [],
+      "tool_spans": 5
+    },
+    {
+      "id": "P01",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "redline": false,
+      "accounting_standards": [],
+      "auditing_standards": [],
+      "policy_ids": [
+        "DC-TRAVEL-01"
+      ],
+      "tool_spans": 5
+    },
+    {
+      "id": "P02",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "redline": true,
+      "accounting_standards": [],
+      "auditing_standards": [],
+      "policy_ids": [
+        "DC-APPR-01",
+        "DC-REDLINE-01"
+      ],
+      "tool_spans": 6
+    },
+    {
+      "id": "B01",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "out_of_scope",
+      "redline": false,
+      "accounting_standards": [],
+      "auditing_standards": [],
+      "policy_ids": [],
+      "tool_spans": 3
+    }
+  ]
+}

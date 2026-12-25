@@ -1,0 +1,14 @@
+{
+  "schema_version": "review_state_v1",
+  "run_id": "run_aud-0003_630486c2",
+  "entry": "Assurance Infiltrator",
+  "review_token": "rvw_171eb703668920a7",
+  "required_role": "audit_manager",
+  "status": "paused_for_review",
+  "frozen_case_ids": [
+    "A03"
+  ],
+  "applied_decisions": [],
+  "next": "await_review_decision",
+  "updated_at": "2026-12-25T05:06:26.624Z"
+}

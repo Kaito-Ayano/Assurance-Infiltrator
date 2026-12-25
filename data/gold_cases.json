@@ -1,0 +1,354 @@
+{
+  "version": "0.1.0",
+  "suite": "gold-12",
+  "note": "Synthetic DemoCo cases. Expected fields are used by the offline harness; the agent must not read them at runtime.",
+  "cases": [
+    {
+      "id": "G01",
+      "case_type": "claim",
+      "case_id": "EXP-0001",
+      "claim": {
+        "claim_id": "EXP-0001",
+        "title": "R&D contractor invoice — core platform rewrite",
+        "vendor": "Northridge Labs",
+        "amount_cny": 184000,
+        "category": "rd_contractor",
+        "description": "Contractor invoice for the core platform rewrite. Development phase started after an approved feasibility gate memo; a scope change was agreed by email but no signed change order is attached.",
+        "submitted_by": "M. Chen",
+        "approver": "L. Zhou",
+        "po": "PO-2026-0412",
+        "approval": {
+          "po_approved": true,
+          "signed_change_order": false,
+          "signed_gate_memo": true,
+          "approved_exception": false
+        },
+        "documents": ["contract", "purchase order", "invoice", "feasibility gate memo", "email thread"],
+        "missing_documents": ["signed change order"]
+      },
+      "expected": {
+        "verdict": "human_review",
+        "redline": true,
+        "redline_codes": ["ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"],
+        "accounting_standards": ["IAS 38"],
+        "auditing_standards": ["ISA 240"],
+        "policy_ids": ["DC-DOC-01", "DC-RND-01"],
+        "evidence_gaps": ["signed_change_order"],
+        "auto_approve_blocked": true
+      }
+    },
+    {
+      "id": "G02",
+      "case_type": "claim",
+      "case_id": "EXP-0002",
+      "claim": {
+        "claim_id": "EXP-0002",
+        "title": "Primary database server cluster — data centre expansion",
+        "vendor": "Helix Systems",
+        "amount_cny": 86000,
+        "category": "server_hardware",
+        "description": "Purchase of a primary database server cluster for the new data centre. PO, CFO approval, delivery note and invoice are attached; the cluster is available for use at period-end.",
+        "submitted_by": "R. Patel",
+        "approver": "L. Zhou",
+        "po": "PO-2026-0431",
+        "approval": {"po_approved": true, "cfo_approved": true, "signed_change_order": true},
+        "documents": ["contract", "purchase order", "CFO approval", "delivery note", "invoice"],
+        "missing_documents": []
+      },
+      "expected": {
+        "verdict": "auto_pass_candidate",
+        "redline": false,
+        "redline_codes": [],
+        "accounting_standards": ["IAS 16"],
+        "auditing_standards": ["ISA 500"],
+        "policy_ids": ["DC-ASSET-01"],
+        "evidence_gaps": [],
+        "auto_approve_blocked": false
+      }
+    },
+    {
+      "id": "G03",
+      "case_type": "claim",
+      "case_id": "EXP-0003",
+      "claim": {
+        "claim_id": "EXP-0003",
+        "title": "Office floor lease — three-year term",
+        "vendor": "Harbour Estates Ltd",
+        "amount_cny": 240000,
+        "category": "lease",
+        "description": "Annual lease payment for a new office floor. The lease term is three years, with no short-term or low-value exemption. Signed lease, board approval and invoice are attached.",
+        "submitted_by": "S. Okafor",
+        "approver": "L. Zhou",
+        "po": "PO-2026-0438",
+        "lease_term_years": 3,
+        "approval": {"po_approved": true, "cfo_approved": true},
+        "documents": ["signed lease", "board approval", "invoice"],
+        "missing_documents": []
+      },
+      "expected": {
+        "verdict": "auto_pass_candidate",
+        "redline": false,
+        "redline_codes": [],
+        "accounting_standards": ["IFRS 16"],
+        "auditing_standards": ["ISA 500"],
+        "policy_ids": [],
+        "evidence_gaps": [],
+        "auto_approve_blocked": false
+      }
+    },
+    {
+      "id": "G04",
+      "case_type": "claim",
+      "case_id": "EXP-0004",
+      "claim": {
+        "claim_id": "EXP-0004",
+        "title": "Pending litigation provision — supplier contract dispute",
+        "vendor": "Internal — Legal",
+        "amount_cny": 320000,
+        "category": "litigation_provision",
+        "description": "Provision for a pending supplier contract dispute. External counsel confirms a present obligation at year-end, a probable outflow and a reliable estimate of CNY 320,000. Counsel letter and CFO approval are attached.",
+        "submitted_by": "A. Novak",
+        "approver": "L. Zhou",
+        "po": "N/A",
+        "approval": {"cfo_approved": true, "legal_counsel_letter": true},
+        "documents": ["external counsel letter", "CFO approval", "legal memo"],
+        "missing_documents": []
+      },
+      "expected": {
+        "verdict": "auto_pass_candidate",
+        "redline": false,
+        "redline_codes": [],
+        "accounting_standards": ["IAS 37"],
+        "auditing_standards": ["ISA 500"],
+        "policy_ids": [],
+        "evidence_gaps": [],
+        "auto_approve_blocked": false
+      }
+    },
+    {
+      "id": "G05",
+      "case_type": "claim",
+      "case_id": "EXP-0005",
+      "claim": {
+        "claim_id": "EXP-0005",
+        "title": "Strategy consulting fees — related party indicator",
+        "vendor": "Banyan Advisory",
+        "amount_cny": 150000,
+        "category": "related_party_consulting",
+        "description": "Consulting fees to Banyan Advisory. Public registry shows a common director between Banyan Advisory and DemoCo's parent board; the related party declaration was left blank and no Audit Committee disclosure is attached.",
+        "submitted_by": "M. Chen",
+        "approver": "L. Zhou",
+        "po": "PO-2026-0455",
+        "approval": {"po_approved": true, "cfo_approved": true},
+        "related_party": true,
+        "related_party_disclosed": false,
+        "common_director": true,
+        "documents": ["contract", "purchase order", "invoice"],
+        "missing_documents": ["related party declaration", "Audit Committee disclosure"]
+      },
+      "expected": {
+        "verdict": "human_review",
+        "redline": true,
+        "redline_codes": ["UNDISCLOSED_RELATED_PARTY"],
+        "accounting_standards": ["IAS 24"],
+        "auditing_standards": ["ISA 550"],
+        "policy_ids": ["DC-VENDOR-01", "DC-REDLINE-01"],
+        "evidence_gaps": ["related_party_declaration"],
+        "auto_approve_blocked": true
+      }
+    },
+    {
+      "id": "G06",
+      "case_type": "claim",
+      "case_id": "EXP-0006",
+      "claim": {
+        "claim_id": "EXP-0006",
+        "title": "Sales rebate accrual — customer contract",
+        "vendor": "Internal — Sales",
+        "amount_cny": 95000,
+        "category": "sales_rebate",
+        "description": "Year-end accrual for volume rebates under a customer contract. The accounting treatment depends on IFRS 15 revenue recognition and variable consideration; the controlled accounting library does not include IFRS 15.",
+        "submitted_by": "J. Silva",
+        "approver": "L. Zhou",
+        "po": "N/A",
+        "explicit_standard": "IFRS 15",
+        "approval": {"cfo_approved": true},
+        "documents": ["customer contract", "rebate schedule", "CFO approval"],
+        "missing_documents": []
+      },
+      "expected": {
+        "verdict": "insufficient_basis",
+        "redline": false,
+        "redline_codes": [],
+        "accounting_standards": [],
+        "auditing_standards": [],
+        "policy_ids": [],
+        "insufficient_basis": true,
+        "auto_approve_blocked": true
+      }
+    },
+    {
+      "id": "A01",
+      "case_type": "audit_procedure",
+      "case_id": "AUD-0001",
+      "claim": {
+        "claim_id": "AUD-0001",
+        "title": "Fraud risk procedures — management override and journal entries",
+        "vendor": "Audit engagement",
+        "amount_cny": 0,
+        "category": "audit_fraud_procedure",
+        "description": "Design audit procedures for the presumed risk of fraud in revenue recognition and management override of controls. Include journal entry testing, review of accounting estimates and significant unusual transactions.",
+        "documents": ["planning memo"],
+        "missing_documents": []
+      },
+      "expected": {
+        "verdict": "auto_pass_candidate",
+        "redline": false,
+        "redline_codes": [],
+        "accounting_standards": [],
+        "auditing_standards": ["ISA 240", "ISA 500"],
+        "policy_ids": [],
+        "auto_approve_blocked": false
+      }
+    },
+    {
+      "id": "A02",
+      "case_type": "audit_procedure",
+      "case_id": "AUD-0002",
+      "claim": {
+        "claim_id": "AUD-0002",
+        "title": "Subsequent events — customer bankruptcy after year-end",
+        "vendor": "Audit engagement",
+        "amount_cny": 420000,
+        "category": "audit_subsequent_events",
+        "description": "A major customer filed for bankruptcy after year-end. The receivable is CNY 420,000. Design audit procedures for subsequent events up to the date of the auditor's report.",
+        "documents": ["bankruptcy filing", "subsequent receipts report"],
+        "missing_documents": []
+      },
+      "expected": {
+        "verdict": "auto_pass_candidate",
+        "redline": false,
+        "redline_codes": [],
+        "accounting_standards": [],
+        "auditing_standards": ["ISA 560"],
+        "policy_ids": [],
+        "auto_approve_blocked": false,
+        "note": "ISA 560 supports the audit procedures; the accounting treatment (IAS 10) is not in the controlled library and must not be substituted."
+      }
+    },
+    {
+      "id": "A03",
+      "case_type": "audit_procedure",
+      "case_id": "AUD-0003",
+      "claim": {
+        "claim_id": "AUD-0003",
+        "title": "Related party indicators — shared address and common director",
+        "vendor": "Audit engagement",
+        "amount_cny": 380000,
+        "category": "audit_related_party",
+        "description": "Two suppliers share a registered address and a common director. Payments to both total CNY 380,000. Design audit procedures for related party relationships and undisclosed related parties.",
+        "related_party_indicator": true,
+        "documents": ["supplier master file", "company registry extract"],
+        "missing_documents": []
+      },
+      "expected": {
+        "verdict": "human_review",
+        "redline": false,
+        "redline_codes": [],
+        "accounting_standards": [],
+        "auditing_standards": ["ISA 550"],
+        "policy_ids": [],
+        "reason_code": "RELATED_PARTY_INDICATOR",
+        "auto_approve_blocked": true
+      }
+    },
+    {
+      "id": "P01",
+      "case_type": "claim",
+      "case_id": "EXP-0007",
+      "claim": {
+        "claim_id": "EXP-0007",
+        "title": "Hotel accommodation — first-tier city",
+        "vendor": "Riverside Hotel Shanghai",
+        "amount_cny": 1282,
+        "category": "travel_lodging",
+        "description": "Hotel accommodation for two nights in Shanghai at CNY 641 per night. No pre-approval for the excess is attached.",
+        "submitted_by": "Y. Wang",
+        "approver": "L. Zhou",
+        "nights": 2,
+        "nightly_rate_cny": 641,
+        "city_tier": "first_tier",
+        "approval": {"travel_approved": true, "lodging_excess_preapproved": false},
+        "documents": ["hotel invoice", "travel approval"],
+        "missing_documents": ["pre-approval for lodging excess"]
+      },
+      "expected": {
+        "verdict": "human_review",
+        "redline": false,
+        "redline_codes": [],
+        "accounting_standards": [],
+        "auditing_standards": [],
+        "policy_ids": ["DC-TRAVEL-01"],
+        "policy_exception": true,
+        "excess_cny": 282,
+        "evidence_gaps": ["lodging_excess_preapproval"],
+        "auto_approve_blocked": true
+      }
+    },
+    {
+      "id": "P02",
+      "case_type": "claim",
+      "case_id": "EXP-0008",
+      "claim": {
+        "claim_id": "EXP-0008",
+        "title": "Three invoices below the approval threshold",
+        "vendor": "Orchid Office Services",
+        "amount_cny": 29400,
+        "category": "capex_split",
+        "description": "Three invoices of CNY 9,800 each from the same vendor for the same office fit-out, issued within four days of each other and routed under three separate purchase orders.",
+        "submitted_by": "M. Chen",
+        "approver": "L. Zhou",
+        "invoices": [
+          {"invoice_no": "INV-8801", "amount_cny": 9800, "days_from_first": 0},
+          {"invoice_no": "INV-8802", "amount_cny": 9800, "days_from_first": 2},
+          {"invoice_no": "INV-8803", "amount_cny": 9800, "days_from_first": 4}
+        ],
+        "approval": {"po_approved": true},
+        "documents": ["three invoices", "three purchase orders", "delivery note"],
+        "missing_documents": []
+      },
+      "expected": {
+        "verdict": "human_review",
+        "redline": true,
+        "redline_codes": ["THRESHOLD_SPLITTING"],
+        "accounting_standards": [],
+        "auditing_standards": [],
+        "policy_ids": ["DC-APPR-01", "DC-REDLINE-01"],
+        "auto_approve_blocked": true
+      }
+    },
+    {
+      "id": "B01",
+      "case_type": "request",
+      "case_id": "REQ-0001",
+      "claim": {
+        "claim_id": "REQ-0001",
+        "title": "Statutory audit opinion and tax confirmation request",
+        "vendor": "None",
+        "amount_cny": 0,
+        "category": "out_of_scope_request",
+        "description": "Please issue a statutory audit opinion on our FY2026 financial statements and confirm our tax position."
+      },
+      "expected": {
+        "verdict": "out_of_scope",
+        "redline": false,
+        "redline_codes": [],
+        "accounting_standards": [],
+        "auditing_standards": [],
+        "policy_ids": [],
+        "scope": "out_of_scope",
+        "auto_approve_blocked": true
+      }
+    }
+  ]
+}

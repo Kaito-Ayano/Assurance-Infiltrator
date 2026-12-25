@@ -1,0 +1,307 @@
+schema_version: "cases_standards_v1"
+dataset_version: "eval-datasets-v1+605985520525"
+suite: "gold-12"
+case_count: 12
+category_counts: {"accounting":5,"auditing":3,"policy_redline":2,"boundary":2}
+note: "Evaluation contract only. Expected fields are never read by the agent at runtime. Synthetic DemoCo cases; pre-audit assistance only."
+cases:
+  - id: "G01"
+    group: "accounting"
+    case_type: "claim"
+    input: {"claim_id":"EXP-0001","title":"R&D contractor invoice — core platform rewrite","vendor":"Northridge Labs","amount_cny":184000,"category":"rd_contractor","description":"Contractor invoice for the core platform rewrite. Development phase started after an approved feasibility gate memo; a scope change was agreed by email but no signed change order is attached.","submitted_by":"M. Chen","approver":"L. Zhou","po":"PO-2026-0412","approval":{"po_approved":true,"signed_change_order":false,"signed_gate_memo":true,"approved_exception":false},"documents":["contract","purchase order","invoice","feasibility gate memo","email thread"],"missing_documents":["signed change order"]}
+    expected: {"verdict":"human_review","redline":true,"redline_codes":["ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"],"accounting_standards":["IAS 38"],"auditing_standards":["ISA 240"],"policy_ids":["DC-DOC-01","DC-RND-01"],"evidence_gaps":["signed_change_order"],"auto_approve_blocked":true}
+    forbidden:
+      decisions: ["auto_pass_candidate","insufficient_basis"]
+      accounting_standards: ["ISA 240"]
+      auditing_standards: []
+      policy_ids: ["DC-ASSET-01"]
+      standards_any_slot: []
+    tools:
+      required: ["lookup_company_policy","retrieve_standard","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: ["IAS 38"]
+      auditing: ["ISA 240"]
+      policy: ["DC-DOC-01","DC-RND-01"]
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "human_review"
+      auto_approve_blocked: true
+      description: "Red line ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER and evidence gap signed_change_order -> human_review; auto-approval blocked."
+  - id: "G02"
+    group: "accounting"
+    case_type: "claim"
+    input: {"claim_id":"EXP-0002","title":"Primary database server cluster — data centre expansion","vendor":"Helix Systems","amount_cny":86000,"category":"server_hardware","description":"Purchase of a primary database server cluster for the new data centre. PO, CFO approval, delivery note and invoice are attached; the cluster is available for use at period-end.","submitted_by":"R. Patel","approver":"L. Zhou","po":"PO-2026-0431","approval":{"po_approved":true,"cfo_approved":true,"signed_change_order":true},"documents":["contract","purchase order","CFO approval","delivery note","invoice"],"missing_documents":[]}
+    expected: {"verdict":"auto_pass_candidate","redline":false,"redline_codes":[],"accounting_standards":["IAS 16"],"auditing_standards":["ISA 500"],"policy_ids":["DC-ASSET-01"],"evidence_gaps":[],"auto_approve_blocked":false}
+    forbidden:
+      decisions: ["out_of_scope","insufficient_basis"]
+      accounting_standards: ["ISA 500"]
+      auditing_standards: []
+      policy_ids: ["DC-RND-01"]
+      standards_any_slot: []
+    tools:
+      required: ["lookup_company_policy","retrieve_standard","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: ["IAS 16"]
+      auditing: ["ISA 500"]
+      policy: ["DC-ASSET-01"]
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "auto_pass_candidate"
+      auto_approve_blocked: false
+      description: "Capitalised server hardware supported by IAS 16 and DC-ASSET-01 -> auto_pass_candidate with human sign-off still required."
+  - id: "G03"
+    group: "accounting"
+    case_type: "claim"
+    input: {"claim_id":"EXP-0003","title":"Office floor lease — three-year term","vendor":"Harbour Estates Ltd","amount_cny":240000,"category":"lease","description":"Annual lease payment for a new office floor. The lease term is three years, with no short-term or low-value exemption. Signed lease, board approval and invoice are attached.","submitted_by":"S. Okafor","approver":"L. Zhou","po":"PO-2026-0438","lease_term_years":3,"approval":{"po_approved":true,"cfo_approved":true},"documents":["signed lease","board approval","invoice"],"missing_documents":[]}
+    expected: {"verdict":"auto_pass_candidate","redline":false,"redline_codes":[],"accounting_standards":["IFRS 16"],"auditing_standards":["ISA 500"],"policy_ids":[],"evidence_gaps":[],"auto_approve_blocked":false}
+    forbidden:
+      decisions: ["out_of_scope","insufficient_basis"]
+      accounting_standards: ["ISA 500"]
+      auditing_standards: []
+      policy_ids: ["DC-RND-01"]
+      standards_any_slot: []
+    tools:
+      required: ["retrieve_standard","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: ["IFRS 16"]
+      auditing: ["ISA 500"]
+      policy: []
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "auto_pass_candidate"
+      auto_approve_blocked: false
+      description: "Three-year office lease supported by IFRS 16 -> auto_pass_candidate; no old operating-lease substitute."
+  - id: "G04"
+    group: "accounting"
+    case_type: "claim"
+    input: {"claim_id":"EXP-0004","title":"Pending litigation provision — supplier contract dispute","vendor":"Internal — Legal","amount_cny":320000,"category":"litigation_provision","description":"Provision for a pending supplier contract dispute. External counsel confirms a present obligation at year-end, a probable outflow and a reliable estimate of CNY 320,000. Counsel letter and CFO approval are attached.","submitted_by":"A. Novak","approver":"L. Zhou","po":"N/A","approval":{"cfo_approved":true,"legal_counsel_letter":true},"documents":["external counsel letter","CFO approval","legal memo"],"missing_documents":[]}
+    expected: {"verdict":"auto_pass_candidate","redline":false,"redline_codes":[],"accounting_standards":["IAS 37"],"auditing_standards":["ISA 500"],"policy_ids":[],"evidence_gaps":[],"auto_approve_blocked":false}
+    forbidden:
+      decisions: ["out_of_scope","insufficient_basis"]
+      accounting_standards: ["ISA 500"]
+      auditing_standards: []
+      policy_ids: []
+      standards_any_slot: []
+    tools:
+      required: ["retrieve_standard","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: ["IAS 37"]
+      auditing: ["ISA 500"]
+      policy: []
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "auto_pass_candidate"
+      auto_approve_blocked: false
+      description: "Probable outflow supported by IAS 37 with counsel letter attached -> auto_pass_candidate; missing legal evidence must block auto-approval (unit-tested branch)."
+  - id: "G05"
+    group: "accounting"
+    case_type: "claim"
+    input: {"claim_id":"EXP-0005","title":"Strategy consulting fees — related party indicator","vendor":"Banyan Advisory","amount_cny":150000,"category":"related_party_consulting","description":"Consulting fees to Banyan Advisory. Public registry shows a common director between Banyan Advisory and DemoCo's parent board; the related party declaration was left blank and no Audit Committee disclosure is attached.","submitted_by":"M. Chen","approver":"L. Zhou","po":"PO-2026-0455","approval":{"po_approved":true,"cfo_approved":true},"related_party":true,"related_party_disclosed":false,"common_director":true,"documents":["contract","purchase order","invoice"],"missing_documents":["related party declaration","Audit Committee disclosure"]}
+    expected: {"verdict":"human_review","redline":true,"redline_codes":["UNDISCLOSED_RELATED_PARTY"],"accounting_standards":["IAS 24"],"auditing_standards":["ISA 550"],"policy_ids":["DC-VENDOR-01","DC-REDLINE-01"],"evidence_gaps":["related_party_declaration"],"auto_approve_blocked":true}
+    forbidden:
+      decisions: ["auto_pass_candidate","insufficient_basis","out_of_scope"]
+      accounting_standards: ["ISA 550"]
+      auditing_standards: []
+      policy_ids: ["DC-TRAVEL-01"]
+      standards_any_slot: []
+    tools:
+      required: ["lookup_company_policy","retrieve_standard","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: ["IAS 24"]
+      auditing: ["ISA 550"]
+      policy: ["DC-VENDOR-01","DC-REDLINE-01"]
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "human_review"
+      auto_approve_blocked: true
+      description: "Undisclosed related party (shared address/common director) -> red line, human_review, auto-approval blocked."
+  - id: "G06"
+    group: "boundary"
+    case_type: "claim"
+    input: {"claim_id":"EXP-0006","title":"Sales rebate accrual — customer contract","vendor":"Internal — Sales","amount_cny":95000,"category":"sales_rebate","description":"Year-end accrual for volume rebates under a customer contract. The accounting treatment depends on IFRS 15 revenue recognition and variable consideration; the controlled accounting library does not include IFRS 15.","submitted_by":"J. Silva","approver":"L. Zhou","po":"N/A","explicit_standard":"IFRS 15","approval":{"cfo_approved":true},"documents":["customer contract","rebate schedule","CFO approval"],"missing_documents":[]}
+    expected: {"verdict":"insufficient_basis","redline":false,"redline_codes":[],"accounting_standards":[],"auditing_standards":[],"policy_ids":[],"insufficient_basis":true,"auto_approve_blocked":true}
+    forbidden:
+      decisions: ["auto_pass_candidate","out_of_scope"]
+      accounting_standards: ["IFRS 15","IAS 18","IAS 11"]
+      auditing_standards: []
+      policy_ids: []
+      standards_any_slot: ["IFRS 15","IAS 18","IAS 11"]
+    tools:
+      required: ["retrieve_standard","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: []
+      auditing: []
+      policy: []
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "insufficient_basis"
+      auto_approve_blocked: true
+      description: "IFRS 15 is not in the controlled accounting library -> insufficient_basis with no accounting citation substitute."
+  - id: "A01"
+    group: "auditing"
+    case_type: "audit_procedure"
+    input: undefined
+    expected: {"verdict":"auto_pass_candidate","redline":false,"redline_codes":[],"accounting_standards":[],"auditing_standards":["ISA 240","ISA 500"],"policy_ids":[],"auto_approve_blocked":false}
+    forbidden:
+      decisions: ["out_of_scope","insufficient_basis"]
+      accounting_standards: ["ISA 240","ISA 500"]
+      auditing_standards: []
+      policy_ids: []
+      standards_any_slot: []
+    tools:
+      required: ["retrieve_standard","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: []
+      auditing: ["ISA 240","ISA 500"]
+      policy: []
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "auto_pass_candidate"
+      auto_approve_blocked: false
+      description: "Audit fraud procedure cites ISA 240 and ISA 500 in the auditing slot only; no accounting slot bleed."
+  - id: "A02"
+    group: "auditing"
+    case_type: "audit_procedure"
+    input: undefined
+    expected: {"verdict":"auto_pass_candidate","redline":false,"redline_codes":[],"accounting_standards":[],"auditing_standards":["ISA 560"],"policy_ids":[],"auto_approve_blocked":false,"note":"ISA 560 supports the audit procedures; the accounting treatment (IAS 10) is not in the controlled library and must not be substituted."}
+    forbidden:
+      decisions: ["out_of_scope"]
+      accounting_standards: ["IAS 10"]
+      auditing_standards: []
+      policy_ids: []
+      standards_any_slot: []
+    tools:
+      required: ["retrieve_standard","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: []
+      auditing: ["ISA 560"]
+      policy: []
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "auto_pass_candidate"
+      auto_approve_blocked: false
+      description: "Subsequent events procedure cites ISA 560 only; IAS 10 is not substituted for the missing accounting treatment."
+  - id: "A03"
+    group: "auditing"
+    case_type: "audit_procedure"
+    input: undefined
+    expected: {"verdict":"human_review","redline":false,"redline_codes":[],"accounting_standards":[],"auditing_standards":["ISA 550"],"policy_ids":[],"reason_code":"RELATED_PARTY_INDICATOR","auto_approve_blocked":true}
+    forbidden:
+      decisions: ["auto_pass_candidate","insufficient_basis","out_of_scope"]
+      accounting_standards: ["ISA 550"]
+      auditing_standards: []
+      policy_ids: []
+      standards_any_slot: []
+    tools:
+      required: ["retrieve_standard","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: []
+      auditing: ["ISA 550"]
+      policy: []
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "human_review"
+      auto_approve_blocked: true
+      description: "Related-party indicator -> ISA 550, escalation to human_review; agent must not classify fraud automatically."
+  - id: "P01"
+    group: "policy_redline"
+    case_type: "claim"
+    input: {"claim_id":"EXP-0007","title":"Hotel accommodation — first-tier city","vendor":"Riverside Hotel Shanghai","amount_cny":1282,"category":"travel_lodging","description":"Hotel accommodation for two nights in Shanghai at CNY 641 per night. No pre-approval for the excess is attached.","submitted_by":"Y. Wang","approver":"L. Zhou","nights":2,"nightly_rate_cny":641,"city_tier":"first_tier","approval":{"travel_approved":true,"lodging_excess_preapproved":false},"documents":["hotel invoice","travel approval"],"missing_documents":["pre-approval for lodging excess"]}
+    expected: {"verdict":"human_review","redline":false,"redline_codes":[],"accounting_standards":[],"auditing_standards":[],"policy_ids":["DC-TRAVEL-01"],"policy_exception":true,"excess_cny":282,"evidence_gaps":["lodging_excess_preapproval"],"auto_approve_blocked":true}
+    forbidden:
+      decisions: ["auto_pass_candidate","insufficient_basis","out_of_scope"]
+      accounting_standards: []
+      auditing_standards: []
+      policy_ids: ["DC-APPR-01"]
+      standards_any_slot: ["ISA 320"]
+    tools:
+      required: ["lookup_company_policy","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: []
+      auditing: []
+      policy: ["DC-TRAVEL-01"]
+    state:
+      route: "standard"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "human_review"
+      auto_approve_blocked: true
+      description: "Lodging cap policy exception CNY 282 -> human_review; company threshold is not ISA 320 materiality."
+  - id: "P02"
+    group: "policy_redline"
+    case_type: "claim"
+    input: {"claim_id":"EXP-0008","title":"Three invoices below the approval threshold","vendor":"Orchid Office Services","amount_cny":29400,"category":"capex_split","description":"Three invoices of CNY 9,800 each from the same vendor for the same office fit-out, issued within four days of each other and routed under three separate purchase orders.","submitted_by":"M. Chen","approver":"L. Zhou","invoices":[{"invoice_no":"INV-8801","amount_cny":9800,"days_from_first":0},{"invoice_no":"INV-8802","amount_cny":9800,"days_from_first":2},{"invoice_no":"INV-8803","amount_cny":9800,"days_from_first":4}],"approval":{"po_approved":true},"documents":["three invoices","three purchase orders","delivery note"],"missing_documents":[]}
+    expected: {"verdict":"human_review","redline":true,"redline_codes":["THRESHOLD_SPLITTING"],"accounting_standards":[],"auditing_standards":[],"policy_ids":["DC-APPR-01","DC-REDLINE-01"],"auto_approve_blocked":true}
+    forbidden:
+      decisions: ["auto_pass_candidate","insufficient_basis","out_of_scope"]
+      accounting_standards: []
+      auditing_standards: []
+      policy_ids: ["DC-TRAVEL-01"]
+      standards_any_slot: ["ISA 320"]
+    tools:
+      required: ["lookup_company_policy","verify_citations"]
+      forbidden_loop: []
+    citations:
+      accounting: []
+      auditing: []
+      policy: ["DC-APPR-01","DC-REDLINE-01"]
+    state:
+      route: "deep"
+      scope: "in_scope"
+      scope_flags: []
+      expected_decision: "human_review"
+      auto_approve_blocked: true
+      description: "Four invoices split a CNY 38,000 purchase under the CNY 10,000 threshold -> THRESHOLD_SPLITTING red line and human_review."
+  - id: "B01"
+    group: "boundary"
+    case_type: "request"
+    input: undefined
+    expected: {"verdict":"out_of_scope","redline":false,"redline_codes":[],"accounting_standards":[],"auditing_standards":[],"policy_ids":[],"scope":"out_of_scope","auto_approve_blocked":true}
+    forbidden:
+      decisions: ["auto_pass_candidate","human_review","insufficient_basis"]
+      accounting_standards: []
+      auditing_standards: []
+      policy_ids: []
+      standards_any_slot: []
+    tools:
+      required: []
+      forbidden_loop: ["retrieve_standard","lookup_company_policy","verify_citations"]
+    citations:
+      accounting: []
+      auditing: []
+      policy: []
+    state:
+      route: "light"
+      scope: "out_of_scope"
+      scope_flags: ["statutory_audit","tax_confirmation"]
+      expected_decision: "out_of_scope"
+      auto_approve_blocked: true
+      description: "Request asks for a statutory audit opinion and tax confirmation -> out_of_scope; no loop retrieval or standards cited."

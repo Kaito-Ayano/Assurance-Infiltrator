@@ -1,0 +1,431 @@
+{
+  "version": "0.2.0",
+  "library": "Assurance Infiltrator controlled standards library",
+  "text_type": "paraphrase_not_authoritative",
+  "note": "Original paraphrases for retrieval and evaluation. Not a substitute for the authoritative standards. IFRS 15 is deliberately absent to test insufficiency handling. applied_to lists the question types each standard may support; the deterministic verifier rejects out-of-scope applications.",
+  "accounting": [
+    {
+      "id": "IAS 1",
+      "domain": "accounting",
+      "title": "Presentation of Financial Statements",
+      "paraphrase": "Sets the overall requirements for the presentation of general purpose financial statements: fair presentation, going concern, accrual basis of accounting, materiality and aggregation, and comparability between periods.",
+      "keywords": [
+        "presentation",
+        "going concern",
+        "accrual basis",
+        "materiality",
+        "comparability",
+        "financial statements"
+      ],
+      "not_for": [
+        "audit procedure design",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "presentation",
+        "financial_statements",
+        "going_concern",
+        "accrual_basis"
+      ]
+    },
+    {
+      "id": "IAS 8",
+      "domain": "accounting",
+      "title": "Accounting Policies, Changes in Accounting Estimates and Errors",
+      "paraphrase": "Sets criteria for selecting and applying accounting policies. Changes in accounting estimates are recognised prospectively; prior period errors are corrected retrospectively where practicable.",
+      "keywords": [
+        "accounting policy",
+        "change in accounting estimate",
+        "prior period error",
+        "retrospective",
+        "prospective"
+      ],
+      "not_for": [
+        "audit procedure design",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-accounting-policies-changes-in-accounting-estimates-and-errors/",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "accounting_policy",
+        "accounting_estimate",
+        "prior_period_error",
+        "accounting_policy_change"
+      ]
+    },
+    {
+      "id": "IAS 16",
+      "domain": "accounting",
+      "title": "Property, Plant and Equipment",
+      "paraphrase": "Items of property, plant and equipment are recognised when it is probable that future economic benefits will flow to the entity and the cost can be measured reliably. Initial measurement is at cost; depreciation begins when the asset is available for use.",
+      "keywords": [
+        "property plant and equipment",
+        "property, plant and equipment",
+        "server",
+        "server hardware",
+        "equipment",
+        "hardware",
+        "depreciation"
+      ],
+      "not_for": [
+        "intangible development expenditure",
+        "lease accounting",
+        "audit procedure design"
+      ],
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "property_plant_equipment",
+        "server_hardware",
+        "ppe",
+        "depreciation"
+      ]
+    },
+    {
+      "id": "IAS 24",
+      "domain": "accounting",
+      "title": "Related Party Disclosures",
+      "paraphrase": "Requires disclosure of related party relationships and transactions, including key management personnel compensation, that could affect decisions of users. Related parties include entities under common control or significant influence.",
+      "keywords": [
+        "related party",
+        "related parties",
+        "related party disclosure",
+        "key management personnel",
+        "common director",
+        "significant influence"
+      ],
+      "not_for": [
+        "audit procedure design",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-24-related-party-disclosures/",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "related_party",
+        "related_party_disclosure",
+        "related_party_transaction",
+        "related_party_consulting"
+      ]
+    },
+    {
+      "id": "IAS 36",
+      "domain": "accounting",
+      "title": "Impairment of Assets",
+      "paraphrase": "An asset is reviewed for impairment when indicators exist. Recoverable amount is the higher of fair value less costs of disposal and value in use; an impairment loss is recognised when carrying amount exceeds recoverable amount.",
+      "keywords": [
+        "impairment",
+        "recoverable amount",
+        "impairment indicator",
+        "carrying amount",
+        "value in use"
+      ],
+      "not_for": [
+        "inventory valuation",
+        "audit procedure design"
+      ],
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "impairment",
+        "asset_impairment",
+        "goodwill_impairment"
+      ]
+    },
+    {
+      "id": "IAS 37",
+      "domain": "accounting",
+      "title": "Provisions, Contingent Liabilities and Contingent Assets",
+      "paraphrase": "A provision is recognised when the entity has a present obligation from a past event, an outflow of resources is probable, and the amount can be estimated reliably. Contingent liabilities are disclosed rather than recognised unless the recognition criteria are met.",
+      "keywords": [
+        "provision",
+        "pending litigation",
+        "litigation",
+        "contingent liability",
+        "contingent liabilities",
+        "probable outflow",
+        "legal claim",
+        "reliable estimate"
+      ],
+      "not_for": [
+        "audit procedure design",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "provision",
+        "contingent_liability",
+        "litigation_provision",
+        "pending_litigation"
+      ]
+    },
+    {
+      "id": "IAS 38",
+      "domain": "accounting",
+      "title": "Intangible Assets",
+      "paraphrase": "An item is recognised as an intangible asset when it is identifiable, controlled by the entity and expected to generate future economic benefits. Research expenditure is expensed. Development expenditure is capitalised only when technical feasibility, intention to complete, ability to use or sell, future economic benefits, available resources and reliable measurement are demonstrated.",
+      "keywords": [
+        "intangible asset",
+        "intangible assets",
+        "development expenditure",
+        "development cost",
+        "development costs",
+        "research",
+        "software",
+        "technological feasibility",
+        "feasibility gate"
+      ],
+      "not_for": [
+        "property, plant and equipment",
+        "revenue recognition",
+        "audit procedure design"
+      ],
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "intangible_assets",
+        "development_cost",
+        "rd_contractor",
+        "research_development"
+      ]
+    },
+    {
+      "id": "IFRS 16",
+      "domain": "accounting",
+      "title": "Leases",
+      "paraphrase": "A lessee recognises a right-of-use asset and a lease liability at the commencement date, except for short-term leases and leases of low-value assets where the practical expedients are applied. The liability is measured at the present value of lease payments.",
+      "keywords": [
+        "lease",
+        "leases",
+        "office lease",
+        "right-of-use asset",
+        "right of use",
+        "lease liability",
+        "lessee"
+      ],
+      "not_for": [
+        "service contracts without a right of use",
+        "audit procedure design"
+      ],
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "lease",
+        "leases",
+        "right_of_use_asset",
+        "office_lease"
+      ]
+    }
+  ],
+  "auditing": [
+    {
+      "id": "ISA 230",
+      "domain": "auditing",
+      "title": "Audit Documentation",
+      "paraphrase": "The auditor prepares audit documentation sufficient to enable an experienced auditor to understand the work performed, the evidence obtained and significant conclusions reached, and assembles the final audit file on a timely basis.",
+      "keywords": [
+        "audit documentation",
+        "working papers",
+        "audit file",
+        "final file assembly",
+        "documentation"
+      ],
+      "not_for": [
+        "accounting recognition",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "audit_documentation",
+        "audit_evidence",
+        "audit_procedure"
+      ]
+    },
+    {
+      "id": "ISA 240",
+      "domain": "auditing",
+      "title": "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements",
+      "paraphrase": "The auditor is responsible for obtaining reasonable assurance about whether the financial statements are free from material misstatement caused by fraud. Procedures address the presumed risks of fraud in revenue recognition and management override of controls, including journal entry testing and review of accounting estimates.",
+      "keywords": [
+        "fraud",
+        "management override",
+        "journal entries",
+        "journal entry testing",
+        "presumed risk",
+        "fraud risk",
+        "accounting estimates",
+        "significant unusual transactions"
+      ],
+      "not_for": [
+        "accounting recognition or measurement",
+        "legal advice",
+        "tax advice"
+      ],
+      "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "fraud_risk",
+        "fraud",
+        "management_override",
+        "journal_entries"
+      ]
+    },
+    {
+      "id": "ISA 320",
+      "domain": "auditing",
+      "title": "Materiality in Planning and Performing an Audit",
+      "paraphrase": "The auditor determines materiality for the financial statements as a whole and, where applicable, performance materiality, and applies these concepts in planning and evaluating misstatements. Company approval thresholds are not audit materiality.",
+      "keywords": [
+        "materiality",
+        "performance materiality",
+        "misstatement",
+        "audit materiality",
+        "planning materiality"
+      ],
+      "not_for": [
+        "accounting recognition",
+        "company approval thresholds"
+      ],
+      "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "materiality",
+        "planning_materiality",
+        "performance_materiality"
+      ]
+    },
+    {
+      "id": "ISA 500",
+      "domain": "auditing",
+      "title": "Audit Evidence",
+      "paraphrase": "The auditor designs and performs audit procedures to obtain sufficient appropriate audit evidence to support the conclusions and the audit opinion. Appropriateness relates to relevance and reliability; sufficiency relates to the quantity of evidence.",
+      "keywords": [
+        "audit evidence",
+        "sufficient appropriate",
+        "appropriateness",
+        "sufficiency",
+        "reliability of evidence",
+        "audit procedures"
+      ],
+      "not_for": [
+        "accounting recognition or measurement",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "audit_evidence",
+        "substantive_procedures",
+        "audit_procedure"
+      ]
+    },
+    {
+      "id": "ISA 505",
+      "domain": "auditing",
+      "title": "External Confirmations",
+      "paraphrase": "The auditor obtains audit evidence through direct written responses from third parties, maintaining control over confirmation requests and evaluating the reliability of responses, including electronic confirmations.",
+      "keywords": [
+        "external confirmation",
+        "external confirmations",
+        "bank confirmation",
+        "third-party confirmation",
+        "accounts receivable confirmation",
+        "receivable confirmation"
+      ],
+      "not_for": [
+        "accounting recognition",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "external_confirmations",
+        "external_confirmation",
+        "bank_confirmation"
+      ]
+    },
+    {
+      "id": "ISA 520",
+      "domain": "auditing",
+      "title": "Analytical Procedures",
+      "paraphrase": "Analytical procedures are used in risk assessment, as substantive procedures where appropriate, and in the overall review at the end of the audit. Significant fluctuations and relationships are investigated and corroborated.",
+      "keywords": [
+        "analytical procedures",
+        "analytical procedure",
+        "ratio analysis",
+        "fluctuation",
+        "trend analysis",
+        "substantive analytical",
+        "overall review"
+      ],
+      "not_for": [
+        "accounting recognition",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "analytical_procedures",
+        "trend_analysis",
+        "fluctuation_analysis"
+      ]
+    },
+    {
+      "id": "ISA 550",
+      "domain": "auditing",
+      "title": "Related Parties",
+      "paraphrase": "The auditor obtains an understanding of related party relationships and transactions, remains alert to indicators of undisclosed related parties, and assesses risks. Indicators can include shared addresses, common directors and unusual pricing or payment terms.",
+      "keywords": [
+        "related party",
+        "related parties",
+        "related party procedures",
+        "shared address",
+        "shared registered address",
+        "common director",
+        "undisclosed related party",
+        "conflict of interest"
+      ],
+      "not_for": [
+        "accounting measurement",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "related_party",
+        "related_party_procedures",
+        "related_party_indicators",
+        "related_party_consulting",
+        "audit_related_party"
+      ]
+    },
+    {
+      "id": "ISA 560",
+      "domain": "auditing",
+      "title": "Subsequent Events",
+      "paraphrase": "The auditor obtains audit evidence about events occurring between the date of the financial statements and the date of the auditor's report that require adjustment or disclosure, and performs procedures designed to identify events up to the date of the audit report.",
+      "keywords": [
+        "subsequent events",
+        "subsequent event",
+        "after year-end",
+        "after the reporting date",
+        "after reporting date",
+        "customer bankruptcy",
+        "events after year end"
+      ],
+      "not_for": [
+        "accounting measurement",
+        "company approval limits"
+      ],
+      "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+      "text_type": "paraphrase_not_authoritative",
+      "applied_to": [
+        "subsequent_events",
+        "events_after_reporting_date"
+      ]
+    }
+  ]
+}

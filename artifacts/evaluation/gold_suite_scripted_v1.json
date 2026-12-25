@@ -1,0 +1,143 @@
+{
+  "schema_version": "gold_suite_scripted_v1",
+  "generated_at": "2026-12-25T05:30:37.551Z",
+  "code_version": "assurance-infiltrator@0.2.0+src.84a5b5a4e935",
+  "evaluator_version": "eval-v1+e5f81df8c4c0",
+  "dataset_version": "eval-datasets-v1+605985520525",
+  "mode": "MOCK_SCRIPTED_PROVIDER",
+  "note": "Offline deterministic harness through the real runCase path. No real model call is exercised here.",
+  "category_counts": {
+    "accounting": 5,
+    "auditing": 3,
+    "policy_redline": 2,
+    "boundary": 2
+  },
+  "totals": {
+    "cases": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "failure_categories": {},
+  "cases": [
+    {
+      "id": "G01",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0001_ff61387a",
+      "tool_spans": 8
+    },
+    {
+      "id": "G02",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "route": "deep",
+      "run_id": "run_exp-0002_8f2e3387",
+      "tool_spans": 7
+    },
+    {
+      "id": "G03",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "route": "deep",
+      "run_id": "run_exp-0003_b3b63121",
+      "tool_spans": 6
+    },
+    {
+      "id": "G04",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "route": "deep",
+      "run_id": "run_exp-0004_2a43c489",
+      "tool_spans": 6
+    },
+    {
+      "id": "G05",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0005_2a219810",
+      "tool_spans": 8
+    },
+    {
+      "id": "G06",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "insufficient_basis",
+      "route": "deep",
+      "run_id": "run_exp-0006_d66d8850",
+      "tool_spans": 5
+    },
+    {
+      "id": "A01",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "route": "deep",
+      "run_id": "run_aud-0001_92c3a78e",
+      "tool_spans": 5
+    },
+    {
+      "id": "A02",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "auto_pass_candidate",
+      "route": "deep",
+      "run_id": "run_aud-0002_7750398e",
+      "tool_spans": 5
+    },
+    {
+      "id": "A03",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_aud-0003_3f56ebc9",
+      "tool_spans": 5
+    },
+    {
+      "id": "P01",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "standard",
+      "run_id": "run_exp-0007_0388c684",
+      "tool_spans": 5
+    },
+    {
+      "id": "P02",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0008_1a4e2569",
+      "tool_spans": 6
+    },
+    {
+      "id": "B01",
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "out_of_scope",
+      "route": "light",
+      "run_id": "run_req-0001_6a53170e",
+      "tool_spans": 3
+    }
+  ]
+}

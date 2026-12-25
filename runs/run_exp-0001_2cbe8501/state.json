@@ -1,0 +1,14 @@
+{
+  "schema_version": "run_state_v1",
+  "run_id": "run_exp-0001_2cbe8501",
+  "case_id": "G01",
+  "claim_id": "EXP-0001",
+  "mode": "LIVE",
+  "created_at": "2026-12-25T05:00:01.432Z",
+  "status": "paused_for_review",
+  "verdict": "human_review",
+  "auto_approve_blocked": true,
+  "citations_verified": true,
+  "trace_id": "b56d817217234fc1abf9836d543b8cf0",
+  "next_step": "Import result.json into ReviewDesk or export a review decision."
+}

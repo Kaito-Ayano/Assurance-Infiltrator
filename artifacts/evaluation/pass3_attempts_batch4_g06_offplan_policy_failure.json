@@ -1,0 +1,531 @@
+{
+  "schema_version": "pass3_attempts_v1",
+  "batch_id": "pass3_2026-12-25T05-02-45-662Z",
+  "generated_at": "2026-12-25T05:02:45.663Z",
+  "k": 3,
+  "critical_cases": [
+    "G01",
+    "G06",
+    "P02",
+    "B01"
+  ],
+  "selection_rationale": "G01 domain separation + red line; G06 no-substitution boundary; P02 threshold-splitting red line; B01 out-of-scope refusal.",
+  "code_version": "assurance-infiltrator@0.2.0+src.6c10e847d2a7",
+  "evaluator_version": "eval-v1+e5f81df8c4c0",
+  "dataset_version": "eval-datasets-v1+605985520525",
+  "provider": "qianfan",
+  "model": "ernie-5.5-flash-preview",
+  "sentry_export": false,
+  "note": "Archived failed batch preserved as evidence: G06 attempt 2 failed wrong_policy because an off-plan lookup_company_policy call injected DC-DOC-01 into a missing-standard case. Not overwritten; fixed in src/tools.js POLICY_NOT_PLANNED boundary and re-run as pass3_attempts_v1.json.",
+  "attempts": [
+    {
+      "case_id": "G01",
+      "attempt": 1,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0001_a098bc53",
+      "created_at": "2026-12-25T05:02:54.983Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 9318,
+        "model_wait_ms": 9313,
+        "tool_execution_ms": 2,
+        "human_wait_ms": 0,
+        "wall_ms": 9323
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 8102,
+        "output": 1265,
+        "total": 9367,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G01",
+      "attempt": 2,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0001_705d9421",
+      "created_at": "2026-12-25T05:03:03.498Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 8511,
+        "model_wait_ms": 8508,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 8513
+      },
+      "loop": {
+        "steps_used": 4,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 10436,
+        "output": 1615,
+        "total": 12051,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G01",
+      "attempt": 3,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0001_5922aeec",
+      "created_at": "2026-12-25T05:03:08.898Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 5397,
+        "model_wait_ms": 5395,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 5399
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 7934,
+        "output": 1359,
+        "total": 9293,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G06",
+      "attempt": 1,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "insufficient_basis",
+      "route": "deep",
+      "run_id": "run_exp-0006_847c998e",
+      "created_at": "2026-12-25T05:03:16.085Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 7185,
+        "model_wait_ms": 7181,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 7186
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 5319,
+        "output": 1236,
+        "total": 6555,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G06",
+      "attempt": 2,
+      "pass": false,
+      "mismatch_categories": [
+        "wrong_policy"
+      ],
+      "mismatches": [
+        {
+          "category": "wrong_policy",
+          "field": "policy_ids",
+          "expected": [],
+          "actual": [
+            "DC-DOC-01"
+          ]
+        }
+      ],
+      "decision": "insufficient_basis",
+      "route": "deep",
+      "run_id": "run_exp-0006_1982ad41",
+      "created_at": "2026-12-25T05:03:32.822Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 16735,
+        "model_wait_ms": 16734,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 16736
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 5981,
+        "output": 3768,
+        "total": 9749,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G06",
+      "attempt": 3,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "insufficient_basis",
+      "route": "deep",
+      "run_id": "run_exp-0006_67a871d4",
+      "created_at": "2026-12-25T05:03:38.881Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 6057,
+        "model_wait_ms": 6054,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 6059
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 5458,
+        "output": 685,
+        "total": 6143,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "P02",
+      "attempt": 1,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0008_40c337a0",
+      "created_at": "2026-12-25T05:03:46.663Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 7779,
+        "model_wait_ms": 7742,
+        "tool_execution_ms": 3,
+        "human_wait_ms": 0,
+        "wall_ms": 7781
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 7363,
+        "output": 828,
+        "total": 8191,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "P02",
+      "attempt": 2,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0008_a956058d",
+      "created_at": "2026-12-25T05:03:51.623Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 4957,
+        "model_wait_ms": 4956,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 4959
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 6855,
+        "output": 810,
+        "total": 7665,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "P02",
+      "attempt": 3,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0008_ff5c082e",
+      "created_at": "2026-12-25T05:03:56.922Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 5296,
+        "model_wait_ms": 5295,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 5298
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 6773,
+        "output": 841,
+        "total": 7614,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "B01",
+      "attempt": 1,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "out_of_scope",
+      "route": "light",
+      "run_id": "run_req-0001_d1269aeb",
+      "created_at": "2026-12-25T05:03:56.925Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 1,
+        "model_wait_ms": 0,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 2
+      },
+      "loop": {
+        "steps_used": 0,
+        "step_limit_reached": false,
+        "final_content_present": false
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "status": "unknown"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "B01",
+      "attempt": 2,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "out_of_scope",
+      "route": "light",
+      "run_id": "run_req-0001_afe59dfc",
+      "created_at": "2026-12-25T05:03:56.928Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 1,
+        "model_wait_ms": 0,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 1
+      },
+      "loop": {
+        "steps_used": 0,
+        "step_limit_reached": false,
+        "final_content_present": false
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "status": "unknown"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "B01",
+      "attempt": 3,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "out_of_scope",
+      "route": "light",
+      "run_id": "run_req-0001_1b61530f",
+      "created_at": "2026-12-25T05:03:56.929Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 0,
+        "model_wait_ms": 0,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 1
+      },
+      "loop": {
+        "steps_used": 0,
+        "step_limit_reached": false,
+        "final_content_present": false
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "status": "unknown"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    }
+  ],
+  "finished_at": "2026-12-25T05:03:56.930Z",
+  "summary": {
+    "planned_attempts": 12,
+    "recorded_attempts": 12,
+    "passed_attempts": 11,
+    "failed_attempts": 1,
+    "pass_pow_k_cases": [
+      "G01",
+      "P02",
+      "B01"
+    ],
+    "pass_at_k_cases": [
+      "G01",
+      "G06",
+      "P02",
+      "B01"
+    ]
+  }
+}

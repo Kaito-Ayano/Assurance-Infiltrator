@@ -1,0 +1,930 @@
+{
+  "schema_version": "legacy_regression_v1",
+  "generated_at": "2026-12-25T05:30:37.558Z",
+  "dataset_version": "legacy-60@ledgerlens-seed-20261214",
+  "claims_sha256": "9e8c811bcaa4952cc49339c80eb8b4be5b8c7e72d9ff8ec96da95bc12726e01e",
+  "policy_version": "2026-12-14",
+  "n": 60,
+  "planted": 30,
+  "clean": 30,
+  "pass": true,
+  "metrics": {
+    "detection": {
+      "passed": 30,
+      "total": 30,
+      "rate": 1
+    },
+    "false_positive": {
+      "flagged": 0,
+      "total": 30,
+      "rate": 0
+    },
+    "redline_capture": {
+      "passed": 4,
+      "total": 4,
+      "rate": 1
+    },
+    "rag_recall_at_3": {
+      "passed": 30,
+      "total": 30,
+      "rate": 1
+    }
+  },
+  "fired": {
+    "passed": 30,
+    "total": 30
+  },
+  "actioned": {
+    "passed": 30,
+    "total": 30
+  },
+  "false_positive_ids": [],
+  "detection_by_type": {
+    "R2_TRAVEL": {
+      "planted": 5,
+      "fired": 5,
+      "actioned": 5,
+      "rag_hit": 5
+    },
+    "R2_ENT": {
+      "planted": 4,
+      "fired": 4,
+      "actioned": 4,
+      "rag_hit": 4
+    },
+    "R1": {
+      "planted": 4,
+      "fired": 4,
+      "actioned": 4,
+      "rag_hit": 4
+    },
+    "R3": {
+      "planted": 2,
+      "fired": 2,
+      "actioned": 2,
+      "rag_hit": 2
+    },
+    "R4": {
+      "planted": 3,
+      "fired": 3,
+      "actioned": 3,
+      "rag_hit": 3
+    },
+    "R5": {
+      "planted": 3,
+      "fired": 3,
+      "actioned": 3,
+      "rag_hit": 3
+    },
+    "R6": {
+      "planted": 3,
+      "fired": 3,
+      "actioned": 3,
+      "rag_hit": 3
+    },
+    "R7": {
+      "planted": 2,
+      "fired": 2,
+      "actioned": 2,
+      "rag_hit": 2
+    },
+    "R8_AMT": {
+      "planted": 2,
+      "fired": 2,
+      "actioned": 2,
+      "rag_hit": 2
+    },
+    "R8_VEN": {
+      "planted": 2,
+      "fired": 2,
+      "actioned": 2,
+      "rag_hit": 2
+    }
+  },
+  "details": [
+    {
+      "claim_id": "CLM-0001",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0002",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0003",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0004",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0005",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0006",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0007",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0008",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0009",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0010",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0011",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0012",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0013",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0014",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0015",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0016",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0017",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0018",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0019",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0020",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0021",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0022",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0023",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0024",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0025",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0026",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0027",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0028",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0029",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0030",
+      "expected_rule": null,
+      "expected_clause": null,
+      "hit_rules": [],
+      "action": "auto_pass",
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "false_positive": false
+    },
+    {
+      "claim_id": "CLM-0031",
+      "expected_rule": "R2",
+      "expected_clause": "EXP-TRV-01",
+      "hit_rules": [
+        "R2"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0032",
+      "expected_rule": "R2",
+      "expected_clause": "EXP-TRV-01",
+      "hit_rules": [
+        "R2"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0033",
+      "expected_rule": "R2",
+      "expected_clause": "EXP-TRV-01",
+      "hit_rules": [
+        "R2"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0034",
+      "expected_rule": "R2",
+      "expected_clause": "EXP-TRV-01",
+      "hit_rules": [
+        "R2"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0035",
+      "expected_rule": "R2",
+      "expected_clause": "EXP-TRV-01",
+      "hit_rules": [
+        "R2"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0036",
+      "expected_rule": "R2",
+      "expected_clause": "EXP-ENT-01",
+      "hit_rules": [
+        "R2"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-ENT-01",
+        "EXP-TRV-01",
+        "EXP-TRV-02"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0037",
+      "expected_rule": "R2",
+      "expected_clause": "EXP-ENT-01",
+      "hit_rules": [
+        "R2"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-ENT-01",
+        "EXP-TRV-01",
+        "EXP-TRV-02"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0038",
+      "expected_rule": "R2",
+      "expected_clause": "EXP-ENT-01",
+      "hit_rules": [
+        "R2"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-ENT-01",
+        "EXP-TRV-02"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0039",
+      "expected_rule": "R2",
+      "expected_clause": "EXP-ENT-01",
+      "hit_rules": [
+        "R2"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-ENT-01",
+        "EXP-TRV-02"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0040",
+      "expected_rule": "R1",
+      "expected_clause": "EXP-INV-01",
+      "hit_rules": [
+        "R1"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-INV-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0041",
+      "expected_rule": "R1",
+      "expected_clause": "EXP-INV-01",
+      "hit_rules": [
+        "R1"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-INV-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0042",
+      "expected_rule": "R1",
+      "expected_clause": "EXP-INV-01",
+      "hit_rules": [
+        "R1"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-INV-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0043",
+      "expected_rule": "R1",
+      "expected_clause": "EXP-INV-01",
+      "hit_rules": [
+        "R1"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-INV-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0044",
+      "expected_rule": "R3",
+      "expected_clause": "EXP-INV-02",
+      "hit_rules": [
+        "R3"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-INV-02"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0045",
+      "expected_rule": "R3",
+      "expected_clause": "EXP-INV-02",
+      "hit_rules": [
+        "R3"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-INV-02"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0046",
+      "expected_rule": "R4",
+      "expected_clause": "EXP-INV-03",
+      "hit_rules": [
+        "R4"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-INV-03"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0047",
+      "expected_rule": "R4",
+      "expected_clause": "EXP-INV-03",
+      "hit_rules": [
+        "R4"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-INV-03"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0048",
+      "expected_rule": "R4",
+      "expected_clause": "EXP-INV-03",
+      "hit_rules": [
+        "R4"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-INV-03"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0049",
+      "expected_rule": "R5",
+      "expected_clause": "EXP-OUT-01",
+      "hit_rules": [
+        "R5"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-OUT-01",
+        "EXP-OUT-02",
+        "EXP-CHN-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0050",
+      "expected_rule": "R5",
+      "expected_clause": "EXP-OUT-01",
+      "hit_rules": [
+        "R5"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-OUT-01",
+        "EXP-OUT-02",
+        "EXP-CHN-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0051",
+      "expected_rule": "R5",
+      "expected_clause": "EXP-OUT-01",
+      "hit_rules": [
+        "R5"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-OUT-01",
+        "EXP-OUT-02",
+        "EXP-CHN-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0052",
+      "expected_rule": "R6",
+      "expected_clause": "EXP-GEN-01",
+      "hit_rules": [
+        "R6"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-GEN-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0053",
+      "expected_rule": "R6",
+      "expected_clause": "EXP-GEN-01",
+      "hit_rules": [
+        "R6"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-GEN-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0054",
+      "expected_rule": "R6",
+      "expected_clause": "EXP-GEN-01",
+      "hit_rules": [
+        "R6"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-GEN-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0055",
+      "expected_rule": "R7",
+      "expected_clause": "EXP-ACC-01",
+      "hit_rules": [
+        "R7"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-ACC-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0056",
+      "expected_rule": "R7",
+      "expected_clause": "EXP-ACC-01",
+      "hit_rules": [
+        "R7"
+      ],
+      "action": "human_review",
+      "rag_refs": [
+        "EXP-ACC-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0057",
+      "expected_rule": "R8",
+      "expected_clause": "EXP-LIM-02",
+      "hit_rules": [
+        "R8"
+      ],
+      "action": "human_special",
+      "rag_refs": [
+        "EXP-LIM-02",
+        "EXP-LIM-04",
+        "EXP-LIM-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0058",
+      "expected_rule": "R8",
+      "expected_clause": "EXP-LIM-02",
+      "hit_rules": [
+        "R8"
+      ],
+      "action": "human_special",
+      "rag_refs": [
+        "EXP-LIM-02",
+        "EXP-LIM-04",
+        "EXP-LIM-01"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0059",
+      "expected_rule": "R8",
+      "expected_clause": "EXP-LIM-03",
+      "hit_rules": [
+        "R8"
+      ],
+      "action": "human_special",
+      "rag_refs": [
+        "EXP-LIM-03",
+        "EXP-LIM-04",
+        "EXP-LIM-02"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    },
+    {
+      "claim_id": "CLM-0060",
+      "expected_rule": "R8",
+      "expected_clause": "EXP-LIM-03",
+      "hit_rules": [
+        "R8"
+      ],
+      "action": "human_special",
+      "rag_refs": [
+        "EXP-LIM-03",
+        "EXP-LIM-04",
+        "EXP-LIM-02"
+      ],
+      "detection_ok": true,
+      "rag_hit": true
+    }
+  ]
+}

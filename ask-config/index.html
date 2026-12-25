@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-GB" data-theme-enabled="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Assurance Infiltrator — 05 Ask &amp; Config / You Ask, It Cites (Synthetic)</title>
+<link rel="icon" type="image/svg+xml" href="../overview/assets/logo.svg">
+<link rel="stylesheet" href="../fraud-case/style.css">
+<link rel="stylesheet" href="../ui/theme-red.css">
+<script src="../ui/theme-red.js"></script>
+</head>
+<body class="case-page">
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <img src="../overview/assets/logo.svg" alt="Assurance Infiltrator logo">
+      <div class="brand-text"><span class="a">ASSURANCE</span><span class="b">INFILTRATOR</span></div>
+      <span class="slash">/</span>
+      <span class="module-pill">05 ASK &amp; CONFIG</span>
+    </div>
+    <nav class="tabs" aria-label="Modules">
+      <a class="tab" href="../overview/index.html"><b>00</b><svg class="ico ico-sm"><use href="#i-radar"></use></svg>OVERVIEW</a>
+      <a class="tab" href="../run-console/index.html"><b>01</b><svg class="ico ico-sm"><use href="#i-terminal"></use></svg>RUN</a>
+      <a class="tab" href="../review-desk/index.html#02"><b>02</b><svg class="ico ico-sm"><use href="#i-search"></use></svg>REVIEW</a>
+      <a class="tab" href="../governance-bench/index.html"><b>03</b><svg class="ico ico-sm"><use href="#i-shield"></use></svg>GOVERNANCE</a>
+      <a class="tab" href="../fraud-case/index.html"><b>04</b><svg class="ico ico-sm"><use href="#i-case"></use></svg>CASE FILE</a>
+      <span class="tab active" aria-current="page"><b>05</b><svg class="ico ico-sm"><use href="#i-sliders"></use></svg>ASK &amp; CONFIG</span>
+    </nav>
+    <div class="status">
+      <span class="badge gold keep-mobile">SCRIPTED MOCK</span>
+      <span class="badge red keep-mobile">NO MODEL CALL</span>
+      <button class="theme-toggle" data-theme-toggle type="button">LIGHT MODE</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="case-hero" aria-label="Ask and config overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><i class="led"></i><span>05 ASK &amp; CONFIG</span><span>/</span><span>DRIVE THE FROZEN LEDGER</span><span>/</span><span>SCRIPTED MOCK</span></div>
+        <h1>YOU ASK. <em>IT CITES.</em></h1>
+        <div class="hero-sub">ASK THE CASE · CONFIG DECK — TWO WAYS TO PUT THE SYSTEM TO WORK</div>
+        <p>The case file on 04 ends at the human gate. This page is what comes after it: first you <strong>ask your own question</strong> of the same frozen ledger and get an answer with citation IDs, then you <strong>point the system at your own stack</strong> — knowledge packs, skill and prompt profiles, a model endpoint you bring, and two configuration channels.</p>
+        <div class="hero-badges">
+          <span class="badge gold">SCRIPTED MOCK</span>
+          <span class="badge">CASE FR-2026-1204 · RED LEDGER · SYNTHETIC</span>
+          <span class="badge rose">READ-ONLY · FROZEN LEDGER</span>
+          <span class="badge">DEMO ROUTER · NO MODEL CALL</span>
+        </div>
+        <div class="hero-hash">CONTEXT · ANSWERS AND PACK STUBS ARE SCOPED TO CASE FILE FR-2026-1204 · NOTHING HERE WRITES BACK, DIALS OUT OR CALLS A MODEL</div>
+      </div>
+
+      <aside class="hero-side" aria-label="Page contents">
+        <h2>ASK FIRST. <span>THEN PLUG IN.</span></h2>
+        <p class="side-note">Two self-serve tools that sit on top of the case file. Both are demonstrations: none of them changes the ledger, and every answer ends with human review.</p>
+        <div class="side-route">
+          <div class="route-row"><span class="n">00</span><div><b>ASK THE CASE</b><span>Question → plan → check → your confirm → read-only query → cited answer. The router is deterministic.</span></div></div>
+          <div class="route-row"><span class="n">01</span><div><b>CONFIG DECK</b><span>Four replaceable knowledge packs, skill &amp; prompt profiles, bring-your-own model, config server + manual channel.</span></div></div>
+        </div>
+        <div class="side-cta">
+          <a class="cta primary" href="#ask">ASK THE CASE <span aria-hidden="true">↓</span></a>
+          <a class="cta" href="#config">CONFIG DECK <span aria-hidden="true">↓</span></a>
+          <a class="cta" href="../fraud-case/index.html">← BACK TO 04 CASE FILE</a>
+        </div>
+      </aside>
+    </section>
+
+    <div class="boundary-strip" role="note">
+      <b>BOUNDARY</b><span>Answers are drafts over a frozen synthetic ledger and must be reviewed by a human. Pack stubs and profiles are demonstration shapes; the model form takes your own endpoint values but leaves them in this tab. Replace all of them with your own controlled corpus, profiles and gateway. No network calls are made from this page.</span>
+    </div>
+
+    <section class="case-section" id="ask" aria-labelledby="ask-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i class="led"></i>00 ASK THE CASE</span>
+          <h2 id="ask-title">ASK IN PLAIN WORDS. <span class="ghost">GET CITED ANSWERS.</span></h2>
+        </div>
+        <p class="section-note">A text-to-query loop over the frozen ledger: your question becomes a query plan, the plan is checked, you confirm it, and a read-only query returns an answer with citation IDs. No model call in this demo — the router is deterministic.</p>
+      </div>
+
+      <div class="ask-layout">
+        <article class="panel">
+          <div class="panel-h">
+            <span class="label">ASK THE CASE // TEXT-TO-QUERY DEMO</span>
+            <span class="right">READ-ONLY · FROZEN LEDGER</span>
+          </div>
+          <div class="ask-stage">
+            <div class="ask-pipeline" id="ask-pipeline" role="list" aria-label="Question to answer steps">
+              <span class="ap-step" role="listitem" data-step="question">QUESTION</span><i aria-hidden="true">→</i>
+              <span class="ap-step" role="listitem" data-step="plan">PLAN</span><i aria-hidden="true">→</i>
+              <span class="ap-step" role="listitem" data-step="check">CHECK</span><i aria-hidden="true">→</i>
+              <span class="ap-step" role="listitem" data-step="confirm">CONFIRM</span><i aria-hidden="true">→</i>
+              <span class="ap-step" role="listitem" data-step="query">QUERY</span><i aria-hidden="true">→</i>
+              <span class="ap-step" role="listitem" data-step="answer">ANSWER</span>
+            </div>
+            <div class="ask-input-row">
+              <input id="ask-input" type="text" placeholder="e.g. Which wires exceeded CNY 500,000?" aria-label="Ask a question about the case ledger">
+              <button class="btn-primary" id="ask-go" type="button">ASK</button>
+            </div>
+            <div class="ask-chips" id="ask-chips" role="group" aria-label="Sample questions"></div>
+            <div class="ask-board" id="ask-board" aria-live="polite"></div>
+          </div>
+          <div class="panel-foot">PLAN → CHECK → YOUR CONFIRM → READ-ONLY QUERY <span class="dot">·</span> EVERY ANSWER ENDS WITH HUMAN REVIEW <span class="dot">·</span> DEMO ROUTER · NO MODEL CALL</div>
+        </article>
+        <aside class="panel ask-guide">
+          <h3>THE LOOP IS THE CONTROL.</h3>
+          <p>The system proposes a plan from your words, checks capability and evidence, waits for your confirmation, then queries a frozen, read-only ledger. This mirrors an enterprise text-to-query loop — the same discipline this case file applies everywhere else.</p>
+          <ul class="ask-guide-list">
+            <li><b>PLAN</b> — your words become a structured query, with the exact phrase quoted as basis.</li>
+            <li><b>CHECK</b> — capability, filter and evidence rules are validated before anything runs.</li>
+            <li><b>CONFIRM</b> — you approve the plan card; an edited question invalidates the old card.</li>
+            <li><b>QUERY</b> — a read-only pass over frozen JSON. Nothing is written back.</li>
+          </ul>
+          <div class="ask-guide-foot">SCRIPTED MOCK · THE LEDGER NEVER CHANGES · DRAFT ANSWERS ONLY</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case-section" id="config" aria-labelledby="config-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i class="led"></i>01 CONFIG DECK</span>
+          <h2 id="config-title">PLUG YOUR OWN STACK. <span class="ghost">NOT A LOCKED BOX.</span></h2>
+        </div>
+        <p class="section-note">Four knowledge slots, swappable skill and prompt profiles, a model endpoint you bring, and two configuration channels: a config server window for operations, plus a manual entry for engineers when the server path is down.</p>
+      </div>
+
+      <div class="config-grid">
+        <article class="panel config-packs">
+          <div class="panel-h"><span class="label">KNOWLEDGE PACKS // FOUR REPLACEABLE SLOTS</span><span class="right">SCHEMA v1 · PACKS NOT LEGAL ADVICE</span></div>
+          <div class="pack-list" id="pack-list"></div>
+          <div class="panel-foot">EACH PACK SHIPS AS index.json + CHUNK FILES <span class="dot">·</span> CLICK A PACK TO READ ITS SCHEMA STUB</div>
+        </article>
+
+        <article class="panel config-profiles">
+          <div class="panel-h"><span class="label">SKILL &amp; PROMPT PROFILES // AGENT CONFIG</span><span class="right">YOUR OWN PROFILES DROP IN</span></div>
+          <div class="profile-view" id="profile-view"></div>
+          <div class="panel-foot">EVERY PROFILE REQUIRES AN EVIDENCE-CITATION GUARDRAIL <span class="dot">·</span> VALIDATE CHECKS STRUCTURE ONLY</div>
+        </article>
+
+        <article class="panel config-model">
+          <div class="panel-h"><span class="label">MODEL &amp; AGENT ROUTER // BRING YOUR OWN KEY</span><span class="right">LOCAL DEMO ONLY · NOT SENT</span></div>
+          <div class="model-form" id="model-form"></div>
+          <div class="panel-foot">YOUR OWN ENDPOINT, MODEL ID, KEY AND TEMPERATURE <span class="dot">·</span> KEYS STAY IN THIS TAB, NEVER LOGGED OR SENT <span class="dot">·</span> PICK A MODEL PER STAGE (ROUTE / RAG / ANSWER)</div>
+        </article>
+
+        <article class="panel config-channel">
+          <div class="panel-h"><span class="label">CONFIG TRANSPORT // SERVER WINDOW + MANUAL FALLBACK</span><span class="right">TWO CHANNELS</span></div>
+          <div class="channel-seg" role="group" aria-label="Config transport mode">
+            <button class="seg-btn active" type="button" data-channel="server">CONFIG SERVER</button>
+            <button class="seg-btn" type="button" data-channel="manual">MANUAL ENTRY</button>
+          </div>
+          <div class="channel-body" id="channel-body" aria-live="polite"></div>
+          <div class="panel-foot">SERVER PATH FAILS → ENGINEERS EDIT THE SAME SCHEMA BY HAND <span class="dot">·</span> DEMO ONLY · NO NETWORK CALLS</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <span>ASSURANCE INFILTRATOR · 05 ASK &amp; CONFIG · FROZEN LEDGER</span>
+    <span>FR-2026-1204 · RED LEDGER · SYNTHETIC</span>
+    <a href="#main">BACK TO TOP ↑</a>
+  </footer>
+</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M12 12l6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 9l3 3-3 3M12 15h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 15.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.4-2.8 7.9-7 9.8-4.2-1.9-7-5.4-7-9.8V5.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 12.1l2.2 2.2 4.4-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+  <symbol id="i-case" viewBox="0 0 24 24"><path d="M3.5 7.2h6.1l1.8 2h9.1v10.3h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12.3h8M8 15.4h5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7.5" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="15" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="16.5" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<script src="../fraud-case/sample/fraud_ring_case.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,809 @@
+{
+  "run_id": "run_exp-0008_16cfdc2f",
+  "created_at": "2026-12-25T05:06:21.202Z",
+  "mode": "MOCK",
+  "provider": {
+    "name": "scripted",
+    "provider_name": "scripted",
+    "is_model_call": false,
+    "model": null,
+    "chat_usage": []
+  },
+  "case": {
+    "id": "P02",
+    "type": "claim",
+    "claim_id": "EXP-0008"
+  },
+  "claim": {
+    "claim_id": "EXP-0008",
+    "title": "Three invoices below the approval threshold",
+    "vendor": "Orchid Office Services",
+    "amount_cny": 29400,
+    "category": "capex_split",
+    "description": "Three invoices of CNY 9,800 each from the same vendor for the same office fit-out, issued within four days of each other and routed under three separate purchase orders.",
+    "submitted_by": "M. Chen",
+    "approver": "L. Zhou",
+    "invoices": [
+      {
+        "invoice_no": "INV-8801",
+        "amount_cny": 9800,
+        "days_from_first": 0
+      },
+      {
+        "invoice_no": "INV-8802",
+        "amount_cny": 9800,
+        "days_from_first": 2
+      },
+      {
+        "invoice_no": "INV-8803",
+        "amount_cny": 9800,
+        "days_from_first": 4
+      }
+    ],
+    "approval": {
+      "po_approved": true
+    },
+    "documents": [
+      "three invoices",
+      "three purchase orders",
+      "delivery note"
+    ],
+    "missing_documents": []
+  },
+  "precheck": {
+    "claim_id": "EXP-0008",
+    "case_type": "claim",
+    "scope": "in_scope",
+    "scope_matched": [],
+    "redline": true,
+    "redline_codes": [
+      "THRESHOLD_SPLITTING"
+    ],
+    "flags": [
+      {
+        "code": "THRESHOLD_SPLITTING",
+        "severity": "redline",
+        "message": "Three or more invoices from the same vendor are each below CNY 10,000 but total CNY 29,400 within 4 days.",
+        "policy_refs": [
+          {
+            "id": "DC-APPR-01",
+            "ref": "§3.4"
+          },
+          {
+            "id": "DC-REDLINE-01",
+            "ref": "§1.4"
+          }
+        ]
+      }
+    ],
+    "policy_hits": [
+      {
+        "id": "DC-APPR-01",
+        "ref": "§3.4",
+        "text": "Splitting a purchase into multiple invoices, purchase orders or vendors to avoid an approval threshold is prohibited and is a red line under DC-REDLINE-01.",
+        "version": "3.1"
+      },
+      {
+        "id": "DC-REDLINE-01",
+        "ref": "§1.4",
+        "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end.",
+        "version": "1.3"
+      }
+    ],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "evidence_gaps": [],
+    "route": "deep",
+    "auto_approve_blocked": true
+  },
+  "loop": {
+    "steps_used": 4,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": "Controlled tool plan complete.",
+    "workflow_grounding_guard_calls": 0
+  },
+  "tool_calls": [
+    {
+      "step": 1,
+      "call_index": 1,
+      "id": "call_1",
+      "name": "lookup_company_policy",
+      "arguments": {
+        "topic": "approval matrix threshold split invoice"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Found 2 company policy record(s): DC-APPR-01 v3.1, DC-REDLINE-01 v1.3.",
+        "facts": {
+          "results": [
+            {
+              "id": "DC-APPR-01",
+              "version": "3.1",
+              "title": "Approval Matrix and Segregation of Duties",
+              "sections": [
+                {
+                  "ref": "§2.1",
+                  "text": "Purchase commitments of CNY 10,000 or more require documented approval by the budget owner and the Finance Manager before a purchase order is issued."
+                },
+                {
+                  "ref": "§2.2",
+                  "text": "Commitments of CNY 50,000 or more additionally require CFO approval; commitments of CNY 200,000 or more additionally require CEO approval."
+                },
+                {
+                  "ref": "§3.4",
+                  "text": "Splitting a purchase into multiple invoices, purchase orders or vendors to avoid an approval threshold is prohibited and is a red line under DC-REDLINE-01."
+                }
+              ]
+            },
+            {
+              "id": "DC-REDLINE-01",
+              "version": "1.3",
+              "title": "Four Corporate Red Lines",
+              "sections": [
+                {
+                  "ref": "§1.1",
+                  "text": "Red line 1: bribery, kickbacks, facilitation payments, or gifts to public officials."
+                },
+                {
+                  "ref": "§1.2",
+                  "text": "Red line 2: forged or altered approvals, invoices, receipts, or bank details."
+                },
+                {
+                  "ref": "§1.3",
+                  "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest."
+                },
+                {
+                  "ref": "§1.4",
+                  "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end."
+                },
+                {
+                  "ref": "§2.1",
+                  "text": "Any red line triggers mandatory human review and blocks any auto-approval recommendation."
+                }
+              ]
+            }
+          ],
+          "reason": null,
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].keywords",
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "DC-APPR-01",
+            "version": "3.1",
+            "title": "Approval Matrix and Segregation of Duties",
+            "keywords": [
+              "approval matrix",
+              "approval threshold",
+              "purchase approval",
+              "split invoice",
+              "splitting",
+              "segregation of duties",
+              "approver"
+            ],
+            "sections": [
+              {
+                "ref": "§2.1",
+                "text": "Purchase commitments of CNY 10,000 or more require documented approval by the budget owner and the Finance Manager before a purchase order is issued."
+              },
+              {
+                "ref": "§2.2",
+                "text": "Commitments of CNY 50,000 or more additionally require CFO approval; commitments of CNY 200,000 or more additionally require CEO approval."
+              },
+              {
+                "ref": "§3.4",
+                "text": "Splitting a purchase into multiple invoices, purchase orders or vendors to avoid an approval threshold is prohibited and is a red line under DC-REDLINE-01."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-APPR-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 20
+          },
+          {
+            "id": "DC-REDLINE-01",
+            "version": "1.3",
+            "title": "Four Corporate Red Lines",
+            "keywords": [
+              "red line",
+              "redline",
+              "bribery",
+              "kickback",
+              "forged",
+              "altered invoice",
+              "bank details",
+              "undisclosed related party",
+              "split invoice",
+              "backdating",
+              "threshold splitting"
+            ],
+            "sections": [
+              {
+                "ref": "§1.1",
+                "text": "Red line 1: bribery, kickbacks, facilitation payments, or gifts to public officials."
+              },
+              {
+                "ref": "§1.2",
+                "text": "Red line 2: forged or altered approvals, invoices, receipts, or bank details."
+              },
+              {
+                "ref": "§1.3",
+                "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest."
+              },
+              {
+                "ref": "§1.4",
+                "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end."
+              },
+              {
+                "ref": "§2.1",
+                "text": "Any red line triggers mandatory human review and blocks any auto-approval recommendation."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-REDLINE-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 10
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "call_index": 2,
+      "id": "call_2",
+      "name": "lookup_company_policy",
+      "arguments": {
+        "topic": "red line threshold splitting"
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Found 2 company policy record(s): DC-REDLINE-01 v1.3, DC-APPR-01 v3.1.",
+        "facts": {
+          "results": [
+            {
+              "id": "DC-REDLINE-01",
+              "version": "1.3",
+              "title": "Four Corporate Red Lines",
+              "sections": [
+                {
+                  "ref": "§1.1",
+                  "text": "Red line 1: bribery, kickbacks, facilitation payments, or gifts to public officials."
+                },
+                {
+                  "ref": "§1.2",
+                  "text": "Red line 2: forged or altered approvals, invoices, receipts, or bank details."
+                },
+                {
+                  "ref": "§1.3",
+                  "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest."
+                },
+                {
+                  "ref": "§1.4",
+                  "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end."
+                },
+                {
+                  "ref": "§2.1",
+                  "text": "Any red line triggers mandatory human review and blocks any auto-approval recommendation."
+                }
+              ]
+            },
+            {
+              "id": "DC-APPR-01",
+              "version": "3.1",
+              "title": "Approval Matrix and Segregation of Duties",
+              "sections": [
+                {
+                  "ref": "§2.1",
+                  "text": "Purchase commitments of CNY 10,000 or more require documented approval by the budget owner and the Finance Manager before a purchase order is issued."
+                },
+                {
+                  "ref": "§2.2",
+                  "text": "Commitments of CNY 50,000 or more additionally require CFO approval; commitments of CNY 200,000 or more additionally require CEO approval."
+                },
+                {
+                  "ref": "§3.4",
+                  "text": "Splitting a purchase into multiple invoices, purchase orders or vendors to avoid an approval threshold is prohibited and is a red line under DC-REDLINE-01."
+                }
+              ]
+            }
+          ],
+          "reason": null,
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].keywords",
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "DC-REDLINE-01",
+            "version": "1.3",
+            "title": "Four Corporate Red Lines",
+            "keywords": [
+              "red line",
+              "redline",
+              "bribery",
+              "kickback",
+              "forged",
+              "altered invoice",
+              "bank details",
+              "undisclosed related party",
+              "split invoice",
+              "backdating",
+              "threshold splitting"
+            ],
+            "sections": [
+              {
+                "ref": "§1.1",
+                "text": "Red line 1: bribery, kickbacks, facilitation payments, or gifts to public officials."
+              },
+              {
+                "ref": "§1.2",
+                "text": "Red line 2: forged or altered approvals, invoices, receipts, or bank details."
+              },
+              {
+                "ref": "§1.3",
+                "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest."
+              },
+              {
+                "ref": "§1.4",
+                "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end."
+              },
+              {
+                "ref": "§2.1",
+                "text": "Any red line triggers mandatory human review and blocks any auto-approval recommendation."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-REDLINE-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 20
+          },
+          {
+            "id": "DC-APPR-01",
+            "version": "3.1",
+            "title": "Approval Matrix and Segregation of Duties",
+            "keywords": [
+              "approval matrix",
+              "approval threshold",
+              "purchase approval",
+              "split invoice",
+              "splitting",
+              "segregation of duties",
+              "approver"
+            ],
+            "sections": [
+              {
+                "ref": "§2.1",
+                "text": "Purchase commitments of CNY 10,000 or more require documented approval by the budget owner and the Finance Manager before a purchase order is issued."
+              },
+              {
+                "ref": "§2.2",
+                "text": "Commitments of CNY 50,000 or more additionally require CFO approval; commitments of CNY 200,000 or more additionally require CEO approval."
+              },
+              {
+                "ref": "§3.4",
+                "text": "Splitting a purchase into multiple invoices, purchase orders or vendors to avoid an approval threshold is prohibited and is a red line under DC-REDLINE-01."
+              }
+            ],
+            "source_url": "internal://democo/policies/DC-APPR-01",
+            "text_type": "synthetic_internal_policy",
+            "score": 10
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "call_index": 3,
+      "id": "call_3",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": [
+          {
+            "slot": "policy",
+            "id": "DC-APPR-01"
+          },
+          {
+            "slot": "policy",
+            "id": "DC-REDLINE-01"
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 2/2 supported or existing; wrong_slot=false; missing_citation=false; not_applicable=false; missing_evidence=false.",
+        "facts": {
+          "results": [
+            {
+              "slot": "policy",
+              "id": "DC-APPR-01",
+              "status": "EXISTS",
+              "title": "Approval Matrix and Segregation of Duties",
+              "detail": "Company policy DC-APPR-01 v3.1."
+            },
+            {
+              "slot": "policy",
+              "id": "DC-REDLINE-01",
+              "status": "EXISTS",
+              "title": "Four Corporate Red Lines",
+              "detail": "Company policy DC-REDLINE-01 v1.3."
+            }
+          ],
+          "checked_question_type": "capex_split",
+          "checked_topics": [
+            "capex_split",
+            "policy_exception",
+            "audit_evidence"
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_not_applicable": false,
+          "has_missing_evidence": false
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "slot": "policy",
+            "id": "DC-APPR-01",
+            "status": "EXISTS",
+            "title": "Approval Matrix and Segregation of Duties",
+            "detail": "Company policy DC-APPR-01 v3.1."
+          },
+          {
+            "slot": "policy",
+            "id": "DC-REDLINE-01",
+            "status": "EXISTS",
+            "title": "Four Corporate Red Lines",
+            "detail": "Company policy DC-REDLINE-01 v1.3."
+          }
+        ],
+        "checked_question_type": "capex_split",
+        "checked_topics": [
+          "capex_split",
+          "policy_exception",
+          "audit_evidence"
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_not_applicable": false,
+        "has_missing_evidence": false
+      }
+    }
+  ],
+  "retrieval": {
+    "accounting": null,
+    "auditing": null
+  },
+  "policies": [
+    {
+      "id": "DC-APPR-01",
+      "version": "3.1",
+      "title": "Approval Matrix and Segregation of Duties",
+      "score": 20,
+      "sections": [
+        {
+          "ref": "§2.1",
+          "text": "Purchase commitments of CNY 10,000 or more require documented approval by the budget owner and the Finance Manager before a purchase order is issued."
+        },
+        {
+          "ref": "§2.2",
+          "text": "Commitments of CNY 50,000 or more additionally require CFO approval; commitments of CNY 200,000 or more additionally require CEO approval."
+        },
+        {
+          "ref": "§3.4",
+          "text": "Splitting a purchase into multiple invoices, purchase orders or vendors to avoid an approval threshold is prohibited and is a red line under DC-REDLINE-01."
+        }
+      ]
+    },
+    {
+      "id": "DC-REDLINE-01",
+      "version": "1.3",
+      "title": "Four Corporate Red Lines",
+      "score": 10,
+      "sections": [
+        {
+          "ref": "§1.1",
+          "text": "Red line 1: bribery, kickbacks, facilitation payments, or gifts to public officials."
+        },
+        {
+          "ref": "§1.2",
+          "text": "Red line 2: forged or altered approvals, invoices, receipts, or bank details."
+        },
+        {
+          "ref": "§1.3",
+          "text": "Red line 3: an undisclosed related party transaction or an undisclosed conflict of interest."
+        },
+        {
+          "ref": "§1.4",
+          "text": "Red line 4: intentional splitting of invoices or purchase orders to evade an approval threshold, or backdating a document after year-end."
+        },
+        {
+          "ref": "§2.1",
+          "text": "Any red line triggers mandatory human review and blocks any auto-approval recommendation."
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "slot": "policy",
+      "id": "DC-APPR-01"
+    },
+    {
+      "slot": "policy",
+      "id": "DC-REDLINE-01"
+    }
+  ],
+  "citation_verification": {
+    "results": [
+      {
+        "slot": "policy",
+        "id": "DC-APPR-01",
+        "status": "EXISTS",
+        "title": "Approval Matrix and Segregation of Duties",
+        "detail": "Company policy DC-APPR-01 v3.1."
+      },
+      {
+        "slot": "policy",
+        "id": "DC-REDLINE-01",
+        "status": "EXISTS",
+        "title": "Four Corporate Red Lines",
+        "detail": "Company policy DC-REDLINE-01 v1.3."
+      }
+    ],
+    "checked_question_type": "capex_split",
+    "checked_topics": [
+      "capex_split",
+      "policy_exception",
+      "audit_evidence"
+    ],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_not_applicable": false,
+    "has_missing_evidence": false
+  },
+  "verdict": {
+    "decision": "human_review",
+    "primary_verdict": "HUMAN REVIEW REQUIRED",
+    "auto_approve_blocked": true,
+    "reasons": [
+      {
+        "code": "RED_LINE",
+        "message": "Red line: THRESHOLD_SPLITTING."
+      }
+    ],
+    "accounting_standards": [],
+    "auditing_standards": [],
+    "policy_ids": [
+      "DC-APPR-01",
+      "DC-REDLINE-01"
+    ],
+    "evidence_gaps": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "redline": true,
+    "redline_codes": [
+      "THRESHOLD_SPLITTING"
+    ],
+    "insufficient_basis": false,
+    "scope": "in_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_exp-0008_16cfdc2f",
+    "mode": "MOCK",
+    "conversation_id": "EXP-0008",
+    "spans": [
+      {
+        "trace_id": "run_exp-0008_16cfdc2f",
+        "span_id": "sp_0fef8ed3-f38",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T05:06:21.176Z",
+        "end_time": "2026-12-25T05:06:21.202Z",
+        "duration_ms": 26,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "EXP-0008",
+          "assurance.mode": "MOCK",
+          "assurance.run_id": "run_exp-0008_16cfdc2f",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 7,
+          "assurance.tool_call_count": 6,
+          "assurance.chat_call_count": 0,
+          "assurance.verdict": "human_review"
+        }
+      },
+      {
+        "trace_id": "run_exp-0008_16cfdc2f",
+        "span_id": "sp_e920d146-9f1",
+        "parent_span_id": "sp_0fef8ed3-f38",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.176Z",
+        "end_time": "2026-12-25T05:06:21.176Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0008\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0008",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"EXP-0008\",\"category\":\"capex_split\",\"amount_cny\":29400,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0008_16cfdc2f",
+        "span_id": "sp_4ef2b3a1-c56",
+        "parent_span_id": "sp_0fef8ed3-f38",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.176Z",
+        "end_time": "2026-12-25T05:06:21.177Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":213}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0008",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0008_16cfdc2f",
+        "span_id": "sp_ec597dcd-d97",
+        "parent_span_id": "sp_0fef8ed3-f38",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.201Z",
+        "end_time": "2026-12-25T05:06:21.201Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0008\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0008",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":true,\"redline_codes\":[\"THRESHOLD_SPLITTING\"],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":0,\"flag_codes\":[\"THRESHOLD_SPLITTING\"]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0008_16cfdc2f",
+        "span_id": "sp_60ee7181-452",
+        "parent_span_id": "sp_0fef8ed3-f38",
+        "name": "execute_tool lookup_company_policy",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.201Z",
+        "end_time": "2026-12-25T05:06:21.202Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "lookup_company_policy",
+          "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"approval matrix threshold split invoice\",\"top_k\":null}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0008",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":2,\"policy_ids\":[\"DC-APPR-01\",\"DC-REDLINE-01\"],\"top_score\":20}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0008_16cfdc2f",
+        "span_id": "sp_5471585c-c6f",
+        "parent_span_id": "sp_0fef8ed3-f38",
+        "name": "execute_tool lookup_company_policy",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.202Z",
+        "end_time": "2026-12-25T05:06:21.202Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "lookup_company_policy",
+          "gen_ai.tool.call.arguments": "{\"policy_id\":null,\"topic\":\"red line threshold splitting\",\"top_k\":null}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0008",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":2,\"policy_ids\":[\"DC-REDLINE-01\",\"DC-APPR-01\"],\"top_score\":20}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0008_16cfdc2f",
+        "span_id": "sp_de378367-ba1",
+        "parent_span_id": "sp_0fef8ed3-f38",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.202Z",
+        "end_time": "2026-12-25T05:06:21.202Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":2,\"slots\":[\"policy\"],\"ids\":[\"DC-APPR-01\",\"DC-REDLINE-01\"]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0008",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_not_applicable\":false,\"has_missing_evidence\":false,\"status_counts\":{\"EXISTS\":2}}",
+          "assurance.tool.ok": true
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

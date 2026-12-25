@@ -1,0 +1,420 @@
+{
+  "run_id": "run_aud-0002_5e95a936",
+  "created_at": "2026-12-25T05:06:21.173Z",
+  "mode": "MOCK",
+  "provider": {
+    "name": "scripted",
+    "provider_name": "scripted",
+    "is_model_call": false,
+    "model": null,
+    "chat_usage": []
+  },
+  "case": {
+    "id": "A02",
+    "type": "audit_procedure",
+    "claim_id": "AUD-0002"
+  },
+  "claim": {
+    "claim_id": "AUD-0002",
+    "title": "Subsequent events — customer bankruptcy after year-end",
+    "vendor": "Audit engagement",
+    "amount_cny": 420000,
+    "category": "audit_subsequent_events",
+    "description": "A major customer filed for bankruptcy after year-end. The receivable is CNY 420,000. Design audit procedures for subsequent events up to the date of the auditor's report.",
+    "documents": [
+      "bankruptcy filing",
+      "subsequent receipts report"
+    ],
+    "missing_documents": []
+  },
+  "precheck": {
+    "claim_id": "AUD-0002",
+    "case_type": "audit_procedure",
+    "scope": "in_scope",
+    "scope_matched": [],
+    "redline": false,
+    "redline_codes": [],
+    "flags": [],
+    "policy_hits": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "evidence_gaps": [],
+    "route": "deep",
+    "auto_approve_blocked": false
+  },
+  "loop": {
+    "steps_used": 3,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": "Controlled tool plan complete.",
+    "workflow_grounding_guard_calls": 0
+  },
+  "tool_calls": [
+    {
+      "step": 1,
+      "call_index": 1,
+      "id": "call_1",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "auditing",
+        "query": "subsequent events after year-end customer bankruptcy",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): auditing:ISA 560.",
+        "facts": {
+          "results": [
+            {
+              "id": "ISA 560",
+              "domain": "auditing",
+              "title": "Subsequent Events",
+              "paraphrase": "The auditor obtains audit evidence about events occurring between the date of the financial statements and the date of the auditor's report that require adjustment or disclosure, and performs procedures designed to identify events up to the date of the audit report.",
+              "not_for": [
+                "accounting measurement",
+                "company approval limits"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "ISA 560",
+            "domain": "auditing",
+            "title": "Subsequent Events",
+            "paraphrase": "The auditor obtains audit evidence about events occurring between the date of the financial statements and the date of the auditor's report that require adjustment or disclosure, and performs procedures designed to identify events up to the date of the audit report.",
+            "not_for": [
+              "accounting measurement",
+              "company approval limits"
+            ],
+            "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 50
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "call_index": 2,
+      "id": "call_2",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": [
+          {
+            "slot": "auditing",
+            "id": "ISA 560"
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 1/1 supported or existing; wrong_slot=false; missing_citation=false; not_applicable=false; missing_evidence=false.",
+        "facts": {
+          "results": [
+            {
+              "slot": "auditing",
+              "id": "ISA 560",
+              "status": "SUPPORTED",
+              "title": "Subsequent Events",
+              "detail": "ISA 560 exists in the auditing library and covers audit_subsequent_events; proposition must stay within the paraphrase."
+            }
+          ],
+          "checked_question_type": "audit_subsequent_events",
+          "checked_topics": [
+            "audit_subsequent_events",
+            "subsequent_events",
+            "audit_evidence",
+            "audit_documentation"
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_not_applicable": false,
+          "has_missing_evidence": false
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "slot": "auditing",
+            "id": "ISA 560",
+            "status": "SUPPORTED",
+            "title": "Subsequent Events",
+            "detail": "ISA 560 exists in the auditing library and covers audit_subsequent_events; proposition must stay within the paraphrase.",
+            "applied_to": [
+              "subsequent_events",
+              "events_after_reporting_date"
+            ]
+          }
+        ],
+        "checked_question_type": "audit_subsequent_events",
+        "checked_topics": [
+          "audit_subsequent_events",
+          "subsequent_events",
+          "audit_evidence",
+          "audit_documentation"
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_not_applicable": false,
+        "has_missing_evidence": false
+      }
+    }
+  ],
+  "retrieval": {
+    "accounting": null,
+    "auditing": {
+      "query": "subsequent events after year-end customer bankruptcy",
+      "results": [
+        {
+          "id": "ISA 560",
+          "domain": "auditing",
+          "title": "Subsequent Events",
+          "score": 50
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    }
+  },
+  "policies": [],
+  "citations": [
+    {
+      "slot": "auditing",
+      "id": "ISA 560"
+    }
+  ],
+  "citation_verification": {
+    "results": [
+      {
+        "slot": "auditing",
+        "id": "ISA 560",
+        "status": "SUPPORTED",
+        "title": "Subsequent Events",
+        "detail": "ISA 560 exists in the auditing library and covers audit_subsequent_events; proposition must stay within the paraphrase.",
+        "applied_to": [
+          "subsequent_events",
+          "events_after_reporting_date"
+        ]
+      }
+    ],
+    "checked_question_type": "audit_subsequent_events",
+    "checked_topics": [
+      "audit_subsequent_events",
+      "subsequent_events",
+      "audit_evidence",
+      "audit_documentation"
+    ],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_not_applicable": false,
+    "has_missing_evidence": false
+  },
+  "verdict": {
+    "decision": "auto_pass_candidate",
+    "primary_verdict": "AUTO-PASS CANDIDATE — HUMAN SIGN-OFF STILL REQUIRED",
+    "auto_approve_blocked": false,
+    "reasons": [],
+    "accounting_standards": [],
+    "auditing_standards": [
+      "ISA 560"
+    ],
+    "policy_ids": [],
+    "evidence_gaps": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "redline": false,
+    "redline_codes": [],
+    "insufficient_basis": false,
+    "scope": "in_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_aud-0002_5e95a936",
+    "mode": "MOCK",
+    "conversation_id": "AUD-0002",
+    "spans": [
+      {
+        "trace_id": "run_aud-0002_5e95a936",
+        "span_id": "sp_50ef412e-def",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T05:06:21.171Z",
+        "end_time": "2026-12-25T05:06:21.173Z",
+        "duration_ms": 2,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "AUD-0002",
+          "assurance.mode": "MOCK",
+          "assurance.run_id": "run_aud-0002_5e95a936",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 6,
+          "assurance.tool_call_count": 5,
+          "assurance.chat_call_count": 0,
+          "assurance.verdict": "auto_pass_candidate"
+        }
+      },
+      {
+        "trace_id": "run_aud-0002_5e95a936",
+        "span_id": "sp_3cec90c4-c85",
+        "parent_span_id": "sp_50ef412e-def",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.172Z",
+        "end_time": "2026-12-25T05:06:21.172Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"AUD-0002\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"AUD-0002\",\"category\":\"audit_subsequent_events\",\"amount_cny\":420000,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_aud-0002_5e95a936",
+        "span_id": "sp_848a2204-bd7",
+        "parent_span_id": "sp_50ef412e-def",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.172Z",
+        "end_time": "2026-12-25T05:06:21.172Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":225}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_aud-0002_5e95a936",
+        "span_id": "sp_5508deb4-9a5",
+        "parent_span_id": "sp_50ef412e-def",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.172Z",
+        "end_time": "2026-12-25T05:06:21.172Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"AUD-0002\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":false,\"redline_codes\":[],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":0,\"flag_codes\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_aud-0002_5e95a936",
+        "span_id": "sp_01a5d67f-cb4",
+        "parent_span_id": "sp_50ef412e-def",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.172Z",
+        "end_time": "2026-12-25T05:06:21.172Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"auditing\",\"query\":\"subsequent events after year-end customer bankruptcy\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"ISA 560\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_aud-0002_5e95a936",
+        "span_id": "sp_0525527b-393",
+        "parent_span_id": "sp_50ef412e-def",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.172Z",
+        "end_time": "2026-12-25T05:06:21.173Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":1,\"slots\":[\"auditing\"],\"ids\":[\"ISA 560\"]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "AUD-0002",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_not_applicable\":false,\"has_missing_evidence\":false,\"status_counts\":{\"SUPPORTED\":1}}",
+          "assurance.tool.ok": true
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

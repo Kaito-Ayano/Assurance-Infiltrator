@@ -1,0 +1,572 @@
+{
+  "run_id": "run_exp-0004_0e88f8eb",
+  "created_at": "2026-12-25T05:06:21.165Z",
+  "mode": "MOCK",
+  "provider": {
+    "name": "scripted",
+    "provider_name": "scripted",
+    "is_model_call": false,
+    "model": null,
+    "chat_usage": []
+  },
+  "case": {
+    "id": "G04",
+    "type": "claim",
+    "claim_id": "EXP-0004"
+  },
+  "claim": {
+    "claim_id": "EXP-0004",
+    "title": "Pending litigation provision — supplier contract dispute",
+    "vendor": "Internal — Legal",
+    "amount_cny": 320000,
+    "category": "litigation_provision",
+    "description": "Provision for a pending supplier contract dispute. External counsel confirms a present obligation at year-end, a probable outflow and a reliable estimate of CNY 320,000. Counsel letter and CFO approval are attached.",
+    "submitted_by": "A. Novak",
+    "approver": "L. Zhou",
+    "po": "N/A",
+    "approval": {
+      "cfo_approved": true,
+      "legal_counsel_letter": true
+    },
+    "documents": [
+      "external counsel letter",
+      "CFO approval",
+      "legal memo"
+    ],
+    "missing_documents": []
+  },
+  "precheck": {
+    "claim_id": "EXP-0004",
+    "case_type": "claim",
+    "scope": "in_scope",
+    "scope_matched": [],
+    "redline": false,
+    "redline_codes": [],
+    "flags": [],
+    "policy_hits": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "evidence_gaps": [],
+    "route": "deep",
+    "auto_approve_blocked": false
+  },
+  "loop": {
+    "steps_used": 4,
+    "max_steps": 6,
+    "step_limit_reached": false,
+    "final_content": "Controlled tool plan complete.",
+    "workflow_grounding_guard_calls": 0
+  },
+  "tool_calls": [
+    {
+      "step": 1,
+      "call_index": 1,
+      "id": "call_1",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "accounting",
+        "query": "pending litigation provision probable outflow reliable estimate",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): accounting:IAS 37.",
+        "facts": {
+          "results": [
+            {
+              "id": "IAS 37",
+              "domain": "accounting",
+              "title": "Provisions, Contingent Liabilities and Contingent Assets",
+              "paraphrase": "A provision is recognised when the entity has a present obligation from a past event, an outflow of resources is probable, and the amount can be estimated reliably. Contingent liabilities are disclosed rather than recognised unless the recognition criteria are met.",
+              "not_for": [
+                "audit procedure design",
+                "company approval limits"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "IAS 37",
+            "domain": "accounting",
+            "title": "Provisions, Contingent Liabilities and Contingent Assets",
+            "paraphrase": "A provision is recognised when the entity has a present obligation from a past event, an outflow of resources is probable, and the amount can be estimated reliably. Contingent liabilities are disclosed rather than recognised unless the recognition criteria are met.",
+            "not_for": [
+              "audit procedure design",
+              "company approval limits"
+            ],
+            "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 50
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "call_index": 2,
+      "id": "call_2",
+      "name": "retrieve_standard",
+      "arguments": {
+        "domain": "auditing",
+        "query": "audit evidence sufficiency appropriateness",
+        "top_k": 3
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Retrieved 1 controlled standard card(s): auditing:ISA 500.",
+        "facts": {
+          "results": [
+            {
+              "id": "ISA 500",
+              "domain": "auditing",
+              "title": "Audit Evidence",
+              "paraphrase": "The auditor designs and performs audit procedures to obtain sufficient appropriate audit evidence to support the conclusions and the audit opinion. Appropriateness relates to relevance and reliability; sufficiency relates to the quantity of evidence.",
+              "not_for": [
+                "accounting recognition or measurement",
+                "company approval limits"
+              ]
+            }
+          ],
+          "reason": null,
+          "missing_standards": [],
+          "note": null
+        },
+        "omitted_fields": [
+          "results[].source_url",
+          "results[].text_type",
+          "results[].score"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "id": "ISA 500",
+            "domain": "auditing",
+            "title": "Audit Evidence",
+            "paraphrase": "The auditor designs and performs audit procedures to obtain sufficient appropriate audit evidence to support the conclusions and the audit opinion. Appropriateness relates to relevance and reliability; sufficiency relates to the quantity of evidence.",
+            "not_for": [
+              "accounting recognition or measurement",
+              "company approval limits"
+            ],
+            "source_url": "https://www.ifac.org/knowledge-gateway/audit-assurance",
+            "text_type": "paraphrase_not_authoritative",
+            "score": 30
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "call_index": 3,
+      "id": "call_3",
+      "name": "verify_citations",
+      "arguments": {
+        "citations": [
+          {
+            "slot": "accounting",
+            "id": "IAS 37"
+          },
+          {
+            "slot": "auditing",
+            "id": "ISA 500"
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "observation": {
+        "status": "ok",
+        "summary": "Citation verification: 2/2 supported or existing; wrong_slot=false; missing_citation=false; not_applicable=false; missing_evidence=false.",
+        "facts": {
+          "results": [
+            {
+              "slot": "accounting",
+              "id": "IAS 37",
+              "status": "SUPPORTED",
+              "title": "Provisions, Contingent Liabilities and Contingent Assets",
+              "detail": "IAS 37 exists in the accounting library and covers litigation_provision; proposition must stay within the paraphrase."
+            },
+            {
+              "slot": "auditing",
+              "id": "ISA 500",
+              "status": "SUPPORTED",
+              "title": "Audit Evidence",
+              "detail": "ISA 500 exists in the auditing library and covers litigation_provision; proposition must stay within the paraphrase."
+            }
+          ],
+          "checked_question_type": "litigation_provision",
+          "checked_topics": [
+            "litigation_provision",
+            "provision",
+            "contingent_liability",
+            "pending_litigation",
+            "audit_evidence"
+          ],
+          "all_standard_citations_verified": true,
+          "has_wrong_slot": false,
+          "has_missing_citation": false,
+          "has_not_applicable": false,
+          "has_missing_evidence": false
+        },
+        "omitted_fields": [
+          "input_citations_raw_echo"
+        ],
+        "next_action": "answer_user"
+      },
+      "result": {
+        "ok": true,
+        "results": [
+          {
+            "slot": "accounting",
+            "id": "IAS 37",
+            "status": "SUPPORTED",
+            "title": "Provisions, Contingent Liabilities and Contingent Assets",
+            "detail": "IAS 37 exists in the accounting library and covers litigation_provision; proposition must stay within the paraphrase.",
+            "applied_to": [
+              "provision",
+              "contingent_liability",
+              "litigation_provision",
+              "pending_litigation"
+            ]
+          },
+          {
+            "slot": "auditing",
+            "id": "ISA 500",
+            "status": "SUPPORTED",
+            "title": "Audit Evidence",
+            "detail": "ISA 500 exists in the auditing library and covers litigation_provision; proposition must stay within the paraphrase.",
+            "applied_to": [
+              "audit_evidence",
+              "substantive_procedures",
+              "audit_procedure"
+            ]
+          }
+        ],
+        "checked_question_type": "litigation_provision",
+        "checked_topics": [
+          "litigation_provision",
+          "provision",
+          "contingent_liability",
+          "pending_litigation",
+          "audit_evidence"
+        ],
+        "all_standard_citations_verified": true,
+        "has_wrong_slot": false,
+        "has_missing_citation": false,
+        "has_not_applicable": false,
+        "has_missing_evidence": false
+      }
+    }
+  ],
+  "retrieval": {
+    "accounting": {
+      "query": "pending litigation provision probable outflow reliable estimate",
+      "results": [
+        {
+          "id": "IAS 37",
+          "domain": "accounting",
+          "title": "Provisions, Contingent Liabilities and Contingent Assets",
+          "score": 50
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    },
+    "auditing": {
+      "query": "audit evidence sufficiency appropriateness",
+      "results": [
+        {
+          "id": "ISA 500",
+          "domain": "auditing",
+          "title": "Audit Evidence",
+          "score": 30
+        }
+      ],
+      "reason": null,
+      "missing_standards": [],
+      "note": null
+    }
+  },
+  "policies": [],
+  "citations": [
+    {
+      "slot": "accounting",
+      "id": "IAS 37"
+    },
+    {
+      "slot": "auditing",
+      "id": "ISA 500"
+    }
+  ],
+  "citation_verification": {
+    "results": [
+      {
+        "slot": "accounting",
+        "id": "IAS 37",
+        "status": "SUPPORTED",
+        "title": "Provisions, Contingent Liabilities and Contingent Assets",
+        "detail": "IAS 37 exists in the accounting library and covers litigation_provision; proposition must stay within the paraphrase.",
+        "applied_to": [
+          "provision",
+          "contingent_liability",
+          "litigation_provision",
+          "pending_litigation"
+        ]
+      },
+      {
+        "slot": "auditing",
+        "id": "ISA 500",
+        "status": "SUPPORTED",
+        "title": "Audit Evidence",
+        "detail": "ISA 500 exists in the auditing library and covers litigation_provision; proposition must stay within the paraphrase.",
+        "applied_to": [
+          "audit_evidence",
+          "substantive_procedures",
+          "audit_procedure"
+        ]
+      }
+    ],
+    "checked_question_type": "litigation_provision",
+    "checked_topics": [
+      "litigation_provision",
+      "provision",
+      "contingent_liability",
+      "pending_litigation",
+      "audit_evidence"
+    ],
+    "all_standard_citations_verified": true,
+    "has_wrong_slot": false,
+    "has_missing_citation": false,
+    "has_not_applicable": false,
+    "has_missing_evidence": false
+  },
+  "verdict": {
+    "decision": "auto_pass_candidate",
+    "primary_verdict": "AUTO-PASS CANDIDATE — HUMAN SIGN-OFF STILL REQUIRED",
+    "auto_approve_blocked": false,
+    "reasons": [],
+    "accounting_standards": [
+      "IAS 37"
+    ],
+    "auditing_standards": [
+      "ISA 500"
+    ],
+    "policy_ids": [],
+    "evidence_gaps": [],
+    "policy_exception": false,
+    "excess_cny": 0,
+    "redline": false,
+    "redline_codes": [],
+    "insufficient_basis": false,
+    "scope": "in_scope"
+  },
+  "trace": {
+    "telemetry": "local_only",
+    "note": "Local span recorder. Not a Sentry-ingested trace; set SENTRY_DSN and run a live model call to enable the Sentry adapter.",
+    "run_id": "run_exp-0004_0e88f8eb",
+    "mode": "MOCK",
+    "conversation_id": "EXP-0004",
+    "spans": [
+      {
+        "trace_id": "run_exp-0004_0e88f8eb",
+        "span_id": "sp_f1af2d65-f7a",
+        "parent_span_id": null,
+        "name": "invoke_agent Assurance Infiltrator",
+        "op": "gen_ai.invoke_agent",
+        "phase": "root",
+        "start_time": "2026-12-25T05:06:21.163Z",
+        "end_time": "2026-12-25T05:06:21.165Z",
+        "duration_ms": 2,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.pipeline.name": "assurance-infiltrator",
+          "gen_ai.conversation.id": "EXP-0004",
+          "assurance.mode": "MOCK",
+          "assurance.run_id": "run_exp-0004_0e88f8eb",
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "assurance.public_trace": true,
+          "assurance.hidden_cot_exposed": false,
+          "assurance.redaction_applied": true,
+          "assurance.span_count": 7,
+          "assurance.tool_call_count": 6,
+          "assurance.chat_call_count": 0,
+          "assurance.verdict": "auto_pass_candidate"
+        }
+      },
+      {
+        "trace_id": "run_exp-0004_0e88f8eb",
+        "span_id": "sp_b9f96dc1-005",
+        "parent_span_id": "sp_f1af2d65-f7a",
+        "name": "execute_tool get_claim",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.163Z",
+        "end_time": "2026-12-25T05:06:21.163Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "get_claim",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0004\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0004",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"claim_id\":\"EXP-0004\",\"category\":\"litigation_provision\",\"amount_cny\":320000,\"currency\":null}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0004_0e88f8eb",
+        "span_id": "sp_10035cd9-5f5",
+        "parent_span_id": "sp_f1af2d65-f7a",
+        "name": "execute_tool check_scope_boundary",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.163Z",
+        "end_time": "2026-12-25T05:06:21.163Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "check_scope_boundary",
+          "gen_ai.tool.call.arguments": "{\"request_chars\":272}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0004",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"in_scope\":true,\"scope\":\"in_scope\",\"matched\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0004_0e88f8eb",
+        "span_id": "sp_7ca0372b-b4b",
+        "parent_span_id": "sp_f1af2d65-f7a",
+        "name": "execute_tool evaluate_expense_rules",
+        "op": "gen_ai.execute_tool",
+        "phase": "precheck",
+        "start_time": "2026-12-25T05:06:21.163Z",
+        "end_time": "2026-12-25T05:06:21.163Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "evaluate_expense_rules",
+          "gen_ai.tool.call.arguments": "{\"claim_id\":\"EXP-0004\"}",
+          "assurance.tool.phase": "precheck",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0004",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"scope\":\"in_scope\",\"route\":\"deep\",\"redline\":false,\"redline_codes\":[],\"policy_exception\":false,\"excess_cny\":0,\"evidence_gap_count\":0,\"flag_codes\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0004_0e88f8eb",
+        "span_id": "sp_77b1a37c-54d",
+        "parent_span_id": "sp_f1af2d65-f7a",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.163Z",
+        "end_time": "2026-12-25T05:06:21.164Z",
+        "duration_ms": 1,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"accounting\",\"query\":\"pending litigation provision probable outflow reliable estimate\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0004",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"IAS 37\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0004_0e88f8eb",
+        "span_id": "sp_3b923b22-369",
+        "parent_span_id": "sp_f1af2d65-f7a",
+        "name": "execute_tool retrieve_standard",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.164Z",
+        "end_time": "2026-12-25T05:06:21.164Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "retrieve_standard",
+          "gen_ai.tool.call.arguments": "{\"domain\":\"auditing\",\"query\":\"audit evidence sufficiency appropriateness\",\"top_k\":3}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0004",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"result_count\":1,\"standard_ids\":[\"ISA 500\"],\"reason\":null,\"missing_standards\":[]}",
+          "assurance.tool.ok": true
+        }
+      },
+      {
+        "trace_id": "run_exp-0004_0e88f8eb",
+        "span_id": "sp_66705241-f2f",
+        "parent_span_id": "sp_f1af2d65-f7a",
+        "name": "execute_tool verify_citations",
+        "op": "gen_ai.execute_tool",
+        "phase": "loop",
+        "start_time": "2026-12-25T05:06:21.164Z",
+        "end_time": "2026-12-25T05:06:21.164Z",
+        "duration_ms": 0,
+        "status": "ok",
+        "attributes": {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.agent.name": "Assurance Infiltrator",
+          "gen_ai.tool.name": "verify_citations",
+          "gen_ai.tool.call.arguments": "{\"citation_count\":2,\"slots\":[\"accounting\",\"auditing\"],\"ids\":[\"IAS 37\",\"ISA 500\"]}",
+          "assurance.tool.phase": "loop",
+          "assurance.redaction_applied": true,
+          "assurance.agent_version": "0.2.0",
+          "assurance.schema_version": "trace.v1",
+          "gen_ai.conversation.id": "EXP-0004",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"all_standard_citations_verified\":true,\"has_wrong_slot\":false,\"has_missing_citation\":false,\"has_not_applicable\":false,\"has_missing_evidence\":false,\"status_counts\":{\"SUPPORTED\":2}}",
+          "assurance.tool.ok": true
+        }
+      }
+    ]
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice."
+}

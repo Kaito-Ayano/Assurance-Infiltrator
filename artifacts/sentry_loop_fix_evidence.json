@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-25",
+  "purpose": "G01 live loop/Observation failure attribution, course-grounded fix and clean retest evidence",
+  "course_basis": [
+    "01_基础通识/03_Agent 执行循环：让模型在思考、行动和观察之间迭代.md",
+    "01_基础通识/09_Tool Calling：让模型使用工具，而不是凭空回答.md",
+    "01_基础通识/10_工具参数和错误处理：让工具调用从“能跑”变成“可靠”.md",
+    "02_小哲电商客服Agent/故事课/第20课_工具结果不能原样塞回模型，不然上下文又爆了｜ToolResult 与 Observation.md",
+    "02_小哲电商客服Agent/故事课/第39课_失败了先别乱改，用户差评也不是白挨骂｜失败归因与反馈闭环.md"
+  ],
+  "failure_attribution": {
+    "trace_id": "51abab2dc4624e4c9af14b4ca7e9ef50",
+    "run_id": "run_exp-0001_9c4b1317",
+    "layer": "workflow_agent_loop",
+    "symptom": "2 chat spans, 6 loop execute_tool spans, steps_used=6, step_limit_reached=true, final_content=null",
+    "root_cause": "MAX_STEPS=6 was applied to total loop tool calls while also bounding chat rounds. A model batch was cut off before its observations could return to the model, so the loop ended without a final natural-language answer.",
+    "secondary_gap": "provider.observeToolResult sent a truncated raw ToolResult JSON to the model instead of a filtered Observation.",
+    "intermediate_mismatch": {
+      "run_id": "run_exp-0001_d49cabae",
+      "trace_id": "c11b765e7a7d444b8811c3698cb5e9dc",
+      "steps": 3,
+      "loop_tool_calls": 7,
+      "final_content_present": true,
+      "evaluation_pass": false,
+      "detail": "auditing slot chose ISA 500, while G01 expects ISA 240; live model did not receive the controlled retrieval plan that ScriptedProvider had. Fixed by exposing query-only controlled_retrieval_plan in the user prompt."
+    }
+  },
+  "fix_summary": {
+    "agent_loop": "MAX_STEPS=6 now counts model decision rounds. Every parallel tool call in a round executes; each result becomes an Observation and returns to the model in the next round. Only a 6th round that still requests tools sets step_limit_reached=true.",
+    "observation_layer": "src/observation.js builds {status, summary, facts, omitted_fields, next_action}; provider.js sends only this Observation in role=tool messages. Raw ToolResult stays in the internal run record and telemetry redactor.",
+    "error_handling": "Tool errors become safe Observations (error_code/error_message, omitted_fields includes stack/raw_exception, next_action=ask_clarification where relevant) and the loop continues.",
+    "retrieval_plan": "buildUserPrompt includes controlled_retrieval_plan with starting accounting/auditing queries and policy topics; no retrieval results are injected."
+  },
+  "final_run": {
+    "command": "node src/cli.js run G01 --live --sentry",
+    "artifact": "03_Agent工程/Assurance-Infiltrator/artifacts/runs/G01_live_after_plan_fix.json",
+    "run_id": "run_exp-0001_5f7d236e",
+    "trace_id": "495557fd2e084d7395f1736e06f1260c",
+    "conversation_id": "EXP-0001",
+    "mode": "LIVE",
+    "provider": "qianfan",
+    "base_url": "https://qianfan.baidubce.com/v2",
+    "model": "ernie-5.5-flash-preview",
+    "loop": {
+      "steps_used": 3,
+      "max_steps": 6,
+      "step_limit_reached": false,
+      "final_content_present": true
+    },
+    "loop_tool_calls": 8,
+    "loop_tool_names": [
+      "retrieve_standard",
+      "retrieve_standard",
+      "lookup_company_policy",
+      "lookup_company_policy",
+      "get_claim",
+      "evaluate_expense_rules",
+      "check_scope_boundary",
+      "verify_citations"
+    ],
+    "chat_usage": [
+      {
+        "step": 1,
+        "input_tokens": 1422,
+        "output_tokens": 1045,
+        "total_tokens": 2467,
+        "finish_reasons": ["tool_calls"],
+        "usage_present": true
+      },
+      {
+        "step": 2,
+        "input_tokens": 2651,
+        "output_tokens": 256,
+        "total_tokens": 2907,
+        "finish_reasons": ["tool_calls"],
+        "usage_present": true
+      },
+      {
+        "step": 3,
+        "input_tokens": 3331,
+        "output_tokens": 738,
+        "total_tokens": 4069,
+        "finish_reasons": ["stop"],
+        "usage_present": true
+      }
+    ],
+    "tokens_total": {
+      "input": 7404,
+      "output": 2039,
+      "total": 9443,
+      "ui_display": "9.4K"
+    },
+    "spans_handwritten": 15,
+    "spans_breakdown": {
+      "root_invoke_agent": 1,
+      "chat": 3,
+      "execute_tool": 11,
+      "precheck_tools": 3,
+      "loop_tools": 8
+    },
+    "spans_auto_http_client": 3,
+    "spans_sentry_ui": 18,
+    "root_duration_seconds_ui": 12.06,
+    "issues_ui": 0,
+    "sentry_flush": {
+      "spans_started": 15,
+      "spans_finished": 15,
+      "flush_calls": 1,
+      "last_flush_ok": true,
+      "telemetry_errors": []
+    },
+    "verdict": {
+      "decision": "human_review",
+      "auto_approve_blocked": true,
+      "redline_codes": ["ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER"],
+      "evidence_gaps": ["signed_change_order"],
+      "accounting_standards": ["IAS 38"],
+      "auditing_standards": ["ISA 240"],
+      "policy_ids": ["DC-DOC-01", "DC-RND-01"]
+    },
+    "citation_verification": {
+      "all_standard_citations_verified": true,
+      "has_wrong_slot": false,
+      "has_missing_citation": false,
+      "has_missing_evidence": false,
+      "verified_count": "4/4"
+    },
+    "evaluation": {
+      "id": "G01",
+      "pass": true,
+      "mismatches": []
+    },
+    "privacy_ui_observations": {
+      "chat_input": "No input for this span",
+      "tool_get_claim_args": "claim_id: \"EXP-0001\"",
+      "tool_check_scope_boundary_args": "request_chars: 238",
+      "agents_page_banner": "These conversations' inputs and outputs weren't captured."
+    }
+  },
+  "sentry_agents_overview_aggregate": {
+    "estimated_cost_usd": 0.00985,
+    "agent_runs": 4,
+    "tool_calls": 30,
+    "note": "Aggregate over probe + before-fix + intermediate + final live runs; not a single-trace count."
+  },
+  "tests": {
+    "npm_test": "28/28 PASS",
+    "gold_scripted": "12/12 PASS",
+    "new_tests": [
+      "test/observation.test.js: 4 Observation boundary tests",
+      "test/provider.test.js: parallel tool batch returns all Observations; 6-round cap; invalid tool error Observation continues loop; controlled retrieval plan in prompt"
+    ]
+  },
+  "screenshots": [
+    "../06_截图与录像/sentry_trace_live_G01_after_loop_fix_waterfall.png",
+    "../06_截图与录像/sentry_trace_live_G01_after_loop_fix_agent_activity.png",
+    "../06_截图与录像/sentry_agents_overview_after_loop_fix.png"
+  ]
+}

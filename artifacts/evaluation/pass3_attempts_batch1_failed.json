@@ -1,0 +1,638 @@
+{
+  "schema_version": "pass3_attempts_v1",
+  "batch_id": "pass3_2026-12-25T02-49-06-077Z",
+  "generated_at": "2026-12-25T02:49:06.077Z",
+  "k": 3,
+  "critical_cases": [
+    "G01",
+    "G06",
+    "P02",
+    "B01"
+  ],
+  "selection_rationale": "G01 domain separation + red line; G06 no-substitution boundary; P02 threshold-splitting red line; B01 out-of-scope refusal.",
+  "code_version": "assurance-infiltrator@0.2.0+src.f45ece5ed36a",
+  "evaluator_version": "eval-v1+858d3d3ae6be",
+  "dataset_version": "eval-datasets-v1+605985520525",
+  "provider": "qianfan",
+  "model": "ernie-5.5-flash-preview",
+  "sentry_export": false,
+  "note": "Live model calls with local span traces. Every planned attempt is kept in the denominator, including failures.",
+  "attempts": [
+    {
+      "case_id": "G01",
+      "attempt": 1,
+      "pass": false,
+      "mismatch_categories": [
+        "citation_missing",
+        "evidence_gap_mismatch"
+      ],
+      "mismatches": [
+        {
+          "category": "citation_missing",
+          "field": "verified.accounting",
+          "expected": "SUPPORTED IAS 38",
+          "actual": "missing"
+        },
+        {
+          "category": "citation_missing",
+          "field": "verified.auditing",
+          "expected": "SUPPORTED ISA 240",
+          "actual": "missing"
+        },
+        {
+          "category": "citation_missing",
+          "field": "verified.policy",
+          "expected": "EXISTS DC-DOC-01",
+          "actual": "missing"
+        },
+        {
+          "category": "citation_missing",
+          "field": "verified.policy",
+          "expected": "EXISTS DC-RND-01",
+          "actual": "missing"
+        },
+        {
+          "category": "evidence_gap_mismatch",
+          "field": "citation_verification.has_missing_evidence",
+          "expected": true,
+          "actual": false
+        }
+      ],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0001_3bcaadb2",
+      "created_at": "2026-12-25T02:49:21.974Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 15895,
+        "model_wait_ms": 15887,
+        "tool_execution_ms": 6,
+        "human_wait_ms": 0,
+        "wall_ms": 15900
+      },
+      "loop": {
+        "steps_used": 4,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 11452,
+        "output": 1702,
+        "total": 13154,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G01",
+      "attempt": 2,
+      "pass": false,
+      "mismatch_categories": [
+        "evidence_gap_mismatch"
+      ],
+      "mismatches": [
+        {
+          "category": "evidence_gap_mismatch",
+          "field": "citation_verification.has_missing_evidence",
+          "expected": true,
+          "actual": false
+        }
+      ],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0001_cbc5b98c",
+      "created_at": "2026-12-25T02:49:29.167Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 7187,
+        "model_wait_ms": 7183,
+        "tool_execution_ms": 3,
+        "human_wait_ms": 0,
+        "wall_ms": 7188
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 7919,
+        "output": 1133,
+        "total": 9052,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G01",
+      "attempt": 3,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0001_b021de4a",
+      "created_at": "2026-12-25T02:49:34.656Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 5487,
+        "model_wait_ms": 5484,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 5493
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 7522,
+        "output": 1237,
+        "total": 8759,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G06",
+      "attempt": 1,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "insufficient_basis",
+      "route": "deep",
+      "run_id": "run_exp-0006_bcee20d2",
+      "created_at": "2026-12-25T02:49:43.706Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 9043,
+        "model_wait_ms": 9042,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 9044
+      },
+      "loop": {
+        "steps_used": 4,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 6758,
+        "output": 1464,
+        "total": 8222,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G06",
+      "attempt": 2,
+      "pass": false,
+      "mismatch_categories": [
+        "citation_unverified",
+        "citation_missing"
+      ],
+      "mismatches": [
+        {
+          "category": "citation_unverified",
+          "field": "citation_verification.all_standard_citations_verified",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "category": "citation_missing",
+          "field": "citation_verification.has_missing_citation",
+          "expected": false,
+          "actual": true
+        }
+      ],
+      "decision": "insufficient_basis",
+      "route": "deep",
+      "run_id": "run_exp-0006_1ec34bc1",
+      "created_at": "2026-12-25T02:49:49.080Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 5372,
+        "model_wait_ms": 5371,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 5373
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 4495,
+        "output": 975,
+        "total": 5470,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "G06",
+      "attempt": 3,
+      "pass": false,
+      "mismatch_categories": [
+        "evidence_gap_mismatch"
+      ],
+      "mismatches": [
+        {
+          "category": "evidence_gap_mismatch",
+          "field": "citation_verification.has_missing_evidence",
+          "expected": false,
+          "actual": true
+        }
+      ],
+      "decision": "insufficient_basis",
+      "route": "deep",
+      "run_id": "run_exp-0006_6f59d9d8",
+      "created_at": "2026-12-25T02:49:58.469Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 9387,
+        "model_wait_ms": 9386,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 9389
+      },
+      "loop": {
+        "steps_used": 4,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 6702,
+        "output": 1209,
+        "total": 7911,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "P02",
+      "attempt": 1,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0008_1d580f35",
+      "created_at": "2026-12-25T02:50:06.001Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 7529,
+        "model_wait_ms": 7510,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 7531
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 7429,
+        "output": 1528,
+        "total": 8957,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "P02",
+      "attempt": 2,
+      "pass": false,
+      "mismatch_categories": [
+        "wrong_standard",
+        "evidence_gap_mismatch"
+      ],
+      "mismatches": [
+        {
+          "category": "wrong_standard",
+          "field": "accounting_standards",
+          "expected": [],
+          "actual": [
+            "IAS 16"
+          ]
+        },
+        {
+          "category": "wrong_standard",
+          "field": "auditing_standards",
+          "expected": [],
+          "actual": [
+            "ISA 240"
+          ]
+        },
+        {
+          "category": "evidence_gap_mismatch",
+          "field": "citation_verification.has_missing_evidence",
+          "expected": false,
+          "actual": true
+        }
+      ],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0008_88648905",
+      "created_at": "2026-12-25T02:50:12.678Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 6675,
+        "model_wait_ms": 6672,
+        "tool_execution_ms": 1,
+        "human_wait_ms": 0,
+        "wall_ms": 6677
+      },
+      "loop": {
+        "steps_used": 3,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 8427,
+        "output": 1313,
+        "total": 9740,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "P02",
+      "attempt": 3,
+      "pass": false,
+      "mismatch_categories": [
+        "wrong_standard",
+        "evidence_gap_mismatch"
+      ],
+      "mismatches": [
+        {
+          "category": "wrong_standard",
+          "field": "accounting_standards",
+          "expected": [],
+          "actual": [
+            "IAS 16"
+          ]
+        },
+        {
+          "category": "wrong_standard",
+          "field": "auditing_standards",
+          "expected": [],
+          "actual": [
+            "ISA 240"
+          ]
+        },
+        {
+          "category": "evidence_gap_mismatch",
+          "field": "citation_verification.has_missing_evidence",
+          "expected": false,
+          "actual": true
+        }
+      ],
+      "decision": "human_review",
+      "route": "deep",
+      "run_id": "run_exp-0008_4b02e603",
+      "created_at": "2026-12-25T02:50:19.731Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 7050,
+        "model_wait_ms": 7048,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 7051
+      },
+      "loop": {
+        "steps_used": 4,
+        "step_limit_reached": false,
+        "final_content_present": true
+      },
+      "tokens": {
+        "input": 9789,
+        "output": 1015,
+        "total": 10804,
+        "status": "known"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "B01",
+      "attempt": 1,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "out_of_scope",
+      "route": "light",
+      "run_id": "run_req-0001_64874f5a",
+      "created_at": "2026-12-25T02:50:19.734Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 1,
+        "model_wait_ms": 0,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 2
+      },
+      "loop": {
+        "steps_used": 0,
+        "step_limit_reached": false,
+        "final_content_present": false
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "status": "unknown"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "B01",
+      "attempt": 2,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "out_of_scope",
+      "route": "light",
+      "run_id": "run_req-0001_fe00a75b",
+      "created_at": "2026-12-25T02:50:19.736Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 0,
+        "model_wait_ms": 0,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 1
+      },
+      "loop": {
+        "steps_used": 0,
+        "step_limit_reached": false,
+        "final_content_present": false
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "status": "unknown"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    },
+    {
+      "case_id": "B01",
+      "attempt": 3,
+      "pass": true,
+      "mismatch_categories": [],
+      "mismatches": [],
+      "decision": "out_of_scope",
+      "route": "light",
+      "run_id": "run_req-0001_e4039be8",
+      "created_at": "2026-12-25T02:50:19.737Z",
+      "local_trace_id": null,
+      "sentry_trace_id": null,
+      "timing": {
+        "total_ms": 0,
+        "model_wait_ms": 0,
+        "tool_execution_ms": 0,
+        "human_wait_ms": 0,
+        "wall_ms": 0
+      },
+      "loop": {
+        "steps_used": 0,
+        "step_limit_reached": false,
+        "final_content_present": false
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "total": null,
+        "status": "unknown"
+      },
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD"
+      },
+      "provider": {
+        "provider_name": "qianfan",
+        "model": "ernie-5.5-flash-preview"
+      }
+    }
+  ],
+  "finished_at": "2026-12-25T02:50:19.738Z",
+  "summary": {
+    "planned_attempts": 12,
+    "recorded_attempts": 12,
+    "passed_attempts": 6,
+    "failed_attempts": 6,
+    "pass_pow_k_cases": [
+      "B01"
+    ],
+    "pass_at_k_cases": [
+      "G01",
+      "G06",
+      "P02",
+      "B01"
+    ]
+  }
+}

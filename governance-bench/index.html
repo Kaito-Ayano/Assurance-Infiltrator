@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en-GB" data-theme-enabled="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assurance Infiltrator — 03 GOVERNANCE console</title>
+<link rel="icon" type="image/svg+xml" href="../overview/assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../ui/theme-red.css">
+<script src="../ui/theme-red.js"></script>
+</head>
+<body>
+<canvas id="glyphs" aria-hidden="true"></canvas>
+<canvas id="glyphs-local" aria-hidden="true"></canvas>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <img src="../overview/assets/logo.svg" alt="Assurance Infiltrator logo">
+      <div class="brand-text"><span class="a">ASSURANCE</span><span class="b">INFILTRATOR</span></div>
+      <span class="slash">/</span>
+      <span class="module-pill"><svg class="ico ico-sm"><use href="#i-shield"></use></svg>03 GOVERNANCE</span>
+    </div>
+
+    <nav class="tabs" aria-label="Modules">
+      <a class="tab" href="../overview/index.html"><b>00</b><svg class="ico ico-sm"><use href="#i-radar"></use></svg>OVERVIEW</a>
+      <a class="tab" href="../run-console/index.html"><b>01</b><svg class="ico ico-sm"><use href="#i-terminal"></use></svg>RUN</a>
+      <a class="tab" href="../review-desk/index.html#02"><b>02</b><svg class="ico ico-sm"><use href="#i-search"></use></svg>REVIEW</a>
+      <span class="tab active" aria-current="page"><b>03</b><svg class="ico ico-sm"><use href="#i-shield"></use></svg>GOVERNANCE</span>
+      <a class="tab" href="../fraud-case/index.html"><b>04</b><svg class="ico ico-sm"><use href="#i-case"></use></svg>CASE FILE</a>
+      <a class="tab" href="../ask-config/index.html"><b>05</b><svg class="ico ico-sm"><use href="#i-sliders"></use></svg>ASK &amp; CONFIG</a>
+    </nav>
+
+    <div class="status" aria-live="polite">
+      <span class="item">DATASET <strong id="status-dataset">—</strong></span>
+      <span class="item">RUNS <strong id="status-runs">—</strong></span>
+      <span class="item">CASES <strong id="status-cases">—</strong></span>
+      <span class="item trace-item">TRACE <strong id="status-trace">—</strong></span>
+      <span class="idem" id="status-mode">READ-ONLY</span>
+      <button type="button" class="theme-toggle" data-theme-toggle>LIGHT MODE</button>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <section class="gov-head" aria-label="Governance page heading">
+      <div>
+        <span class="gh-kicker">03 GOVERNANCE · READ-ONLY EVIDENCE CONSOLE</span>
+        <h1>GOVERNANCE BENCH · <span class="gh">EVIDENCE READINESS</span></h1>
+        <p>Six-dimension maturity, a 12-risk register and a 90-day action plan computed from the imported run and review decisions. Every score points to a formula; nothing here is a slider.</p>
+      </div>
+    </section>
+    <section class="command-bar" aria-label="Data import and sample controls">
+      <h2 class="sr-only">Data import and sample controls</h2>
+      <div class="cmd-left">
+        <button class="btn-import" id="btn-import-run" type="button"><svg class="ico ico-sm"><use href="#i-database"></use></svg>IMPORT AUDIT_RUN</button>
+        <button class="btn-import" id="btn-import-decision" type="button"><svg class="ico ico-sm"><use href="#i-key"></use></svg>IMPORT REVIEW_DECISION</button>
+        <span class="drop-hint">DROP JSON FILES ANYWHERE</span>
+        <span class="cmd-sep">/</span>
+        <button class="link-btn" id="btn-sample-live" type="button">G01 LIVE + ADOPT</button>
+        <button class="link-btn" id="btn-sample-related" type="button">A03 MOCK + REQUEST</button>
+      </div>
+      <div class="cmd-right">
+        <button class="link-btn" id="btn-export-diagnostic" type="button"><svg class="ico ico-sm"><use href="#i-trace"></use></svg>EXPORT DIAGNOSTIC JSON</button>
+        <span class="coverage" id="data-coverage">Loading evidence…</span>
+      </div>
+    </section>
+    <div class="import-note" id="import-note" role="status"></div>
+
+    <section class="kpi-strip" aria-label="Governance KPIs">
+      <h2 class="sr-only">Governance KPIs</h2>
+      <article class="kpi">
+        <div class="kh"><svg class="ico ico-sm"><use href="#i-ledger"></use></svg>DATASET</div>
+        <div class="kv" id="kpi-dataset">—</div>
+        <div class="ks" id="kpi-dataset-sub">runs / cases</div>
+      </article>
+      <article class="kpi">
+        <div class="kh"><svg class="ico ico-sm"><use href="#i-shield"></use></svg>AUTO-PASS SUGGEST</div>
+        <div class="kv green" id="kpi-auto-pass">—</div>
+        <div class="ks" id="kpi-auto-pass-sub">—</div>
+      </article>
+      <article class="kpi">
+        <div class="kh"><svg class="ico ico-sm"><use href="#i-alert"></use></svg>OVERRIDE RATE</div>
+        <div class="kv amber" id="kpi-override">—</div>
+        <div class="ks" id="kpi-override-sub">—</div>
+      </article>
+      <article class="kpi">
+        <div class="kh"><svg class="ico ico-sm"><use href="#i-packet"></use></svg>EVIDENCE REQUEST</div>
+        <div class="kv amber" id="kpi-evidence-request">—</div>
+        <div class="ks" id="kpi-evidence-request-sub">—</div>
+      </article>
+      <article class="kpi">
+        <div class="kh"><svg class="ico ico-sm"><use href="#i-lock"></use></svg>HITL COVERAGE</div>
+        <div class="kv cyan" id="kpi-hitl">—</div>
+        <div class="ks" id="kpi-hitl-sub">—</div>
+      </article>
+      <article class="kpi">
+        <div class="kh"><svg class="ico ico-sm"><use href="#i-trace"></use></svg>P95 LATENCY</div>
+        <div class="kv" id="kpi-p95">—</div>
+        <div class="ks" id="kpi-p95-sub">—</div>
+      </article>
+      <article class="kpi">
+        <div class="kh"><svg class="ico ico-sm"><use href="#i-chip"></use></svg>TOKENS</div>
+        <div class="kv" id="kpi-tokens">—</div>
+        <div class="ks" id="kpi-tokens-sub">—</div>
+      </article>
+      <article class="kpi">
+        <div class="kh"><svg class="ico ico-sm"><use href="#i-database"></use></svg>COST ESTIMATE</div>
+        <div class="kv amber" id="kpi-cost">—</div>
+        <div class="ks" id="kpi-cost-sub">—</div>
+      </article>
+    </section>
+
+    <section class="middle-grid">
+      <h2 class="sr-only">Maturity radar and 12-risk register</h2>
+      <div class="panel maturity-panel">
+        <div class="panel-h">
+          <span class="label"><svg class="ico ico-sm"><use href="#i-radar"></use></svg>MATURITY // 6-DIM EVIDENCE RADAR</span>
+          <span class="right" id="maturity-meta">NO SLIDERS</span>
+        </div>
+        <div class="maturity-body">
+          <div class="radar-wrap">
+            <canvas id="radar" tabindex="0" aria-label="Six-dimension evidence maturity radar. Hover a dimension to inspect its formula; click to filter the risk register."></canvas>
+            <div class="gov-radar-tip" id="gov-radar-tip" role="status"></div>
+            <div class="gov-radar-hint" id="gov-radar-hint" title="Hover a dimension to inspect its formula; click to filter the risk register">HOVER / CLICK A DIM → FILTER RISKS</div>
+          </div>
+          <div class="maturity-list" id="maturity-list"></div>
+        </div>
+      </div>
+
+      <div class="panel risk-panel">
+        <div class="panel-h">
+          <span class="label"><svg class="ico ico-sm"><use href="#i-alert"></use></svg>12-RISK REGISTER // METRIC THRESHOLDS</span>
+          <span class="right" id="risk-meta">—</span>
+        </div>
+        <div class="risk-note">AI governance references (SR 11-7 · BCBS 239 · EU AI Act Art.13) — not audit standards.</div>
+        <div class="risk-filter-bar" id="risk-filter-bar" hidden>
+          <span>RADAR FILTER · <b id="risk-filter-label"></b></span>
+          <button type="button" id="risk-filter-clear">SHOW ALL RISKS</button>
+        </div>
+        <div class="risk-table-wrap">
+          <table class="risk-table">
+            <colgroup>
+              <col class="c-id"><col class="c-risk"><col class="c-metric"><col class="c-val"><col class="c-thr"><col class="c-status"><col class="c-action">
+            </colgroup>
+            <thead>
+              <tr><th>ID</th><th>RISK</th><th>METRIC</th><th>VALUE</th><th>THRESHOLD</th><th>STATUS</th><th>ACTION</th></tr>
+            </thead>
+            <tbody id="risk-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel plan-panel" aria-label="90-day action plan">
+      <h2 class="sr-only">90-day action plan</h2>
+      <div class="panel-h">
+        <span class="label"><svg class="ico ico-sm"><use href="#i-target"></use></svg>90-DAY ACTION PLAN // AUTO-PRIORITISED</span>
+        <span class="right" id="plan-priority">—</span>
+      </div>
+      <div class="plan-tools">
+        <div class="plan-rule" id="plan-rule">—</div>
+        <div class="plan-actions">
+          <button class="btn-import" id="btn-export-plan-json" type="button"><svg class="ico ico-sm"><use href="#i-database"></use></svg>EXPORT PLAN JSON</button>
+          <button class="btn-import" id="btn-export-plan-csv" type="button"><svg class="ico ico-sm"><use href="#i-ledger"></use></svg>EXPORT PLAN CSV</button>
+        </div>
+      </div>
+      <div class="plan-milestones" id="plan-milestones"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SYNTHETIC DEMO DATA · PRE-AUDIT ASSISTANCE ONLY · NOT A STATUTORY AUDIT OPINION</span>
+    <span class="r">AI GOVERNANCE REFERENCES: SR 11-7 · BCBS 239 · EU AI ACT ART.13 — NOT AUDIT STANDARDS · <b>03 GOVERNANCE console v0.5</b> · <span id="footer-state">NO RUN LOADED</span></span>
+  </footer>
+</div>
+
+<input type="file" id="file-run" accept=".json,application/json" multiple hidden>
+<input type="file" id="file-decision" accept=".json,application/json" multiple hidden>
+<div id="toast" class="toast" role="status"></div>
+<div id="fake-cursor" aria-hidden="true"></div>
+
+<!-- Original line icons, Kali tool-inspired metaphors. Not official tool logos. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-radar" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+    <path d="M12 12l6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M12 3.5a8.5 8.5 0 0 0-8.5 8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
+    <circle cx="15.2" cy="9.4" r="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-packet" viewBox="0 0 24 24">
+    <path d="M3 6.5h9.5l3 3-3 3H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M3 14.5h13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".65"/>
+    <path d="M16 14.5l2.5 2.5-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.5 9h3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+    <circle cx="19.5" cy="6.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-key" viewBox="0 0 24 24">
+    <circle cx="7.5" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M11 12h9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M16 12v3M18.5 12v2.2M21 12v3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="7.5" cy="12" r="1.1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-database" viewBox="0 0 24 24">
+    <ellipse cx="10" cy="5.5" rx="6.5" ry="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M3.5 5.5v9c0 1.5 2.9 2.7 6.5 2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M16.5 5.5v6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M3.5 10c0 1.5 2.9 2.7 6.5 2.7 1.1 0 2.2-.1 3.2-.4" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".65"/>
+    <path d="M15.5 16.5h5.5M18 13.8l3 2.7-3 2.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24">
+    <rect x="3" y="4.5" width="18" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M6.5 9l3 3-3 3M12 15h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24">
+    <path d="M3.5 9.2a13 13 0 0 1 17 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M6.5 12.5a8.5 8.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
+    <path d="M9.5 15.8a4 4 0 0 1 5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="12" cy="19" r="1.3" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-target" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="12" cy="12" r="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24">
+    <rect x="6.5" y="6.5" width="11" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <rect x="9.5" y="9.5" width="5" height="5" rx=".6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+    <path d="M8 3v3.5M12 3v3.5M16 3v3.5M8 17.5V21M12 17.5V21M16 17.5V21M3 8h3.5M3 12h3.5M3 16h3.5M17.5 8H21M17.5 12H21M17.5 16H21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M12 3l7 2.8v5.4c0 4.4-2.8 7.9-7 9.8-4.2-1.9-7-5.4-7-9.8V5.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M8.7 12.1l2.2 2.2 4.4-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-ledger" viewBox="0 0 24 24">
+    <path d="M6 3.5h8l4 4V20.5H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M8.5 11h7M8.5 14h7M8.5 17h4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
+  </symbol>
+  <symbol id="i-trace" viewBox="0 0 24 24">
+    <circle cx="5.5" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="18.5" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="18.5" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="18.5" cy="18.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M7.5 12h4.5c2 0 2.5-6.5 4.5-6.5M12 12h4.5M12 12c2 0 2.5 6.5 4.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M15.5 15.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M8.2 8.2l1.5 1.5M11.4 11.4l1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24">
+    <path d="M12 3.8l9 15.2H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 9v4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="12" cy="16.7" r="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <rect x="5" y="10.5" width="14" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="12" cy="15.5" r="1.1" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="i-case" viewBox="0 0 24 24"><path d="M3.5 7.2h6.1l1.8 2h9.1v10.3h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12.3h8M8 15.4h5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7.5" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="15" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="16.5" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<script src="sample/sample_bundle.js"></script>
+<script src="app.bundle.js"></script>
+</body>
+</html>

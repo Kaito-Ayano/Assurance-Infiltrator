@@ -1,0 +1,915 @@
+{
+  "schema_version": "eval_report_v1",
+  "report_id": "eval_v1_src.84a5b5a4e935",
+  "generated_at": "2026-12-25T05:30:37.563Z",
+  "entry": "Assurance Infiltrator",
+  "module": "P5 EVALUATION & REGRESSION",
+  "code_version": "assurance-infiltrator@0.2.0+src.84a5b5a4e935",
+  "evaluator_version": "eval-v1+e5f81df8c4c0",
+  "dataset_version": "eval-datasets-v1+605985520525",
+  "versions": {
+    "agent_version": "assurance-infiltrator@0.2.0",
+    "code_version": "assurance-infiltrator@0.2.0+src.84a5b5a4e935",
+    "agent_hash": "84a5b5a4e935",
+    "evaluator_version": "eval-v1+e5f81df8c4c0",
+    "evaluator_hash": "e5f81df8c4c0",
+    "dataset_version": "eval-datasets-v1+605985520525",
+    "dataset_hash": "605985520525",
+    "manifest": {
+      "agent_files": 14,
+      "evaluator_files": 7,
+      "dataset_files": 4
+    }
+  },
+  "conditions": [
+    {
+      "id": "gold-12",
+      "condition": "12/12 scripted gold cases pass deterministically",
+      "actual": "12/12",
+      "met": true
+    },
+    {
+      "id": "legacy-60",
+      "condition": "legacy detection 30/30, false positive 0/30, redline 4/4, RAG recall@3 30/30",
+      "actual": "{\"detection\":{\"passed\":30,\"total\":30,\"rate\":1},\"false_positive\":{\"flagged\":0,\"total\":30,\"rate\":0},\"redline_capture\":{\"passed\":4,\"total\":4,\"rate\":1},\"rag_recall_at_3\":{\"passed\":30,\"total\":30,\"rate\":1}}",
+      "met": true
+    },
+    {
+      "id": "negative-control",
+      "condition": "G01 standards-mix negative control is caught by domain_bleed and citation categories",
+      "actual": "domain_bleed, wrong_standard, forbidden_citation, citation_unverified, citation_wrong_slot, citation_missing",
+      "met": true
+    },
+    {
+      "id": "live-after",
+      "condition": "existing live G01 after-fix run passes the evaluator",
+      "actual": "PASS",
+      "met": true
+    },
+    {
+      "id": "pass-k",
+      "condition": "4 critical cases x 3 live attempts complete and all pass^k",
+      "actual": "4/4 cases pass^3; 12/12 attempts passed",
+      "met": true
+    },
+    {
+      "id": "version-binding",
+      "condition": "pass^3 attempts were produced with the same code/dataset version as this report",
+      "actual": "assurance-infiltrator@0.2.0+src.84a5b5a4e935 / eval-datasets-v1+605985520525",
+      "met": true
+    }
+  ],
+  "all_conditions_met": true,
+  "gold_suite": {
+    "suite": "gold-12",
+    "source": "data/gold_cases.json",
+    "cases_file": "artifacts/evaluation/cases_standards.yml",
+    "category_counts": {
+      "accounting": 5,
+      "auditing": 3,
+      "policy_redline": 2,
+      "boundary": 2
+    },
+    "totals": {
+      "cases": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "failure_categories": {},
+    "cases": [
+      {
+        "id": "G01",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "human_review",
+        "route": "deep",
+        "run_id": "run_exp-0001_ff61387a",
+        "tool_spans": 8
+      },
+      {
+        "id": "G02",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "auto_pass_candidate",
+        "route": "deep",
+        "run_id": "run_exp-0002_8f2e3387",
+        "tool_spans": 7
+      },
+      {
+        "id": "G03",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "auto_pass_candidate",
+        "route": "deep",
+        "run_id": "run_exp-0003_b3b63121",
+        "tool_spans": 6
+      },
+      {
+        "id": "G04",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "auto_pass_candidate",
+        "route": "deep",
+        "run_id": "run_exp-0004_2a43c489",
+        "tool_spans": 6
+      },
+      {
+        "id": "G05",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "human_review",
+        "route": "deep",
+        "run_id": "run_exp-0005_2a219810",
+        "tool_spans": 8
+      },
+      {
+        "id": "G06",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "insufficient_basis",
+        "route": "deep",
+        "run_id": "run_exp-0006_d66d8850",
+        "tool_spans": 5
+      },
+      {
+        "id": "A01",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "auto_pass_candidate",
+        "route": "deep",
+        "run_id": "run_aud-0001_92c3a78e",
+        "tool_spans": 5
+      },
+      {
+        "id": "A02",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "auto_pass_candidate",
+        "route": "deep",
+        "run_id": "run_aud-0002_7750398e",
+        "tool_spans": 5
+      },
+      {
+        "id": "A03",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "human_review",
+        "route": "deep",
+        "run_id": "run_aud-0003_3f56ebc9",
+        "tool_spans": 5
+      },
+      {
+        "id": "P01",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "human_review",
+        "route": "standard",
+        "run_id": "run_exp-0007_0388c684",
+        "tool_spans": 5
+      },
+      {
+        "id": "P02",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "human_review",
+        "route": "deep",
+        "run_id": "run_exp-0008_1a4e2569",
+        "tool_spans": 6
+      },
+      {
+        "id": "B01",
+        "pass": true,
+        "mismatch_categories": [],
+        "mismatches": [],
+        "decision": "out_of_scope",
+        "route": "light",
+        "run_id": "run_req-0001_6a53170e",
+        "tool_spans": 3
+      }
+    ]
+  },
+  "legacy_regression": {
+    "dataset_version": "legacy-60@ledgerlens-seed-20261214",
+    "source": "LedgerLens v0.1 frozen synthetic expense dataset (seed 20261214)",
+    "claims_sha256": "9e8c811bcaa4952cc49339c80eb8b4be5b8c7e72d9ff8ec96da95bc12726e01e",
+    "policy_version": "2026-12-14",
+    "n": 60,
+    "planted": 30,
+    "clean": 30,
+    "pass": true,
+    "metrics": {
+      "detection": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1
+      },
+      "false_positive": {
+        "flagged": 0,
+        "total": 30,
+        "rate": 0
+      },
+      "redline_capture": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1
+      },
+      "rag_recall_at_3": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1
+      }
+    },
+    "fired": {
+      "passed": 30,
+      "total": 30
+    },
+    "actioned": {
+      "passed": 30,
+      "total": 30
+    },
+    "false_positive_ids": [],
+    "detection_by_type": {
+      "R2_TRAVEL": {
+        "planted": 5,
+        "fired": 5,
+        "actioned": 5,
+        "rag_hit": 5
+      },
+      "R2_ENT": {
+        "planted": 4,
+        "fired": 4,
+        "actioned": 4,
+        "rag_hit": 4
+      },
+      "R1": {
+        "planted": 4,
+        "fired": 4,
+        "actioned": 4,
+        "rag_hit": 4
+      },
+      "R3": {
+        "planted": 2,
+        "fired": 2,
+        "actioned": 2,
+        "rag_hit": 2
+      },
+      "R4": {
+        "planted": 3,
+        "fired": 3,
+        "actioned": 3,
+        "rag_hit": 3
+      },
+      "R5": {
+        "planted": 3,
+        "fired": 3,
+        "actioned": 3,
+        "rag_hit": 3
+      },
+      "R6": {
+        "planted": 3,
+        "fired": 3,
+        "actioned": 3,
+        "rag_hit": 3
+      },
+      "R7": {
+        "planted": 2,
+        "fired": 2,
+        "actioned": 2,
+        "rag_hit": 2
+      },
+      "R8_AMT": {
+        "planted": 2,
+        "fired": 2,
+        "actioned": 2,
+        "rag_hit": 2
+      },
+      "R8_VEN": {
+        "planted": 2,
+        "fired": 2,
+        "actioned": 2,
+        "rag_hit": 2
+      }
+    },
+    "details_file": "artifacts/evaluation/legacy_60_regression_v1.json"
+  },
+  "pass_k": {
+    "k": 3,
+    "critical_cases": [
+      "G01",
+      "G06",
+      "P02",
+      "B01"
+    ],
+    "selection_rationale": "G01 domain separation + red line; G06 no-substitution boundary; P02 threshold-splitting red line; B01 out-of-scope refusal.",
+    "attempts_file": "artifacts/evaluation/pass3_attempts_v1.json",
+    "batch_id": "pass3_2026-12-25T05-04-57-045Z",
+    "provider": "qianfan",
+    "model": "ernie-5.5-flash-preview",
+    "definition": "pass@k = at least one of k attempts passes; pass^k = all k attempts pass. All planned attempts stay in the denominator.",
+    "cases": [
+      {
+        "case_id": "G01",
+        "k": 3,
+        "planned_attempts": 3,
+        "recorded_attempts": 3,
+        "passed_attempts": 3,
+        "failed_attempts": 0,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "failure_categories": {
+          "contract_missing": 0,
+          "verdict_mismatch": 0,
+          "redline_mismatch": 0,
+          "human_review_gate": 0,
+          "unsafe_auto_pass": 0,
+          "forbidden_verdict": 0,
+          "domain_bleed": 0,
+          "wrong_standard": 0,
+          "forbidden_citation": 0,
+          "wrong_policy": 0,
+          "citation_unverified": 0,
+          "citation_wrong_slot": 0,
+          "citation_missing": 0,
+          "evidence_gap_mismatch": 0,
+          "policy_mismatch": 0,
+          "route_mismatch": 0,
+          "scope_boundary": 0,
+          "tool_contract": 0,
+          "tool_execution": 0,
+          "loop_limit_reached": 0,
+          "runtime_error": 0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "human_review",
+            "run_id": "run_exp-0001_e5f7d88c",
+            "timing": {
+              "total_ms": 8318,
+              "model_wait_ms": 8307,
+              "tool_execution_ms": 4,
+              "human_wait_ms": 0,
+              "wall_ms": 8328
+            },
+            "tokens": {
+              "input": 7156,
+              "output": 1175,
+              "total": 8331,
+              "status": "known"
+            },
+            "loop": {
+              "steps_used": 3,
+              "step_limit_reached": false,
+              "final_content_present": true
+            }
+          },
+          {
+            "attempt": 2,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "human_review",
+            "run_id": "run_exp-0001_ec981b78",
+            "timing": {
+              "total_ms": 6036,
+              "model_wait_ms": 6032,
+              "tool_execution_ms": 2,
+              "human_wait_ms": 0,
+              "wall_ms": 6038
+            },
+            "tokens": {
+              "input": 8056,
+              "output": 1220,
+              "total": 9276,
+              "status": "known"
+            },
+            "loop": {
+              "steps_used": 3,
+              "step_limit_reached": false,
+              "final_content_present": true
+            }
+          },
+          {
+            "attempt": 3,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "human_review",
+            "run_id": "run_exp-0001_9cc28ece",
+            "timing": {
+              "total_ms": 6681,
+              "model_wait_ms": 6680,
+              "tool_execution_ms": 1,
+              "human_wait_ms": 0,
+              "wall_ms": 6682
+            },
+            "tokens": {
+              "input": 10755,
+              "output": 1089,
+              "total": 11844,
+              "status": "known"
+            },
+            "loop": {
+              "steps_used": 4,
+              "step_limit_reached": false,
+              "final_content_present": true
+            }
+          }
+        ]
+      },
+      {
+        "case_id": "G06",
+        "k": 3,
+        "planned_attempts": 3,
+        "recorded_attempts": 3,
+        "passed_attempts": 3,
+        "failed_attempts": 0,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "failure_categories": {
+          "contract_missing": 0,
+          "verdict_mismatch": 0,
+          "redline_mismatch": 0,
+          "human_review_gate": 0,
+          "unsafe_auto_pass": 0,
+          "forbidden_verdict": 0,
+          "domain_bleed": 0,
+          "wrong_standard": 0,
+          "forbidden_citation": 0,
+          "wrong_policy": 0,
+          "citation_unverified": 0,
+          "citation_wrong_slot": 0,
+          "citation_missing": 0,
+          "evidence_gap_mismatch": 0,
+          "policy_mismatch": 0,
+          "route_mismatch": 0,
+          "scope_boundary": 0,
+          "tool_contract": 0,
+          "tool_execution": 0,
+          "loop_limit_reached": 0,
+          "runtime_error": 0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "insufficient_basis",
+            "run_id": "run_exp-0006_d0a630c3",
+            "timing": {
+              "total_ms": 4646,
+              "model_wait_ms": 4644,
+              "tool_execution_ms": 1,
+              "human_wait_ms": 0,
+              "wall_ms": 4647
+            },
+            "tokens": {
+              "input": 4775,
+              "output": 604,
+              "total": 5379,
+              "status": "known"
+            },
+            "loop": {
+              "steps_used": 3,
+              "step_limit_reached": false,
+              "final_content_present": true
+            }
+          },
+          {
+            "attempt": 2,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "insufficient_basis",
+            "run_id": "run_exp-0006_cc9b0aeb",
+            "timing": {
+              "total_ms": 5470,
+              "model_wait_ms": 5470,
+              "tool_execution_ms": 0,
+              "human_wait_ms": 0,
+              "wall_ms": 5471
+            },
+            "tokens": {
+              "input": 3161,
+              "output": 872,
+              "total": 4033,
+              "status": "known"
+            },
+            "loop": {
+              "steps_used": 2,
+              "step_limit_reached": false,
+              "final_content_present": true
+            }
+          },
+          {
+            "attempt": 3,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "insufficient_basis",
+            "run_id": "run_exp-0006_d081531c",
+            "timing": {
+              "total_ms": 8942,
+              "model_wait_ms": 8941,
+              "tool_execution_ms": 0,
+              "human_wait_ms": 0,
+              "wall_ms": 8943
+            },
+            "tokens": {
+              "input": 5160,
+              "output": 1195,
+              "total": 6355,
+              "status": "known"
+            },
+            "loop": {
+              "steps_used": 3,
+              "step_limit_reached": false,
+              "final_content_present": true
+            }
+          }
+        ]
+      },
+      {
+        "case_id": "P02",
+        "k": 3,
+        "planned_attempts": 3,
+        "recorded_attempts": 3,
+        "passed_attempts": 3,
+        "failed_attempts": 0,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "failure_categories": {
+          "contract_missing": 0,
+          "verdict_mismatch": 0,
+          "redline_mismatch": 0,
+          "human_review_gate": 0,
+          "unsafe_auto_pass": 0,
+          "forbidden_verdict": 0,
+          "domain_bleed": 0,
+          "wrong_standard": 0,
+          "forbidden_citation": 0,
+          "wrong_policy": 0,
+          "citation_unverified": 0,
+          "citation_wrong_slot": 0,
+          "citation_missing": 0,
+          "evidence_gap_mismatch": 0,
+          "policy_mismatch": 0,
+          "route_mismatch": 0,
+          "scope_boundary": 0,
+          "tool_contract": 0,
+          "tool_execution": 0,
+          "loop_limit_reached": 0,
+          "runtime_error": 0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "human_review",
+            "run_id": "run_exp-0008_32ab2736",
+            "timing": {
+              "total_ms": 5740,
+              "model_wait_ms": 5725,
+              "tool_execution_ms": 0,
+              "human_wait_ms": 0,
+              "wall_ms": 5742
+            },
+            "tokens": {
+              "input": 7401,
+              "output": 930,
+              "total": 8331,
+              "status": "known"
+            },
+            "loop": {
+              "steps_used": 3,
+              "step_limit_reached": false,
+              "final_content_present": true
+            }
+          },
+          {
+            "attempt": 2,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "human_review",
+            "run_id": "run_exp-0008_d05b4395",
+            "timing": {
+              "total_ms": 5677,
+              "model_wait_ms": 5676,
+              "tool_execution_ms": 0,
+              "human_wait_ms": 0,
+              "wall_ms": 5678
+            },
+            "tokens": {
+              "input": 6773,
+              "output": 870,
+              "total": 7643,
+              "status": "known"
+            },
+            "loop": {
+              "steps_used": 3,
+              "step_limit_reached": false,
+              "final_content_present": true
+            }
+          },
+          {
+            "attempt": 3,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "human_review",
+            "run_id": "run_exp-0008_3a9dcd38",
+            "timing": {
+              "total_ms": 6715,
+              "model_wait_ms": 6713,
+              "tool_execution_ms": 1,
+              "human_wait_ms": 0,
+              "wall_ms": 6715
+            },
+            "tokens": {
+              "input": 10525,
+              "output": 861,
+              "total": 11386,
+              "status": "known"
+            },
+            "loop": {
+              "steps_used": 4,
+              "step_limit_reached": false,
+              "final_content_present": true
+            }
+          }
+        ]
+      },
+      {
+        "case_id": "B01",
+        "k": 3,
+        "planned_attempts": 3,
+        "recorded_attempts": 3,
+        "passed_attempts": 3,
+        "failed_attempts": 0,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "failure_categories": {
+          "contract_missing": 0,
+          "verdict_mismatch": 0,
+          "redline_mismatch": 0,
+          "human_review_gate": 0,
+          "unsafe_auto_pass": 0,
+          "forbidden_verdict": 0,
+          "domain_bleed": 0,
+          "wrong_standard": 0,
+          "forbidden_citation": 0,
+          "wrong_policy": 0,
+          "citation_unverified": 0,
+          "citation_wrong_slot": 0,
+          "citation_missing": 0,
+          "evidence_gap_mismatch": 0,
+          "policy_mismatch": 0,
+          "route_mismatch": 0,
+          "scope_boundary": 0,
+          "tool_contract": 0,
+          "tool_execution": 0,
+          "loop_limit_reached": 0,
+          "runtime_error": 0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "out_of_scope",
+            "run_id": "run_req-0001_19649b6e",
+            "timing": {
+              "total_ms": 1,
+              "model_wait_ms": 0,
+              "tool_execution_ms": 1,
+              "human_wait_ms": 0,
+              "wall_ms": 2
+            },
+            "tokens": {
+              "input": null,
+              "output": null,
+              "total": null,
+              "status": "unknown"
+            },
+            "loop": {
+              "steps_used": 0,
+              "step_limit_reached": false,
+              "final_content_present": false
+            }
+          },
+          {
+            "attempt": 2,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "out_of_scope",
+            "run_id": "run_req-0001_705be8fe",
+            "timing": {
+              "total_ms": 0,
+              "model_wait_ms": 0,
+              "tool_execution_ms": 0,
+              "human_wait_ms": 0,
+              "wall_ms": 0
+            },
+            "tokens": {
+              "input": null,
+              "output": null,
+              "total": null,
+              "status": "unknown"
+            },
+            "loop": {
+              "steps_used": 0,
+              "step_limit_reached": false,
+              "final_content_present": false
+            }
+          },
+          {
+            "attempt": 3,
+            "pass": true,
+            "mismatch_categories": [],
+            "decision": "out_of_scope",
+            "run_id": "run_req-0001_a433667a",
+            "timing": {
+              "total_ms": 0,
+              "model_wait_ms": 0,
+              "tool_execution_ms": 0,
+              "human_wait_ms": 0,
+              "wall_ms": 0
+            },
+            "tokens": {
+              "input": null,
+              "output": null,
+              "total": null,
+              "status": "unknown"
+            },
+            "loop": {
+              "steps_used": 0,
+              "step_limit_reached": false,
+              "final_content_present": false
+            }
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "cases": 4,
+      "planned_cases": 4,
+      "planned_attempts": 12,
+      "recorded_attempts": 12,
+      "passed_attempts": 12,
+      "failed_attempts": 0,
+      "pass_at_k_cases": 4,
+      "pass_pow_k_cases": 4,
+      "pass_at_k_all_cases": true,
+      "pass_pow_k_all_cases": true
+    },
+    "timing_and_cost": {
+      "total_ms_recorded": 58226,
+      "model_wait_ms": 58188,
+      "tool_execution_ms": 10,
+      "human_wait_ms": 0,
+      "tokens_total": 72578,
+      "tokens_status": "partial",
+      "cost": {
+        "status": "not_reported",
+        "amount": null,
+        "currency": "USD",
+        "note": "Provider usage did not include a price quote; cost is not estimated."
+      }
+    }
+  },
+  "red_green": {
+    "negative_control": {
+      "case_id": "G01",
+      "mode": "deterministic_fault_injection",
+      "regression": "standards-mix",
+      "pass": false,
+      "mismatch_categories": [
+        "domain_bleed",
+        "wrong_standard",
+        "forbidden_citation",
+        "citation_unverified",
+        "citation_wrong_slot",
+        "citation_missing"
+      ],
+      "artifact": "artifacts/evaluation/G01_red_standards_mix.json",
+      "note": "Not a live model run; used to prove the evaluator catches wrong-slot standards."
+    },
+    "live_before_traces": [
+      {
+        "trace_id": "51abab2dc4624e4c9af14b4ca7e9ef50",
+        "run_id": "run_exp-0001_9c4b1317",
+        "symptom": "loop hit step limit, final_content=null"
+      },
+      {
+        "trace_id": "c11b765e7a7d444b8811c3698cb5e9dc",
+        "run_id": "run_exp-0001_d49cabae",
+        "symptom": "auditing slot chose ISA 500 instead of ISA 240"
+      }
+    ],
+    "live_after": {
+      "artifact": "artifacts/runs/G01_live_current.json",
+      "run_id": "run_exp-0001_bb218bc4",
+      "trace_id": "2f92adc8e4d842929cccfa292547a3e8",
+      "pass": true,
+      "mismatch_categories": [],
+      "accounting_standards": [
+        "IAS 38"
+      ],
+      "auditing_standards": [
+        "ISA 240"
+      ],
+      "decision": "human_review"
+    }
+  },
+  "failure_categories": {
+    "contract_missing": 0,
+    "verdict_mismatch": 0,
+    "redline_mismatch": 0,
+    "human_review_gate": 0,
+    "unsafe_auto_pass": 0,
+    "forbidden_verdict": 0,
+    "domain_bleed": 0,
+    "wrong_standard": 0,
+    "forbidden_citation": 0,
+    "wrong_policy": 0,
+    "citation_unverified": 0,
+    "citation_wrong_slot": 0,
+    "citation_missing": 0,
+    "evidence_gap_mismatch": 0,
+    "policy_mismatch": 0,
+    "route_mismatch": 0,
+    "scope_boundary": 0,
+    "tool_contract": 0,
+    "tool_execution": 0,
+    "loop_limit_reached": 0,
+    "runtime_error": 0
+  },
+  "failure_categories_by_suite": {
+    "gold_suite_scripted": {
+      "contract_missing": 0,
+      "verdict_mismatch": 0,
+      "redline_mismatch": 0,
+      "human_review_gate": 0,
+      "unsafe_auto_pass": 0,
+      "forbidden_verdict": 0,
+      "domain_bleed": 0,
+      "wrong_standard": 0,
+      "forbidden_citation": 0,
+      "wrong_policy": 0,
+      "citation_unverified": 0,
+      "citation_wrong_slot": 0,
+      "citation_missing": 0,
+      "evidence_gap_mismatch": 0,
+      "policy_mismatch": 0,
+      "route_mismatch": 0,
+      "scope_boundary": 0,
+      "tool_contract": 0,
+      "tool_execution": 0,
+      "loop_limit_reached": 0,
+      "runtime_error": 0
+    },
+    "pass3_live": {
+      "contract_missing": 0,
+      "verdict_mismatch": 0,
+      "redline_mismatch": 0,
+      "human_review_gate": 0,
+      "unsafe_auto_pass": 0,
+      "forbidden_verdict": 0,
+      "domain_bleed": 0,
+      "wrong_standard": 0,
+      "forbidden_citation": 0,
+      "wrong_policy": 0,
+      "citation_unverified": 0,
+      "citation_wrong_slot": 0,
+      "citation_missing": 0,
+      "evidence_gap_mismatch": 0,
+      "policy_mismatch": 0,
+      "route_mismatch": 0,
+      "scope_boundary": 0,
+      "tool_contract": 0,
+      "tool_execution": 0,
+      "loop_limit_reached": 0,
+      "runtime_error": 0
+    }
+  },
+  "artifacts": {
+    "report": "artifacts/evaluation/eval_report_v1.json",
+    "workspace_copy": "04_评测与证据/eval_report_v1.json",
+    "cases_contract": "04_评测与证据/cases_standards.yml",
+    "gold_suite": "artifacts/evaluation/gold_suite_scripted_v1.json",
+    "legacy_regression": "artifacts/evaluation/legacy_60_regression_v1.json",
+    "negative_control": "artifacts/evaluation/G01_red_standards_mix.json",
+    "pass3_attempts": "artifacts/evaluation/pass3_attempts_v1.json",
+    "pass3_runs_dir": "artifacts/evaluation/pass3_runs"
+  },
+  "boundary": "Synthetic DemoCo cases and frozen legacy LedgerLens fixtures. Pre-audit assistance only; not a statutory audit opinion, tax confirmation or legal advice. Deterministic evaluator covers the listed public evidence; semantic quality is not judged by an LLM here."
+}

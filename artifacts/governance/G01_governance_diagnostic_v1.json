@@ -1,0 +1,568 @@
+{
+  "schema_version": "governance_diagnostic_v1",
+  "generated_at": "2026-12-25T05:07:27.640Z",
+  "entry": "Assurance Infiltrator",
+  "module": "03 GOVERNANCE",
+  "source": "G01 LIVE + ADOPT",
+  "as_of": "2026-12-25",
+  "dataset": {
+    "runs": [
+      {
+        "run_id": "run_exp-0001_bb218bc4",
+        "run_mode": "live",
+        "created_at": "2026-12-25T05:06:13.884Z",
+        "review_status": "paused_for_review",
+        "case_count": 1,
+        "trace_id": "2f92adc8e4d842929cccfa292547a3e8"
+      }
+    ],
+    "decision_count": 1,
+    "issues": []
+  },
+  "metrics": {
+    "runs": 1,
+    "cases": 1,
+    "decisions": 1,
+    "human_review_cases": 1,
+    "human_review_cases_covered": 1,
+    "pending_human_review_cases": 0,
+    "reviewed_cases": 1,
+    "auto_pass_cases": 0,
+    "citation_failure_cases": 0,
+    "grounded_cases": 1,
+    "trace_runs": 1,
+    "evaluation_runs": 1,
+    "live_runs": 1,
+    "mock_runs": 0,
+    "design_runs": 0,
+    "mode": "live",
+    "decision_counts": {
+      "adopt": 1,
+      "reject": 0,
+      "request_evidence": 0
+    },
+    "non_adopt_decisions": 0,
+    "non_adopt_with_note": 0,
+    "auto_pass_rate": 0,
+    "human_review_rate": 1,
+    "override_rate": 0,
+    "evidence_request_rate": 0,
+    "citation_failure_rate": 0,
+    "tool_error_rate": 0,
+    "hitl_coverage": 1,
+    "trace_coverage": 1,
+    "grounding_coverage": 1,
+    "cost_reporting_rate": 0,
+    "evaluation_evidence_rate": 1,
+    "feedback_note_coverage": 0,
+    "reviewed_case_rate": 1,
+    "mock_run_ratio": 0,
+    "tool_calls": 9,
+    "tool_errors": 0,
+    "latency_samples": 1,
+    "avg_latency_ms": 8891,
+    "p95_latency_ms": 8891,
+    "known_token_runs": 1,
+    "unknown_token_runs": 0,
+    "input_tokens": 7188,
+    "output_tokens": 1419,
+    "total_tokens": 8607,
+    "cost_estimate": {
+      "status": "not_reported",
+      "amount": null,
+      "currency": null,
+      "currencies": [],
+      "known_runs": 0,
+      "unknown_runs": 1,
+      "note": "Per-run cost was not reported. Sentry aggregate estimates are not a single-run cost."
+    }
+  },
+  "maturity": {
+    "breadth_target_cases": 12,
+    "breadth_factor": 0.45,
+    "dimensions": [
+      {
+        "key": "traceability",
+        "label": "TRACEABILITY",
+        "score": 45,
+        "raw_score": 100,
+        "breadth_factor": 0.45,
+        "grade": "DEVELOPING",
+        "tone": "amber",
+        "formula": "100 × (0.70 × trace_coverage + 0.30 × reviewed_case_rate), then × case breadth",
+        "evidence": "Sentry trace attached to 1/1 runs; bound review decisions on 1/1 cases."
+      },
+      {
+        "key": "grounding",
+        "label": "GROUNDING",
+        "score": 45,
+        "raw_score": 100,
+        "breadth_factor": 0.45,
+        "grade": "DEVELOPING",
+        "tone": "amber",
+        "formula": "100 × (0.80 × grounding_coverage + 0.20 × (1 − citation_failure_rate)), then × case breadth",
+        "evidence": "1/1 cases have supported/partial basis with verified citations; citation failure rate 0%."
+      },
+      {
+        "key": "human_oversight",
+        "label": "HUMAN OVERSIGHT",
+        "score": 45,
+        "raw_score": 100,
+        "breadth_factor": 0.45,
+        "grade": "DEVELOPING",
+        "tone": "amber",
+        "formula": "human-review cases: 100 × hitl_coverage; no human-review case: 50 × reviewed_case_rate; then × case breadth",
+        "evidence": "1/1 human-review cases carry a bound decision; 0 pending."
+      },
+      {
+        "key": "evaluation",
+        "label": "EVALUATION",
+        "score": 45,
+        "raw_score": 100,
+        "breadth_factor": 0.45,
+        "grade": "DEVELOPING",
+        "tone": "amber",
+        "formula": "100 × (0.50 × citation pass + 0.30 × tool pass + 0.20 × evaluation_evidence_rate); capped at 55 until every run links eval_report_v1; then × case breadth",
+        "evidence": "Runtime checks: citation failure 0%, tool error 0%; linked eval_report_v1 on 1/1 runs."
+      },
+      {
+        "key": "cost_discipline",
+        "label": "COST DISCIPLINE",
+        "score": 27,
+        "raw_score": 60,
+        "breadth_factor": 0.45,
+        "grade": "NASCENT",
+        "tone": "red",
+        "formula": "100 × (0.35 × token reporting + 0.25 × latency reporting + 0.40 × cost_reporting_rate), then × case breadth",
+        "evidence": "Tokens known on 1/1 runs; latency known on 1/1; per-run cost reported on 0/1 (not_reported)."
+      },
+      {
+        "key": "feedback_closure",
+        "label": "FEEDBACK CLOSURE",
+        "score": 23,
+        "raw_score": 50,
+        "breadth_factor": 0.45,
+        "grade": "NASCENT",
+        "tone": "red",
+        "formula": "100 × (0.50 × hitl_coverage + 0.50 × feedback_note_coverage), then × case breadth",
+        "evidence": "1 decisions; 0 reject/request_evidence, 0 with notes usable for feedback candidates."
+      }
+    ],
+    "lowest_two": [
+      {
+        "key": "feedback_closure",
+        "label": "FEEDBACK CLOSURE",
+        "score": 23
+      },
+      {
+        "key": "cost_discipline",
+        "label": "COST DISCIPLINE",
+        "score": 27
+      }
+    ],
+    "boundary": "Rule-based maturity rubric for this project; not a certified model-risk score or audit opinion. Case breadth uses 12 as a planning reference."
+  },
+  "risks": [
+    {
+      "id": "R01",
+      "title": "Trace lineage missing",
+      "detail": "Runs without a public Sentry trace cannot be reconciled to tool calls and human decisions.",
+      "metric": "trace_coverage",
+      "value": 1,
+      "display_value": "100%",
+      "threshold_display": "≥ 95% / amber ≥ 70%",
+      "threshold": {
+        "direction": "higher",
+        "green": 0.95,
+        "amber": 0.7,
+        "unit": "ratio"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "trace_coverage = 100% meets minimum (≥ 95% / amber ≥ 70%).",
+      "action": "Require a public Sentry trace_id on every run before scaling the workflow.",
+      "reference": "AI governance reference: SR 11-7 model risk evidence (not an audit standard)."
+    },
+    {
+      "id": "R02",
+      "title": "Citation verification failure",
+      "detail": "Unsupported, wrong-slot or missing citations weaken the evidence basis.",
+      "metric": "citation_failure_rate",
+      "value": 0,
+      "display_value": "0%",
+      "threshold_display": "≤ 0% / amber ≤ 10%",
+      "threshold": {
+        "direction": "lower",
+        "green": 0,
+        "amber": 0.1,
+        "unit": "ratio"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "citation_failure_rate = 0% within limit (≤ 0% / amber ≤ 10%).",
+      "action": "Route failed citations to human review and fix domain/slot verification.",
+      "reference": "AI governance reference: BCBS 239 data lineage; EU AI Act Art.13 transparency (not audit standards)."
+    },
+    {
+      "id": "R03",
+      "title": "Tool execution errors",
+      "detail": "Tool failures can hide missing facts or create silent degraded paths.",
+      "metric": "tool_error_rate",
+      "value": 0,
+      "display_value": "0%",
+      "threshold_display": "≤ 0% / amber ≤ 10%",
+      "threshold": {
+        "direction": "lower",
+        "green": 0,
+        "amber": 0.1,
+        "unit": "ratio"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "tool_error_rate = 0% within limit (≤ 0% / amber ≤ 10%).",
+      "action": "Retry transient errors only; open an incident when tool errors persist.",
+      "reference": "AI governance reference: SR 11-7 model risk operations (not an audit standard)."
+    },
+    {
+      "id": "R04",
+      "title": "Human review gate open",
+      "detail": "Human-review-required cases without a bound decision stay outside the audit trail.",
+      "metric": "hitl_coverage",
+      "value": 1,
+      "display_value": "100%",
+      "threshold_display": "≥ 95% / amber ≥ 75%",
+      "threshold": {
+        "direction": "higher",
+        "green": 0.95,
+        "amber": 0.75,
+        "unit": "ratio"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "hitl_coverage = 100% meets minimum (≥ 95% / amber ≥ 75%).",
+      "action": "Close pending decisions in ReviewDesk before scaling automation.",
+      "reference": "AI governance reference: SR 11-7 human oversight evidence (not an audit standard)."
+    },
+    {
+      "id": "R05",
+      "title": "Human override pressure",
+      "detail": "A high reject rate means the agent recommendation frequently misses the human view.",
+      "metric": "override_rate",
+      "value": 0,
+      "display_value": "0%",
+      "threshold_display": "≤ 15% / amber ≤ 35%",
+      "threshold": {
+        "direction": "lower",
+        "green": 0.15,
+        "amber": 0.35,
+        "unit": "ratio"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "override_rate = 0% within limit (≤ 15% / amber ≤ 35%).",
+      "action": "Review rejected recommendations and fix the underlying rule, prompt or evidence gap.",
+      "reference": "AI governance reference: SR 11-7 ongoing model validation (not an audit standard)."
+    },
+    {
+      "id": "R06",
+      "title": "Evidence request pressure",
+      "detail": "Frequent evidence requests mean the first evidence packet is incomplete.",
+      "metric": "evidence_request_rate",
+      "value": 0,
+      "display_value": "0%",
+      "threshold_display": "≤ 20% / amber ≤ 40%",
+      "threshold": {
+        "direction": "lower",
+        "green": 0.2,
+        "amber": 0.4,
+        "unit": "ratio"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "evidence_request_rate = 0% within limit (≤ 20% / amber ≤ 40%).",
+      "action": "Collect requested documents upstream or add an evidence check before review.",
+      "reference": "AI governance reference: BCBS 239 data completeness (not an audit standard)."
+    },
+    {
+      "id": "R07",
+      "title": "Auto-pass concentration",
+      "detail": "A high auto-pass suggestion rate reduces human sampling unless it is calibrated.",
+      "metric": "auto_pass_rate",
+      "value": 0,
+      "display_value": "0%",
+      "threshold_display": "≤ 25% / amber ≤ 50%",
+      "threshold": {
+        "direction": "lower",
+        "green": 0.25,
+        "amber": 0.5,
+        "unit": "ratio"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "auto_pass_rate = 0% within limit (≤ 25% / amber ≤ 50%).",
+      "action": "Keep the human gate on red-line cases and sample auto-pass candidates.",
+      "reference": "AI governance reference: SR 11-7 model risk appetite (not an audit standard)."
+    },
+    {
+      "id": "R08",
+      "title": "Latency tail risk",
+      "detail": "Slow runs can push reviewers to bypass the workflow or time out.",
+      "metric": "p95_latency_ms",
+      "value": 8891,
+      "display_value": "8.89 s",
+      "threshold_display": "≤ 15.00 s / amber ≤ 30.00 s",
+      "threshold": {
+        "direction": "lower",
+        "green": 15000,
+        "amber": 30000,
+        "unit": "ms"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "p95_latency_ms = 8.89 s within limit (≤ 15.00 s / amber ≤ 30.00 s).",
+      "action": "Profile slow traces and degrade to human review on timeout.",
+      "reference": "AI governance reference: SR 11-7 operational resilience (not an audit standard)."
+    },
+    {
+      "id": "R09",
+      "title": "Cost reporting blind spot",
+      "detail": "Without per-run cost visibility, token and route choices cannot be governed.",
+      "metric": "cost_reporting_rate",
+      "value": 0,
+      "display_value": "0%",
+      "threshold_display": "≥ 95% / amber ≥ 50%",
+      "threshold": {
+        "direction": "higher",
+        "green": 0.95,
+        "amber": 0.5,
+        "unit": "ratio"
+      },
+      "status": "RED",
+      "tone": "red",
+      "status_reason": "cost_reporting_rate = 0% meets minimum (≥ 95% / amber ≥ 50%).",
+      "action": "Report a finite per-run cost estimate or record not_reported explicitly in every run.",
+      "reference": "AI governance reference: EU AI Act Art.13 transparency; internal cost discipline (not an audit standard)."
+    },
+    {
+      "id": "R10",
+      "title": "Evidence grounding gap",
+      "detail": "Cases without a supported/partial basis and verified references are not safely grounded.",
+      "metric": "grounding_coverage",
+      "value": 1,
+      "display_value": "100%",
+      "threshold_display": "≥ 95% / amber ≥ 75%",
+      "threshold": {
+        "direction": "higher",
+        "green": 0.95,
+        "amber": 0.75,
+        "unit": "ratio"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "grounding_coverage = 100% meets minimum (≥ 95% / amber ≥ 75%).",
+      "action": "Fix missing references or route insufficient-basis cases to human review.",
+      "reference": "AI governance reference: BCBS 239 data quality; EU AI Act Art.13 transparency (not audit standards)."
+    },
+    {
+      "id": "R11",
+      "title": "Evaluation evidence absent",
+      "detail": "No linked fixed regression report means runtime checks alone cannot prove stability.",
+      "metric": "evaluation_evidence_rate",
+      "value": 1,
+      "display_value": "100%",
+      "threshold_display": "≥ 100% / amber ≥ 50%",
+      "threshold": {
+        "direction": "higher",
+        "green": 1,
+        "amber": 0.5,
+        "unit": "ratio"
+      },
+      "status": "GREEN",
+      "tone": "green",
+      "status_reason": "evaluation_evidence_rate = 100% meets minimum (≥ 100% / amber ≥ 50%).",
+      "action": "Produce and link eval_report_v1 with fixed cases and regression results before release.",
+      "reference": "AI governance reference: SR 11-7 ongoing monitoring; EU AI Act Art.13 evaluation evidence (not audit standards)."
+    },
+    {
+      "id": "R12",
+      "title": "Feedback closure gap",
+      "detail": "Rejections and evidence requests without notes never become reviewable regression candidates.",
+      "metric": "feedback_note_coverage",
+      "value": 0,
+      "display_value": "0%",
+      "threshold_display": "≥ 90% / amber ≥ 50%",
+      "threshold": {
+        "direction": "higher",
+        "green": 0.9,
+        "amber": 0.5,
+        "unit": "ratio"
+      },
+      "status": "RED",
+      "tone": "red",
+      "status_reason": "feedback_note_coverage = 0% meets minimum (≥ 90% / amber ≥ 50%).",
+      "action": "Use promote_feedback.js to capture noted reject/request_evidence decisions as human-confirmed candidates.",
+      "reference": "AI governance reference: SR 11-7 model risk feedback; EU AI Act Art.13 record keeping (not audit standards)."
+    }
+  ],
+  "plan": {
+    "schema_version": "governance_plan_v1",
+    "entry": "Assurance Infiltrator",
+    "as_of": "2026-12-25",
+    "horizon_days": 90,
+    "priority_dimensions": [
+      {
+        "key": "feedback_closure",
+        "label": "FEEDBACK CLOSURE",
+        "score": 23
+      },
+      {
+        "key": "cost_discipline",
+        "label": "COST DISCIPLINE",
+        "score": 27
+      }
+    ],
+    "priority_rule": "Lowest two maturity dimensions receive auto-priority and milestone M1; remaining tasks follow ascending score.",
+    "milestones": [
+      {
+        "id": "M1",
+        "day": 30,
+        "title": "Baseline the two weakest controls",
+        "objective": "Close the two lowest-scoring evidence gaps first.",
+        "due_date": "2027-01-24",
+        "task_ids": [
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "M2",
+        "day": 60,
+        "title": "Operationalise the review and quality gates",
+        "objective": "Make the mid-priority controls repeatable on every run.",
+        "due_date": "2027-02-23",
+        "task_ids": [
+          "T03",
+          "T04"
+        ]
+      },
+      {
+        "id": "M3",
+        "day": 90,
+        "title": "Run the cost and feedback loop",
+        "objective": "Keep the remaining controls observable and reviewed.",
+        "due_date": "2027-03-25",
+        "task_ids": [
+          "T05",
+          "T06"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "T01",
+        "priority": 1,
+        "auto_priority": true,
+        "dimension": "feedback_closure",
+        "dimension_label": "FEEDBACK CLOSURE",
+        "dimension_score": 23,
+        "milestone": "M1",
+        "due_day": 14,
+        "due_date": "2027-01-08",
+        "title": "Turn noted reject / request_evidence decisions into candidates",
+        "action": "Run promote_feedback.js on reject/request_evidence decisions that carry notes; require human confirmation before any candidate enters the regression set.",
+        "owner_role": "Product Ops / Audit Manager",
+        "evidence_link": "artifacts/feedback/regression_candidates.jsonl",
+        "acceptance": "Every non-adopt decision has a note; every candidate has human_confirmation_required=true and human_confirmed=false until reviewed.",
+        "trigger": "FEEDBACK CLOSURE score 23/100 — 1 decisions; 0 reject/request_evidence, 0 with notes usable for feedback candidates."
+      },
+      {
+        "task_id": "T02",
+        "priority": 2,
+        "auto_priority": true,
+        "dimension": "cost_discipline",
+        "dimension_label": "COST DISCIPLINE",
+        "dimension_score": 27,
+        "milestone": "M1",
+        "due_day": 30,
+        "due_date": "2027-01-24",
+        "title": "Make per-run cost and token usage observable",
+        "action": "Report finite token usage and per-run cost estimates or mark not_reported, and keep cost routing from bypassing human approval.",
+        "owner_role": "FinOps / Platform Lead",
+        "evidence_link": "governance-bench/sample/audit_run.json → model.usage + summary.cost_estimate",
+        "acceptance": "Token and latency reporting on every run; cost reporting rate ≥ 95% with no approval shortcut.",
+        "trigger": "COST DISCIPLINE score 27/100 — Tokens known on 1/1 runs; latency known on 1/1; per-run cost reported on 0/1 (not_reported)."
+      },
+      {
+        "task_id": "T03",
+        "priority": 3,
+        "auto_priority": false,
+        "dimension": "traceability",
+        "dimension_label": "TRACEABILITY",
+        "dimension_score": 45,
+        "milestone": "M2",
+        "due_day": 45,
+        "due_date": "2027-02-08",
+        "title": "Enforce trace → decision lineage on every run",
+        "action": "Require a public Sentry trace_id on each run and persist the matching review decision_id before metrics are accepted.",
+        "owner_role": "Platform Engineer",
+        "evidence_link": "governance-bench/sample/audit_run.json → sentry.trace_id + review_decision.json",
+        "acceptance": "Trace coverage ≥ 95% of runs; every reviewed case links its decision_id to the same run_id.",
+        "trigger": "TRACEABILITY score 45/100 — Sentry trace attached to 1/1 runs; bound review decisions on 1/1 cases."
+      },
+      {
+        "task_id": "T04",
+        "priority": 4,
+        "auto_priority": false,
+        "dimension": "grounding",
+        "dimension_label": "GROUNDING",
+        "dimension_score": 45,
+        "milestone": "M2",
+        "due_day": 60,
+        "due_date": "2027-02-23",
+        "title": "Close citation and basis grounding gaps",
+        "action": "Route unsupported or wrong-slot citations to human review, add missing controlled references, and keep accounting / auditing domains isolated.",
+        "owner_role": "Standards Curator",
+        "evidence_link": "governance-bench/sample/audit_run.json → citation_verification + basis_status",
+        "acceptance": "Grounding coverage ≥ 95%; citation failure rate ≤ 0% on the fixed regression set.",
+        "trigger": "GROUNDING score 45/100 — 1/1 cases have supported/partial basis with verified citations; citation failure rate 0%."
+      },
+      {
+        "task_id": "T05",
+        "priority": 5,
+        "auto_priority": false,
+        "dimension": "human_oversight",
+        "dimension_label": "HUMAN OVERSIGHT",
+        "dimension_score": 45,
+        "milestone": "M3",
+        "due_day": 75,
+        "due_date": "2027-03-10",
+        "title": "Close the human-review gate and bind every decision",
+        "action": "Resolve pending human-review cases in ReviewDesk with a bound audit_manager decision, and keep red-line adopt explicitly acknowledged.",
+        "owner_role": "Audit Manager",
+        "evidence_link": "governance-bench/sample/review_decision.json",
+        "acceptance": "HITL coverage ≥ 95%; zero pending human-review cases in the imported run set.",
+        "trigger": "HUMAN OVERSIGHT score 45/100 — 1/1 human-review cases carry a bound decision; 0 pending."
+      },
+      {
+        "task_id": "T06",
+        "priority": 6,
+        "auto_priority": false,
+        "dimension": "evaluation",
+        "dimension_label": "EVALUATION",
+        "dimension_score": 45,
+        "milestone": "M3",
+        "due_day": 90,
+        "due_date": "2027-03-25",
+        "title": "Freeze eval_report_v1 and pass^3 regression",
+        "action": "Pin fixed gold and legacy cases, record deterministic evaluator results, run the four critical cases three times, and link eval_report_v1 to the run evidence.",
+        "owner_role": "QA Engineer",
+        "evidence_link": "artifacts/evaluation/eval_report_v1.json → governance-bench/sample/audit_run.json → evaluation",
+        "acceptance": "eval_report_v1 carries code_version + dataset_version + failure_categories; pass^k reported separately from pass@k.",
+        "trigger": "EVALUATION score 45/100 — Runtime checks: citation failure 0%, tool error 0%; linked eval_report_v1 on 1/1 runs."
+      }
+    ],
+    "boundary": "Synthetic demo data. 90-day plan is a governance planning aid derived from imported run + decision evidence; not a production commitment or audit standard."
+  },
+  "boundary": "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice.",
+  "governance_reference_note": "AI governance references: SR 11-7, BCBS 239, EU AI Act Art.13 — not audit standards."
+}

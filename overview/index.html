@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-GB" data-theme-enabled="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assurance Infiltrator — 00 Overview / Visual Evidence Brief</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../ui/theme-red.css">
+<script src="../ui/theme-red.js"></script>
+</head>
+<body class="overview-page">
+<canvas id="glyphs" aria-hidden="true"></canvas>
+<canvas id="glyphs-local" aria-hidden="true"></canvas>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Assurance Infiltrator logo">
+      <div class="brand-text"><span class="a">ASSURANCE</span><span class="b">INFILTRATOR</span></div>
+      <span class="slash">/</span>
+      <span class="module-pill"><svg class="ico ico-sm"><use href="#i-radar"></use></svg>00 OVERVIEW</span>
+    </div>
+
+    <nav class="tabs" aria-label="Modules">
+      <span class="tab active" aria-current="page"><b>00</b><svg class="ico ico-sm"><use href="#i-radar"></use></svg>OVERVIEW</span>
+      <a class="tab" href="../run-console/index.html"><b>01</b><svg class="ico ico-sm"><use href="#i-terminal"></use></svg>RUN</a>
+      <a class="tab" href="../review-desk/index.html#02"><b>02</b><svg class="ico ico-sm"><use href="#i-search"></use></svg>REVIEW</a>
+      <a class="tab" href="../governance-bench/index.html"><b>03</b><svg class="ico ico-sm"><use href="#i-shield"></use></svg>GOVERNANCE</a>
+      <a class="tab" href="../fraud-case/index.html"><b>04</b><svg class="ico ico-sm"><use href="#i-case"></use></svg>CASE FILE</a>
+      <a class="tab" href="../ask-config/index.html"><b>05</b><svg class="ico ico-sm"><use href="#i-sliders"></use></svg>ASK &amp; CONFIG</a>
+    </nav>
+
+    <div class="status" aria-live="polite">
+      <span class="item">LIVE <strong>G01</strong></span>
+      <span class="item">GOLD <strong>12</strong></span>
+      <span class="item">EVAL <strong id="status-eval">12/12</strong></span>
+      <span class="idem">LIVE ≠ MOCK</span>
+      <button type="button" class="theme-toggle" data-theme-toggle>LIGHT MODE</button>
+    </div>
+  </header>
+
+  <main class="overview-main" id="main">
+    <!-- HERO: one clear value proposition, three metrics, three filled actions, one instrument -->
+    <section class="hero" aria-label="Overview hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i class="led"></i><span>ASSURANCE INFILTRATOR · VISUAL EVIDENCE BRIEF</span></div>
+        <h1>TRUST IS A TRAIL.<br><span class="ghost">NOT A CLAIM.</span></h1>
+        <div class="hero-keywords" aria-label="Business scenarios and AI capabilities">
+          <div class="kw-row"><span class="kw-k">BUSINESS</span><span class="kw">PROCUREMENT</span><span class="kw">R&amp;D CONTRACT</span><span class="kw">RELATED PARTY</span><span class="kw">WIRE TRANSFER</span><span class="kw">EXPENSE</span><span class="kw">LEASE</span></div>
+          <div class="kw-row"><span class="kw-k">AI</span><span class="kw">AGENT TRACING</span><span class="kw">CONTROLLED RAG</span><span class="kw">DETERMINISTIC EVAL</span><span class="kw">TEXT-TO-QUERY</span><span class="kw">HUMAN GATE</span></div>
+        </div>
+        <p class="lead">A pre-audit agent built for <strong>internal control, internal audit and finance business partnering.</strong> It retrieves the controlled standard, verifies the right citation in the right slot, and <strong>stops where a human must decide.</strong> One claim becomes a reviewable trail. Twelve frozen cases prove the loop.</p>
+        <div class="hero-metrics" aria-label="Headline metrics">
+          <div class="hm"><span class="hm-k">LIVE G01</span><b>8.89 <small>s</small></b><span class="hm-s">Sentry trace · 9 tool calls</span></div>
+          <div class="hm"><span class="hm-k">GOLD BATCH</span><b>12 <small>cases</small></b><span class="hm-s">7 human gate · 3 red line</span></div>
+          <div class="hm"><span class="hm-k">EVAL V1</span><b>12/12</b><span class="hm-s">pass<sup>3</sup> 4/4 critical</span></div>
+        </div>
+        <div class="hero-cta">
+          <a class="cta primary" href="../review-desk/index.html?sample=batch"><svg class="ico ico-sm"><use href="#i-search"></use></svg>OPEN 12-CASE BATCH <span aria-hidden="true">→</span></a>
+          <a class="cta live" href="../review-desk/index.html?sample=live&case=G01"><svg class="ico ico-sm"><use href="#i-trace"></use></svg>LIVE G01 RECORD</a>
+          <a class="cta quiet" href="#trail"><svg class="ico ico-sm"><use href="#i-ledger"></use></svg>READ THE TRAIL <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-foot"><span class="pulse-dot"></span> EVERY NUMBER ON THIS PAGE IS DERIVED FROM FROZEN JSON ARTIFACTS · MOCKS ARE NEVER LABELLED LIVE</div>
+      </div>
+
+      <!-- INSTRUMENT 1: wind-frequency radar (evidence rose) -->
+      <article class="panel radar-panel" aria-label="Wind-frequency evidence radar">
+        <div class="panel-h">
+          <span class="label"><svg class="ico ico-sm"><use href="#i-radar"></use></svg>WIND-FREQUENCY RADAR // EVIDENCE ROSE</span>
+          <span class="right" id="radar-source-tag">12-CASE GOLD BATCH</span>
+        </div>
+        <div class="radar-toolbar">
+          <div class="seg" role="group" aria-label="Radar dataset">
+            <button class="seg-btn active" type="button" data-radar="batch">12 GOLD MOCK</button>
+            <button class="seg-btn" type="button" data-radar="live">G01 LIVE</button>
+          </div>
+          <span class="radar-mode" id="radar-mode">SCRIPTED MOCK · NOT LIVE</span>
+        </div>
+        <div class="radar-layout">
+          <div class="radar-wrap">
+            <canvas id="radar-canvas" tabindex="0" aria-label="Wind-frequency radar: hover a spoke to inspect, click to open the matching record"></canvas>
+            <div class="radar-tip" id="radar-tip" role="status"></div>
+            <div class="radar-center" aria-hidden="true"><b id="radar-center-value">12</b><span id="radar-center-label">GOLD CASES</span></div>
+          </div>
+          <div class="radar-side">
+            <div class="radar-note" id="radar-note">Eight radial frequencies from the frozen 12-case gold batch. The sweep is decoration; the values are real.</div>
+            <div class="axis-list" id="radar-axis-list" aria-label="Radar frequencies"></div>
+          </div>
+        </div>
+        <div class="panel-foot">RADIUS = VALUE ÷ DATASET MAX <span class="dot">·</span> HOVER TO TRACE <span class="dot">·</span> CLICK A SPOKE OR ROW TO OPEN THE RECORD</div>
+      </article>
+    </section>
+
+    <!-- READING PATH: psychology-first orientation for judges and first-time readers -->
+    <section class="read-guide" aria-label="How to read this page">
+      <div class="guide-head"><span class="eyebrow"><i class="led"></i>START HERE · HOW TO READ THIS PAGE IN FIVE STEPS</span></div>
+      <div class="guide-grid">
+        <a class="guide-card" href="#instruments"><span class="g-n">01</span><b>SCAN THE EVIDENCE</b><span>Read the radar, sonar and fact ledger. Each mark points to a real field.</span><i>GO TO INSTRUMENTS ↓</i></a>
+        <a class="guide-card" href="../review-desk/index.html?sample=batch"><span class="g-n">02</span><b>OPEN A CASE SLICE</b><span>Twelve frozen cases are queued in 02 REVIEW; a human disposes each one.</span><i>OPEN 02 REVIEW →</i></a>
+        <a class="guide-card" href="../fraud-case/index.html"><span class="g-n">03</span><b>TRACE A FRAUD RING</b><span>Follow a synthetic executive fraud case: wires, ring graph, RAG cards and gate.</span><i>OPEN 04 CASE FILE →</i></a>
+        <a class="guide-card guide-self" href="../ask-config/index.html"><span class="g-n">04</span><b>ASK IT YOURSELF</b><span>Put your own question to the frozen ledger, then plug in your own model and packs.</span><i>OPEN 05 ASK &amp; CONFIG →</i></a>
+        <a class="guide-card" href="#trail"><span class="g-n">05</span><b>SEE THE WHOLE LOOP</b><span>Run → Review → Governance → Proof, in four plain-language moves.</span><i>READ THE TRAIL ↓</i></a>
+      </div>
+    </section>
+
+    <!-- INSTRUMENTS 2 + 3: sonar and fact ledger -->
+    <section class="instruments-block" id="instruments" aria-label="Sonar and fact ledger instruments">
+      <div class="section-head instruments-head">
+        <div>
+          <span class="eyebrow"><i class="led"></i>THREE INSTRUMENTS · ONE EVIDENCE STORY</span>
+          <h2>SCAN THE EVIDENCE. <span class="ghost">NOT A VIBE SCORE.</span></h2>
+        </div>
+        <p class="section-note">Every blip, petal and meter maps to a frozen field. Amber marks a human gate, red marks a red line, warm gold marks live execution. Hover to inspect; click to jump to the exact case or record.</p>
+      </div>
+      <div class="instruments">
+      <article class="panel sonar-panel">
+        <div class="panel-h">
+          <span class="label"><svg class="ico ico-sm"><use href="#i-wifi"></use></svg>SONAR // HUMAN-GATE DEPTH SOUNDER</span>
+          <span class="right">12 GOLD CASES · SCRIPTED MOCK</span>
+        </div>
+        <div class="sonar-layout">
+          <div class="sonar-wrap">
+            <canvas id="sonar-canvas" tabindex="0" aria-label="Sonar map of 12 gold cases; hover a blip to identify it, click to open its 02 REVIEW case"></canvas>
+            <div class="sonar-tip" id="sonar-tip" role="status"></div>
+            <div class="sonar-readout" aria-hidden="true"><small id="sonar-readout-k">SCAN</small><b id="sonar-readout-v">7 HUMAN GATE</b></div>
+          </div>
+          <div class="sonar-side">
+            <p class="panel-copy">Every gold case returns as a blip. <strong>Amber</strong> means the agent stops for a human; <strong>red</strong> means a red line was crossed. Hover a blip to identify it; click a band or a blip to open the matching 02 REVIEW slice.</p>
+            <div class="bands" id="sonar-bands"></div>
+            <a class="link-inline" href="../review-desk/index.html?sample=live&case=G01" id="sonar-live-link"><span class="pulse-dot amber"></span>LIVE G01 · HUMAN GATE OPEN · OPEN LIVE RECORD →</a>
+          </div>
+        </div>
+        <div class="panel-foot">BLIP POSITION = CASE ORDER AROUND THE SWEEP <span class="dot">·</span> CLICK OPENS <code>?sample=batch&amp;case=ID</code></div>
+      </article>
+
+      <article class="panel pulse-panel">
+        <div class="panel-h">
+          <span class="label"><svg class="ico ico-sm"><use href="#i-trace"></use></svg>FACT LEDGER // EVIDENCE METERS</span>
+          <span class="right">SNAPSHOT · LOG-SCALED LEDGER</span>
+        </div>
+        <div class="pulse-stage">
+          <canvas id="pulse-canvas" tabindex="0" aria-label="Fact ledger horizontal meters: hover a meter to read the fact, click to open its source record"></canvas>
+          <div class="pulse-tip" id="pulse-tip" role="status"></div>
+        </div>
+        <div class="pulse-facts" id="pulse-facts"></div>
+        <div class="panel-foot">BAR = LOG-RELATIVE SCALE WITHIN LANE · NOT A CROSS-METRIC COMPARISON <span class="dot">·</span> CLICK TO OPEN THE SOURCE RECORD</div>
+      </article>
+      </div>
+    </section>
+
+    <!-- NARRATIVE: four moves -->
+    <section class="trail" id="trail" aria-label="The trail in four moves">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i class="led"></i>THE STORY IN FOUR MOVES</span>
+          <h2>RUN IT. REVIEW IT. GOVERN IT. <span class="ghost">PROVE IT.</span></h2>
+        </div>
+        <p class="section-note">A deliberately simple arc: run the bounded agent, put the evidence in front of a human, turn the decision into governance signal, then prove the loop did not regress.</p>
+      </div>
+      <div class="steps" id="trail-steps"></div>
+    </section>
+
+    <!-- TRUTH LEDGER -->
+    <section class="ledger" aria-label="Live versus mock truth ledger">
+      <div class="ledger-head">
+        <span class="eyebrow"><i class="led"></i>TRUTH LEDGER // LIVE ≠ MOCK</span>
+        <h2>ONE REAL TRACE. <span class="ghost">TWELVE FROZEN TESTS.</span></h2>
+      </div>
+      <div class="ledger-grid">
+        <article class="ledger-card live">
+          <div class="ledger-tag"><span class="tag live">LIVE</span><span>SENTRY + QIANFAN</span></div>
+          <h3>G01 · real model + trace</h3>
+          <p>R&D contractor invoice — core platform rewrite · CNY 184,000. This is the only live run on the page, and its Sentry trace, latency and token usage are what they are.</p>
+          <dl class="ledger-dl">
+            <div><dt>SENTRY TRACE</dt><dd id="ledger-trace">2f92adc8e4d8…</dd></div>
+            <div><dt>LATENCY</dt><dd>8.89 s</dd></div>
+            <div><dt>TOOL CALLS</dt><dd>9 · 0 errors</dd></div>
+            <div><dt>TOKENS</dt><dd>8,607</dd></div>
+            <div><dt>MODEL</dt><dd>ernie-5.5-flash-preview</dd></div>
+            <div><dt>VERDICT</dt><dd class="amber">HUMAN REVIEW · RED LINE</dd></div>
+          </dl>
+          <div class="ledger-cta">
+            <a class="cta small primary" href="../review-desk/index.html?sample=live&case=G01">OPEN LIVE REVIEW <span aria-hidden="true">→</span></a>
+            <a class="cta small live" href="../run-console/index.html?sample=live">INSPECT RUN CONSOLE <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="ledger-card mock">
+          <div class="ledger-tag"><span class="tag mock">SCRIPTED MOCK</span><span>NO MODEL CALL</span></div>
+          <h3>Gold batch · 12 frozen cases</h3>
+          <p>Deterministic handoffs that exercise accounting, auditing, policy red lines and scope boundaries. They are not live traces; they are a regression harness and they are labelled as such everywhere.</p>
+          <dl class="ledger-dl">
+            <div><dt>CASES</dt><dd>12 · 10 deep / 1 standard / 1 light</dd></div>
+            <div><dt>HUMAN GATE</dt><dd>7 flagged</dd></div>
+            <div><dt>RED LINE</dt><dd class="red">3 flagged</dd></div>
+            <div><dt>EVIDENCE REQUEST</dt><dd class="amber">3 flagged</dd></div>
+            <div><dt>EVAL</dt><dd>12/12 gold · 60/60 legacy</dd></div>
+            <div><dt>TRACE</dt><dd class="muted">None claimed</dd></div>
+          </dl>
+          <div class="ledger-cta">
+            <a class="cta small primary" href="../review-desk/index.html?sample=batch">OPEN 12-CASE REVIEW <span aria-hidden="true">→</span></a>
+            <a class="cta small quiet" href="../governance-bench/index.html">OPEN GOVERNANCE CONSOLE <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="boundary-line"><svg class="ico ico-sm"><use href="#i-shield"></use></svg><span id="boundary-text">Boundary: animations are decorative; values and links are derived from the frozen handoff, eval report and governance diagnostic.</span></div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <span>ASSURANCE INFILTRATOR · 00 OVERVIEW · VISUAL EVIDENCE BRIEF</span>
+    <span id="footer-version">VERSION BINDING · —</span>
+    <a href="#main">BACK TO TOP ↑</a>
+  </footer>
+</div>
+
+<div id="fake-cursor" aria-hidden="true"></div>
+
+<!-- Original line icons, Kali tool-inspired metaphors. Not official tool logos. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-radar" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+    <path d="M12 12l6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M12 3.5a8.5 8.5 0 0 0-8.5 8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
+    <circle cx="15.2" cy="9.4" r="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-packet" viewBox="0 0 24 24">
+    <path d="M3 6.5h9.5l3 3-3 3H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M3 14.5h13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".65"/>
+    <path d="M16 14.5l2.5 2.5-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.5 9h3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+    <circle cx="19.5" cy="6.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-key" viewBox="0 0 24 24">
+    <circle cx="7.5" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M11 12h9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M16 12v3M18.5 12v2.2M21 12v3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="7.5" cy="12" r="1.1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-database" viewBox="0 0 24 24">
+    <ellipse cx="10" cy="5.5" rx="6.5" ry="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M3.5 5.5v9c0 1.5 2.9 2.7 6.5 2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M16.5 5.5v6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M3.5 10c0 1.5 2.9 2.7 6.5 2.7 1.1 0 2.2-.1 3.2-.4" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".65"/>
+    <path d="M15.5 16.5h5.5M18 13.8l3 2.7-3 2.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24">
+    <rect x="3" y="4.5" width="18" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M6.5 9l3 3-3 3M12 15h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24">
+    <path d="M3.5 9.2a13 13 0 0 1 17 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M6.5 12.5a8.5 8.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    <path d="M9.5 15.8a4 4 0 0 1 5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="12" cy="19" r="1.3" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-target" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="12" cy="12" r="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24">
+    <rect x="6.5" y="6.5" width="11" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <rect x="9.5" y="9.5" width="5" height="5" rx=".6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+    <path d="M8 3v3.5M12 3v3.5M16 3v3.5M8 17.5V21M12 17.5V21M16 17.5V21M3 8h3.5M3 12h3.5M3 16h3.5M17.5 8H21M17.5 12H21M17.5 16H21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M12 3l7 2.8v5.4c0 4.4-2.8 7.9-7 9.8-4.2-1.9-7-5.4-7-9.8V5.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M8.7 12.1l2.2 2.2 4.4-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-ledger" viewBox="0 0 24 24">
+    <path d="M6 3.5h8l4 4V20.5H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M8.5 11h7M8.5 14h7M8.5 17h4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
+  </symbol>
+  <symbol id="i-trace" viewBox="0 0 24 24">
+    <circle cx="5.5" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="18.5" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="18.5" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="18.5" cy="18.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M7.5 12h4.5c2 0 2.5-6.5 4.5-6.5M12 12h4.5M12 12c2 0 2.5 6.5 4.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M15.5 15.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M8.2 8.2l1.5 1.5M11.4 11.4l1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24">
+    <path d="M12 3.8l9 15.2H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 9v4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="12" cy="16.7" r="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <rect x="5" y="10.5" width="14" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="12" cy="15.5" r="1.1" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="i-case" viewBox="0 0 24 24"><path d="M3.5 7.2h6.1l1.8 2h9.1v10.3h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12.3h8M8 15.4h5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7.5" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="15" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="16.5" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<script src="overview_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
